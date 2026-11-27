@@ -101,6 +101,7 @@ export interface CachedCall { key: string; input: AdjudicationInput; call: Provi
 export interface ModelCache { get(key: string): Promise<CachedCall | undefined>; put(value: CachedCall): Promise<void> }
 export interface AdjudicationConfig {
   inputVersion?: "declaration-evidence-v1";
+  language?: "zh" | "en";
   version: string;
   promptVersion: string;
   strategy: GreyStrategy;

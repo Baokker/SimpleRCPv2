@@ -1,3 +1,4 @@
+import { guardText } from "../../util/lang.js";
 import { defaultRoutingConfig } from "../config.js";
 import { verdict, type ZoneRule } from "./context.js";
 import { mergeOnlyTypeError } from "./merge-only-type-error.js";
@@ -20,5 +21,5 @@ export const declarationBodyUnrelated: ZoneRule = (context) => {
   if (context.contractChanged.left || context.contractChanged.right) return undefined;
   if (incompatible) return incompatible;
   if (!context.typecheck?.ran) return undefined;
-  return { ...verdict(context, "grey", "warn", "declaration-body-unrelated", "双方正在修改同一声明的不同部分，请留意修改之间的影响。"), localOnly: true };
+  return { ...verdict(context, "grey", "warn", "declaration-body-unrelated", guardText("双方正在修改同一声明的不同部分，请留意修改之间的影响。", "Both sides are editing different parts of the same declaration; watch how the edits interact.")), localOnly: true };
 };

@@ -2,6 +2,7 @@ import type { ZoneVerdict } from "../routing/classifier.js";
 import { cacheKey, inputHash, sanitize } from "./prompts.js";
 import { validateAdjudicationConfig } from "./config.js";
 import { ProviderError, type AdjudicationDependencies, type AdjudicationInput, type JudgeResult, type ProviderCall, type ProviderSubscription, type CachedCall } from "./types.js";
+import { guardText } from "../util/lang.js";
 
 export function createAdjudicationService(options: AdjudicationDependencies) {
   const config = validateAdjudicationConfig(options.config);
@@ -122,8 +123,8 @@ export function createAdjudicationService(options: AdjudicationDependencies) {
     syntaxDeferred += Number(Boolean(rawInput.syntax?.deferred));
     if (rawInput.syntax?.deferred) {
       const verdict: ZoneVerdict = rawInput.syntax.batchClosed
-        ? { ...local, decision: "warn", ruleId: "syntax-incomplete-final", summary: "本轮修改结束时声明仍不完整，请双方检查代码。", localOnly: true }
-        : { ...local, decision: "warn", ruleId: "syntax-incomplete-waiting", summary: "修改仍在输入，等待下一次完整版本后再研判。", localOnly: true, deferred: { reason: "syntax-incomplete" } };
+        ? { ...local, decision: "warn", ruleId: "syntax-incomplete-final", summary: guardText("本轮修改结束时声明仍不完整，请双方检查代码。", "The declaration is still incomplete at the end of this edit round; both sides should check the code."), localOnly: true }
+        : { ...local, decision: "warn", ruleId: "syntax-incomplete-waiting", summary: guardText("修改仍在输入，等待下一次完整版本后再研判。", "The edit is still being typed; wait for the next complete version before judging."), localOnly: true, deferred: { reason: "syntax-incomplete" } };
       onUpdate?.(verdict, { final: true });
       return verdict;
     }
@@ -157,8 +158,8 @@ export function createAdjudicationService(options: AdjudicationDependencies) {
         : Math.max(totalElapsed, observedElapsed);
       const elapsedMs = Math.min(actualElapsedMs, deadlineMs);
       const result = actualElapsedMs <= deadlineMs ? entry.result : undefined;
-      const explanation = result?.userExplanation?.trim() ?? (result ? result.decision === "lock" ? "模型发现双方修改可能破坏共同使用的行为。" : result.decision === "allow" ? "模型认为双方修改可以共同继续。" : "模型建议双方检查关联修改的影响。" : "研判失败，已降级为警告。");
-      const action = result?.suggestedAction ?? `请双方检查 ${verdictInput.left.symbol} 与 ${verdictInput.right.symbol} 的共同使用方式。`;
+      const explanation = result?.userExplanation?.trim() ?? (result ? result.decision === "lock" ? guardText("模型发现双方修改可能破坏共同使用的行为。", "The model found that the two edits may break behavior used jointly.") : result.decision === "allow" ? guardText("模型认为双方修改可以共同继续。", "The model considers both edits compatible.") : guardText("模型建议双方检查关联修改的影响。", "The model suggests both sides check how the related edits interact.") : guardText("研判失败，已降级为警告。", "Judgment failed; degraded to a warning."));
+      const action = result?.suggestedAction ?? guardText(`请双方检查 ${verdictInput.left.symbol} 与 ${verdictInput.right.symbol} 的共同使用方式。`, `Both sides should check how ${verdictInput.left.symbol} and ${verdictInput.right.symbol} are used together.`);
       adjudicationLatencies.push(elapsedMs);
       const reportedLatencyMs = role === "deep" && strategy === "G3a" ? entry.waitedMs ?? entry.call.latencyMs : elapsedMs;
       return { ...local, decision: result?.decision ?? "warn", ruleId: result ? `model-${role}` : "model-unavailable", summary: explanation, evidence: result?.evidence?.map((item) => ({ file: item.path, symbol: item.symbol, detail: item.reason })) ?? local.evidence, adjudication: { ...(config.point ? { point: config.point } : {}), strategy: config.strategy, source: result ? role : "fallback", adapter: entry.call.adapter, model: entry.call.model, confidence: result?.confidence, latencyMs: reportedLatencyMs, status: result ? "success" : "degraded", escalated: escalatedValue, userExplanation: explanation, suggestedAction: action, inputHash: inputHash(verdictInput), promptVersion: verdictInput.promptVersion } };

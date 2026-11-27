@@ -1,3 +1,5 @@
+import { guardText } from "../conflictGuard/lang.js";
+
 export interface AgentPermissionRequest {
   id: string;
   sessionID: string;
@@ -52,7 +54,7 @@ export function createPermissionDispatcher(options: {
     const awaitSignal = async <T>(work: Promise<T>, incoming: AbortSignal): Promise<T> => {
       let fail!: () => void;
       const abort = new Promise<never>((_resolve, reject) => {
-        fail = () => reject(new Error("审批分析超过时间预算或已取消"));
+        fail = () => reject(new Error(guardText("审批分析超过时间预算或已取消", "Approval analysis exceeded its budget or was cancelled")));
         if (incoming.aborted) fail(); else incoming.addEventListener("abort", fail, { once: true });
       });
       try { return await Promise.race([work, abort]); }
@@ -62,7 +64,7 @@ export function createPermissionDispatcher(options: {
       if ((internalFailures.get(file) ?? 0) < 2) file = options.fileKey?.(request) ?? file;
       resume = options.pause?.();
       if ((internalFailures.get(file) ?? 0) >= 2) {
-        decision = { reply: "reject", message: "冲突检查暂不可用，请停止修改此文件并向用户报告。" };
+        decision = { reply: "reject", message: guardText("冲突检查暂不可用，请停止修改此文件并向用户报告。", "Conflict check unavailable. Stop editing this file and report to the user.") };
         if (internalFailures.get(file) === 2) { internalFailures.set(file, 3); options.unavailable?.(file); }
       } else for (const registration of options.handlers) {
         const handler = typeof registration === "function" ? registration : registration.handle;
@@ -88,7 +90,7 @@ export function createPermissionDispatcher(options: {
         if (approval) approvals.push(approval);
         if (decision.onApproved && decision.onApproved !== approval) approvals.push(decision.onApproved);
       }
-      if (signal.aborted) throw new Error("审批分析已取消");
+      if (signal.aborted) throw new Error(guardText("审批分析已取消", "Approval analysis was cancelled"));
       if (decision.reply === "once") for (const approve of approvals) await awaitSignal(Promise.resolve().then(approve), signal);
       if ((internalFailures.get(file) ?? 0) < 2) {
         internalFailures.delete(file);
@@ -101,14 +103,14 @@ export function createPermissionDispatcher(options: {
         internalFailures.delete(requestedFile);
       }
       else if (!signal.aborted) internalFailures.set(file, (internalFailures.get(file) ?? 0) + 1);
-      decision = { reply: "reject", message: error instanceof PermissionEditRejected ? reason : `冲突检查拒绝本次修改，原因：${reason}。请停止重复提交同一修改并向用户报告。` };
+      decision = { reply: "reject", message: error instanceof PermissionEditRejected ? reason : guardText(`冲突检查拒绝本次修改，原因：${reason}。请停止重复提交同一修改并向用户报告。`, `The conflict check rejected this edit: ${reason}. Stop resubmitting the same edit and report to the user.`) };
       await trace(error instanceof PermissionEditRejected ? "permission_rejected" : "permission_handler_error", { requestId: request.id, file, reason });
     } finally {
       deferred.delete(request.id);
       earlyResolutions.delete(request.id);
     }
     try {
-      if (signal.aborted && decision.reply === "once") decision = { reply: "reject", message: "审批分析已取消，本次修改未获批准。" };
+      if (signal.aborted && decision.reply === "once") decision = { reply: "reject", message: guardText("审批分析已取消，本次修改未获批准。", "Approval analysis was cancelled; this edit was not approved.") };
       await options.reply({ requestId: request.id, sessionId: request.sessionID, reply: decision.reply === "once" ? "once" : "reject", ...(decision.message ? { message: decision.message } : {}) });
       await trace("permission_reply", { requestId: request.id, sessionId: request.sessionID, reply: decision.reply, message: decision.message, approvalWaitMs: performance.now() - startedAt });
     } catch (error) {

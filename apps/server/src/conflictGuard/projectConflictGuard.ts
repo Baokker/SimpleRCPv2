@@ -36,6 +36,7 @@ import { createServerAdjudication, type ServerAdjudicationConfig } from "./adjud
 import { createProjectAgentGuard } from "./projectAgentGuard.js";
 import { createProjectArbitration } from "./projectArbitration.js";
 import { createIntentReviewer, type IntentReview } from "./intentReview.js";
+import { guardText } from "./lang.js";
 import type { AgentIntent, ArbitrationMode } from "@simplercp/conflict-guard";
 import { resolveWorkspacePath } from "../workspace.js";
 
@@ -94,7 +95,7 @@ export function createProjectConflictGuard(options: {
   const mirrors = new Map<string, { text: string; version: number; stop: () => void; document: Y.Doc }>();
   const undoManagers = new Map<string, Y.UndoManager>();
   const undoBaselines = new Map<string, number>();
-  let revertFailure = "当前状态不允许撤回";
+  let revertFailure = guardText("当前状态不允许撤回", "The current state does not allow a revert");
   const revertOrigins = new Map<Y.UndoManager, string>();
   const originMembers = new Map<object, string>();
   const memberOrigins = new Map<string, object>();
@@ -145,11 +146,11 @@ export function createProjectConflictGuard(options: {
       if ([...cluster.left, ...cluster.right].some((symbol) => !symbol)) throw new Error("研判输入缺少簇内符号");
       const input = buildAdjudicationInput({ left: { actor: pair.left.actor, symbol: left }, right: { actor: pair.right.actor, symbol: right }, cluster, path: pair.path, nested: false, typeOnly: Boolean(pair.path?.typeOnly), project: { ...semanticIndex, readFile: semanticFiles.readFile } }, local, adjudicationSettings, semanticFiles.contextFiles(), clock.now);
       if (adjudicationSettings.strategy === "G3a") {
-        void adjudication.judgeWithUpdates(input, local, signal, pair.syntaxWait, complete).catch(() => { if (!signal.aborted) complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: "研判失败，已降级为警告。" }); });
+        void adjudication.judgeWithUpdates(input, local, signal, pair.syntaxWait, complete).catch(() => { if (!signal.aborted) complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: guardText("研判失败，已降级为警告。", "Judgment failed; degraded to a warning.") }); });
       } else {
-        void adjudication.judge(input, local, signal, pair.syntaxWait).then(complete).catch(() => { if (!signal.aborted) complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: "研判失败，已降级为警告。" }); });
+        void adjudication.judge(input, local, signal, pair.syntaxWait).then(complete).catch(() => { if (!signal.aborted) complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: guardText("研判失败，已降级为警告。", "Judgment failed; degraded to a warning.") }); });
       }
-    } catch { complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: "研判失败，已降级为警告。" }); }
+    } catch { complete({ ...local, decision: "warn", ruleId: "model-unavailable", summary: guardText("研判失败，已降级为警告。", "Judgment failed; degraded to a warning.") }); }
   } } : {}), intervene: options.config.mode === "rules" || options.config.mode === "full", onError(error) { console.error("Conflict guard pair classification failed", error); }, onEvent(event) {
     if (event.type === "t0_warning") {
       t0Warnings.push({ id: String(event.id), memberId: String(event.memberId), pairId: String(event.pairId), summary: String(event.summary), at: clock.now() });
@@ -171,7 +172,7 @@ export function createProjectConflictGuard(options: {
       const find = (side: { actor: ActorRef; symbol: string }) => sets.find((set) => actorKey(set.actor) === actorKey(side.actor))?.files && [...(sets.find((set) => actorKey(set.actor) === actorKey(side.actor))?.files.values() ?? [])].flatMap((file) => file.symbols ?? []).find((symbol) => symbol.key === side.symbol);
       const left = find(pair.left);
       const right = find(pair.right);
-      if (!left || !right) return { zone: "grey", decision: "warn", ruleId: "semantic-interaction-uncertain", summary: "修改可能互相影响，需要进一步判断。", evidence: [], contractChanged: { left: false, right: false } };
+      if (!left || !right) return { zone: "grey", decision: "warn", ruleId: "semantic-interaction-uncertain", summary: guardText("修改可能互相影响，需要进一步判断。", "The edits may affect each other; further judgment is needed."), evidence: [], contractChanged: { left: false, right: false } };
       return classify({ left: { actor: pair.left.actor, symbol: left }, right: { actor: pair.right.actor, symbol: right }, path: pair.path, nested: pair.distance === 0 && pair.left.symbol !== pair.right.symbol, typeOnly: Boolean(pair.path?.typeOnly), project: semanticIndex, bodyUnrelatedMaxAdjacentLines: options.config.bodyUnrelatedMaxAdjacentLines });
   } });
   const pairCoordinator: PairCoordinator = session.coordinator;
@@ -244,7 +245,7 @@ export function createProjectConflictGuard(options: {
     changed: () => { stateVersion += 1; options.onStateChanged?.(stateVersion); options.onPersistenceStateChanged?.(); }
   });
   const advice = options.config.mode === "full" && options.config.adjudication ? createServerAdjudication({ ...options.config.adjudication, settings: { ...adjudicationSettings, strategy: "G1", point: "T2", hardDeadlineMs: 30_000 } }, clock, options.sensitiveValues ?? [], (call) => { void appendTrace({ type: "provider_call", ...call, purpose: "compromise" }); }, (subscription) => { void appendTrace({ type: "provider_subscription", ...subscription, purpose: "compromise" }); }) : undefined;
-  const arbitration = createProjectArbitration({ projectId: options.projectId, clock, mode: options.config.arbitration ?? "owner", injection: options.config.intentInjection ?? true, guard: agentGuard, index: semanticIndex, active: () => semantic.getActiveChangeSets(), display: options.displayActor ?? (() => "协作成员"), sensitiveValues: options.sensitiveValues ?? [], emit: (event) => { void appendTrace(event); }, changed: () => { stateVersion += 1; options.onStateChanged?.(stateVersion); },
+  const arbitration = createProjectArbitration({ projectId: options.projectId, clock, mode: options.config.arbitration ?? "owner", injection: options.config.intentInjection ?? true, guard: agentGuard, index: semanticIndex, active: () => semantic.getActiveChangeSets(), display: options.displayActor ?? (() => guardText("协作成员", "Collaborator")), sensitiveValues: options.sensitiveValues ?? [], emit: (event) => { void appendTrace(event); }, changed: () => { stateVersion += 1; options.onStateChanged?.(stateVersion); },
     enforceIntents: ["rules", "full"].includes(options.config.mode),
     ...(options.reviewIntents ? { reviewIntents: options.reviewIntents } : options.config.mode === "full" && options.config.adjudication && options.config.adjudication.mode !== "replay" && !options.config.adjudication.judges && process.env.SIMPLERCP_SKIP_MODEL_REQUESTS !== "true" ? { reviewIntents: createIntentReviewer({ ...options.config.adjudication.deepseek, sensitiveValues: options.sensitiveValues ?? [], report: (event) => { void appendTrace(event); } }) } : {}),
     resolveHuman(conflict, yielding) {
@@ -281,7 +282,7 @@ export function createProjectConflictGuard(options: {
       }
       const left = session.symbolFor(record.pair.left.actor, record.pair.left.symbol);
       const right = session.symbolFor(record.pair.right.actor, record.pair.right.symbol);
-      const conflict = createGuardConflict({ record, self: human.actor, otherDisplayName: options.displayActor?.(other.actor) ?? "另一位成员的 Agent", otherChange: session.symbolFor(other.actor, other.symbol) });
+      const conflict = createGuardConflict({ record, self: human.actor, otherDisplayName: options.displayActor?.(other.actor) ?? guardText("另一位成员的 Agent", "another member's Agent"), otherChange: session.symbolFor(other.actor, other.symbol) });
       if (conflict) arbitration.observe(conflict, left && right ? { left: { actor: record.pair.left.actor, symbol: left }, right: { actor: record.pair.right.actor, symbol: right }, path: record.pair.path, nested: false, typeOnly: false, project: semanticIndex } : undefined);
       return;
     }
@@ -648,7 +649,7 @@ export function createProjectConflictGuard(options: {
         const self = [record.pair.left, record.pair.right].find((side) => side.actor.kind === "human" && side.actor.memberId === memberId) ?? record.pair.left;
         const other = actorKey(self.actor) === actorKey(record.pair.left.actor) ? record.pair.right : record.pair.left;
         const otherChange = sets.find((set) => actorKey(set.actor) === actorKey(other.actor))?.files.get(other.symbol.split("#")[0]!)?.symbols?.find((symbol) => symbol.key === other.symbol);
-        const conflict = createGuardConflict({ record, self: self.actor, otherDisplayName: options.displayActor?.(other.actor) ?? "协作成员", otherChange });
+        const conflict = createGuardConflict({ record, self: self.actor, otherDisplayName: options.displayActor?.(other.actor) ?? guardText("协作成员", "Collaborator"), otherChange });
         return { ...record, conflict, warningKey: warningKey(record), acknowledged: Boolean(memberId && acknowledgedWarnings.has(memberId, record.pair.id, record.revision, warningKey(record))) };
       }),
       agentNotices: agentGuard.notices(memberId),
@@ -759,7 +760,7 @@ export function createProjectConflictGuard(options: {
     return true;
   }
   function revertPair(pairId: string, identity: ActorRef | string, automatic = false) {
-    revertFailure = "当前状态不允许撤回";
+    revertFailure = guardText("当前状态不允许撤回", "The current state does not allow a revert");
     if (options.config.mode !== "rules" && options.config.mode !== "full") return false;
     const record = pairCoordinator.get(pairId);
     if (!record || record.status !== "judged" || record.verdict?.decision !== "lock") return false;
@@ -788,9 +789,9 @@ export function createProjectConflictGuard(options: {
       reversible ||= after !== mirror.text;
       const valid = isSourceParsable(file, after);
       undo.destroy(); preview.destroy();
-      if (!valid) { revertFailure = "撤回会与他人的修改交叠，请在聊天中协商"; return false; }
+      if (!valid) { revertFailure = guardText("撤回会与他人的修改交叠，请在聊天中协商", "The revert would overlap another participant's edits; discuss it in chat"); return false; }
     }
-    if (!reversible) { revertFailure = "没有可撤回的修改"; return false; }
+    if (!reversible) { revertFailure = guardText("没有可撤回的修改", "There are no edits to revert"); return false; }
     let changed = false;
     for (const file of files) {
       const key = `${memberId}:${file}`;
@@ -807,7 +808,7 @@ export function createProjectConflictGuard(options: {
       if (before !== after) tracker.closeMemberFile({ kind: "human", memberId }, file);
       scheduleSemanticUpdate(file);
     }
-    if (!changed) { revertFailure = "没有可撤回的修改"; return false; }
+    if (!changed) { revertFailure = guardText("没有可撤回的修改", "There are no edits to revert"); return false; }
     pairCoordinator.requestResolution(pairId, "reverted");
     updateSemantic();
     if (!automatic) uiActionCount += 1;

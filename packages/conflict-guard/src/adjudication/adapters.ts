@@ -56,9 +56,9 @@ export function createJevJudge(options: HttpOptions & { proxyUrl?: string }): Fa
 }
 
 export function createDeepJudge(options: HttpOptions & { name: "deepseek" | "openai-compatible"; model: string }): DeepJudge {
-  return { name: options.name, model: options.model, cacheParameters: { endpoint: options.baseUrl ?? "https://api.deepseek.com/v1", temperature: 0, response_format: { type: "json_object" }, thinking: options.name === "deepseek" }, async judge(input, { reasoning }, signal) {
+  return { name: options.name, model: options.model, cacheParameters: { endpoint: options.baseUrl ?? "https://api.deepseek.com/v1", temperature: 0, response_format: { type: "json_object" }, thinking: options.name === "deepseek", ...(options.config.language === "en" ? { language: "en" } : {}) }, async judge(input, { reasoning }, signal) {
     const started = options.now();
-    const raw = await request(options, `${(options.baseUrl ?? "https://api.deepseek.com/v1").replace(/\/$/, "")}/chat/completions`, { model: options.model, temperature: 0, response_format: { type: "json_object" }, ...(options.name === "deepseek" ? { thinking: { type: reasoning ? "enabled" : "disabled" } } : {}), messages: [{ role: "system", content: deepInstructionsFor(input.promptVersion) }, { role: "user", content: JSON.stringify(input) }] }, signal);
+    const raw = await request(options, `${(options.baseUrl ?? "https://api.deepseek.com/v1").replace(/\/$/, "")}/chat/completions`, { model: options.model, temperature: 0, response_format: { type: "json_object" }, ...(options.name === "deepseek" ? { thinking: { type: reasoning ? "enabled" : "disabled" } } : {}), messages: [{ role: "system", content: deepInstructionsFor(input.promptVersion, options.config.language) }, { role: "user", content: JSON.stringify(input) }] }, signal);
     if (raw.model !== options.model) throw new ProviderError("invalid-format", "provider model version mismatch");
     if (!Array.isArray(raw.choices) || raw.choices.length !== 1) throw new ProviderError("invalid-format");
     const message = object(object(raw.choices[0]).message);
@@ -69,7 +69,7 @@ export function createDeepJudge(options: HttpOptions & { name: "deepseek" | "ope
     string(result.summary);
     const explanation = string(result.userExplanation);
     const action = string(result.suggestedAction);
-    if (!/[\u4e00-\u9fff]/u.test(explanation) || !/[\u4e00-\u9fff]/u.test(action)) throw new ProviderError("invalid-format");
+    if (options.config.language !== "en" && (!/[\u4e00-\u9fff]/u.test(explanation) || !/[\u4e00-\u9fff]/u.test(action))) throw new ProviderError("invalid-format");
     const evidence = result.evidence.map((entry) => { const item = object(entry); if (Object.keys(item).sort().join(",") !== "path,reason,symbol") throw new ProviderError("invalid-format"); return { path: string(item.path), symbol: string(item.symbol), reason: string(item.reason) }; });
     const usage = raw.usage ? object(raw.usage) : {};
     return { decision: decision(result.decision), confidence: probability(result.confidence), evidence, userExplanation: explanation, suggestedAction: action, latencyMs: Math.max(0, options.now() - started), raw, usage: tokens(usage.prompt_tokens, usage.completion_tokens) };
@@ -138,7 +138,7 @@ export function createCompatibleFastJudge(options: HttpOptions & { model: string
 export function createJudgeRegistry(options: { fetch: typeof fetch; now(): number; config: AdjudicationConfig; jev: { apiKey?: string; baseUrl?: string; proxyUrl?: string }; deepseek: { apiKey?: string; baseUrl?: string; model: string }; minimax?: Omit<MiniMaxOptions, "fetch" | "now">; compatible?: { apiKey?: string; baseUrl: string; model: string }; fastJudges?: FastJudge[]; deepJudges?: DeepJudge[] }) {
   const fast = new Map<string, FastJudge>([["jev", createJevJudge({ ...options, ...options.jev })]]);
   const deep = new Map<string, DeepJudge>([["deepseek", createDeepJudge({ ...options, ...options.deepseek, name: "deepseek" })]]);
-  deep.set("minimax", createMiniMaxJudge({ ...options, model: "MiniMax-M3", ...options.minimax }));
+  deep.set("minimax", createMiniMaxJudge({ ...options, model: "MiniMax-M3", language: options.config.language, ...options.minimax }));
   if (options.compatible) {
     deep.set("openai-compatible", createDeepJudge({ ...options, ...options.compatible, name: "openai-compatible" }));
     fast.set("openai-compatible", createCompatibleFastJudge({ ...options, ...options.compatible }));

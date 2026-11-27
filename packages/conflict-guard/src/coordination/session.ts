@@ -10,6 +10,7 @@ import { symbolContractChanged, type ZoneVerdict } from "../routing/classifier.j
 import { createPairCoordinator, type PairEvent, type PairAdjudicator, type PairRevisionMode, type PairCloseReason, type JudgementQueue } from "./pairState.js";
 import type { ConflictGuardClock } from "../tracking/tracker.js";
 import { createSyntaxWaitTracker, declarationSyntax } from "../adjudication/syntax.js";
+import { guardText } from "../util/lang.js";
 
 export interface FrozenRegion {
   pairId: string;
@@ -58,7 +59,7 @@ export function createSessionCoordinator(options: {
     try { return options.classify(pair); }
     catch (error) {
       options.onError(error, pair.id);
-      return { zone: "grey", decision: "warn", ruleId: "policy-error", summary: "判定计算失败，请共同检查修改。", evidence: [], contractChanged: { left: false, right: false }, typecheck: { ran: false, skipped: "规则判定异常" } };
+      return { zone: "grey", decision: "warn", ruleId: "policy-error", summary: guardText("判定计算失败，请共同检查修改。", "The decision failed; check the edits together."), evidence: [], contractChanged: { left: false, right: false }, typecheck: { ran: false, skipped: "规则判定异常" } };
     }
   } });
   const emit = (event: Record<string, unknown>) => options.onEvent?.({ at: options.now(), ...event });
@@ -199,7 +200,7 @@ export function createSessionCoordinator(options: {
         const file = side.symbol.slice(0, side.symbol.indexOf("#"));
         const symbol = options.index.symbolsInFile(file).find((entry) => entry.key === side.symbol);
         if (!symbol) continue;
-        target.set(key, { pairId: record.pair.id, actor: side.actor, symbol: side.symbol, file, start: symbol.start, end: symbol.end, summary: isAnalyzing ? "分析中，文本继续同步。" : record.verdict!.summary });
+        target.set(key, { pairId: record.pair.id, actor: side.actor, symbol: side.symbol, file, start: symbol.start, end: symbol.end, summary: isAnalyzing ? guardText("分析中，文本继续同步。", "Analyzing; text keeps syncing.") : record.verdict!.summary });
       }
     }
     for (const key of frozen.keys()) if (!active.has(key)) frozen.delete(key);
@@ -253,7 +254,7 @@ export function createSessionCoordinator(options: {
         const id = `${batch.id}:${pairId}`;
         if (warnings.has(id)) continue;
         warnings.add(id);
-        emit({ type: "t0_warning", id, pairId, revision, targetSymbol, batchId: batch.id, memberId: batch.actor.memberId, targetActor: batch.actor, actor: entry.actor, symbol: entry.symbol, summary: `正在修改你依赖的 ${entry.symbol.slice(entry.symbol.indexOf("#") + 1)}：外部接口已改变。` });
+        emit({ type: "t0_warning", id, pairId, revision, targetSymbol, batchId: batch.id, memberId: batch.actor.memberId, targetActor: batch.actor, actor: entry.actor, symbol: entry.symbol, summary: guardText(`正在修改你依赖的 ${entry.symbol.slice(entry.symbol.indexOf("#") + 1)}：外部接口已改变。`, `Someone is editing ${entry.symbol.slice(entry.symbol.indexOf("#") + 1)}, which you depend on: its public interface changed.`) });
       }
     }
   }

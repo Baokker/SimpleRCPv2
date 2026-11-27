@@ -1,5 +1,6 @@
 import type { AgentRunActivity } from "@simplercp/shared";
 import type { AgentRuntimeEvent } from "./agentRuntime.js";
+import { guardText } from "../conflictGuard/lang.js";
 
 export function createAgentProgress(startedAt: string, config?: AgentRunActivity["config"]) {
   const activity: AgentRunActivity = { phase: "first-request", updatedAt: startedAt, tools: [], reasoning: [], ...(config ? { config: { ...config } } : {}) };
@@ -53,7 +54,7 @@ export function createAgentProgress(startedAt: string, config?: AgentRunActivity
           activity.tools = activity.tools.filter((entry) => entry.id !== id);
           if (part.state.status === "pending" || part.state.status === "running") {
             const input = part.state.input ?? {};
-            activity.tools.push({ id, name: part.tool, summary: compact(input.filePath ?? input.filepath ?? input.path ?? input.command ?? input.cmd) || current?.summary || "正在准备工具参数", startedAt: current?.startedAt ?? at, status: part.state.status });
+            activity.tools.push({ id, name: part.tool, summary: compact(input.filePath ?? input.filepath ?? input.path ?? input.command ?? input.cmd) || current?.summary || guardText("正在准备工具参数", "Preparing tool arguments"), startedAt: current?.startedAt ?? at, status: part.state.status });
             activity.phase = "tool";
           } else activity.phase = activity.tools.length ? "tool" : "streaming";
         }

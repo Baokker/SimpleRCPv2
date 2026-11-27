@@ -1,3 +1,4 @@
+import { guardText } from "../util/lang.js";
 import type { CandidatePair } from "../routing/candidates.js";
 import type { ZoneVerdict } from "../routing/classifier.js";
 import type { ConflictGuardClock } from "../tracking/tracker.js";
@@ -196,7 +197,7 @@ export function createPairCoordinator(options: { now(): number; classify(pair: C
         applyVerdict(record, final, previous);
       };
       try { options.adjudicate(record.pair, verdict, request.signal, complete); }
-      catch { complete({ ...verdict, decision: "warn", ruleId: "model-unavailable", summary: "研判失败，已降级为警告。" }); }
+      catch { complete({ ...verdict, decision: "warn", ruleId: "model-unavailable", summary: guardText("研判失败，已降级为警告。", "Judgment failed; degraded to a warning.") }); }
       return;
     }
     results.set(cacheKey, { verdict, pair: record.pair });
@@ -282,7 +283,7 @@ export function createPairCoordinator(options: { now(): number; classify(pair: C
       const record = records.get(id);
       if (!record || !record.lastAttempt?.deferred || record.status === "closed") return;
       const { deferred: _deferred, ...attempt } = record.lastAttempt;
-      applyVerdict(record, { ...attempt, ruleId: "syntax-incomplete-final", summary: "修改结束时声明仍不完整，请双方检查代码。", localOnly: true });
+      applyVerdict(record, { ...attempt, ruleId: "syntax-incomplete-final", summary: guardText("修改结束时声明仍不完整，请双方检查代码。", "The declaration is still incomplete at the end of the edit; both sides should check the code."), localOnly: true });
     },
     resumeSyntax(id: string) {
       const record = records.get(id);

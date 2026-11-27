@@ -1,3 +1,4 @@
+import { guardText } from "../../util/lang.js";
 import { hasTypeAnnotation, parseChangeSource, referencesName, requiredMembers } from "../contracts.js";
 import { verdict, type ZoneRule } from "./context.js";
 
@@ -9,7 +10,7 @@ export const interfaceRequiredMemberIncompatible: ZoneRule = (context) => {
     const after = requiredMembers(parseChangeSource(producer, producer.after));
     const added = [...after].filter((member) => !before.has(member));
     const consumerSource = parseChangeSource(consumer, consumer.after);
-    if (added.some((member) => !referencesName(consumerSource, member)) && hasTypeAnnotation(consumerSource)) return verdict(context, "black", "lock", "interface-required-member-incompatible", "一侧增加了接口必需成员，另一侧仍使用旧对象结构。", [{ file: producer.file, detail: `接口新增必需成员 ${added.join(", ")}` }]);
+    if (added.some((member) => !referencesName(consumerSource, member)) && hasTypeAnnotation(consumerSource)) return verdict(context, "black", "lock", "interface-required-member-incompatible", guardText("一侧增加了接口必需成员，另一侧仍使用旧对象结构。", "One side added a required interface member; the other side still uses the old object shape."), [{ file: producer.file, detail: `接口新增必需成员 ${added.join(", ")}` }]);
   }
   return undefined;
 };

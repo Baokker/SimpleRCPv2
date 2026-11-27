@@ -1,3 +1,4 @@
+import { guardText } from "../util/lang.js";
 import diff from "fast-diff";
 import { diffLines } from "diff";
 import { createHash } from "node:crypto";
@@ -109,7 +110,7 @@ export async function evaluateAgentChanges(options: {
     const side = (target: typeof pair.left) => ({ actor: target.actor, symbol: semantic.getActiveChangeSets().find((set) => actorKey(set.actor) === actorKey(target.actor))!.files.get(target.symbol.slice(0, target.symbol.indexOf("#")))!.symbols!.find((symbol) => symbol.key === target.symbol)! });
     const inputFor = (candidate: typeof pair): ZoneInput => ({ left: side(candidate.left), right: side(candidate.right), path: candidate.path, nested: candidate.distance === 0 && candidate.left.symbol !== candidate.right.symbol, typeOnly: Boolean(candidate.path?.typeOnly), project: index, bodyUnrelatedMaxAdjacentLines: options.bodyUnrelatedMaxAdjacentLines, cluster: { left: (candidate.left.symbols ?? [candidate.left.symbol]).map((symbol) => side({ ...candidate.left, symbol }).symbol), right: (candidate.right.symbols ?? [candidate.right.symbol]).map((symbol) => side({ ...candidate.right, symbol }).symbol), paths: candidate.relations?.map((relation) => relation.path) ?? [candidate.path] } });
     let input = inputFor(pair);
-    const unavailable: ZoneVerdict = { zone: "grey", decision: "lock", ruleId: "agent-analysis-unavailable", summary: "冲突检查暂不可用，请停止修改此文件并向用户报告。", evidence: [], contractChanged: { left: false, right: false } };
+    const unavailable: ZoneVerdict = { zone: "grey", decision: "lock", ruleId: "agent-analysis-unavailable", summary: guardText("冲突检查暂不可用，请停止修改此文件并向用户报告。", "Conflict check unavailable. Stop editing this file and report to the user."), evidence: [], contractChanged: { left: false, right: false } };
     let finish!: () => void;
     const done = new Promise<void>((resolve) => { finish = resolve; });
     const coordinator = createPairCoordinator({ now: options.now, resultCache: options.resultCache, classify: (candidate) => {
@@ -122,7 +123,7 @@ export async function evaluateAgentChanges(options: {
       combined.addEventListener("abort", abort, { once: true });
       if (combined.aborted) { abort(); return; }
       try {
-        void options.adjudicate!(input, local, combined).then((result) => complete(result.adjudication?.status === "degraded" ? { ...result, decision: "lock", ruleId: "agent-analysis-unavailable", summary: "Agent 研判未完成，本次修改未获批准，请停止重复提交同一修改并向用户报告。" } : result), (error) => { options.onError?.(error); complete(unavailable); }).finally(() => combined.removeEventListener("abort", abort));
+        void options.adjudicate!(input, local, combined).then((result) => complete(result.adjudication?.status === "degraded" ? { ...result, decision: "lock", ruleId: "agent-analysis-unavailable", summary: guardText("Agent 研判未完成，本次修改未获批准，请停止重复提交同一修改并向用户报告。", "Agent judgment did not finish; this edit was not approved. Stop resubmitting it and report to the user.") } : result), (error) => { options.onError?.(error); complete(unavailable); }).finally(() => combined.removeEventListener("abort", abort));
       } catch (error) { combined.removeEventListener("abort", abort); options.onError?.(error); complete(unavailable); }
     } } : {}) });
     coordinator.onEvent((event) => {
@@ -200,7 +201,7 @@ export function selectAgentReverts(baseline: string, agent: string, current: str
     const touched = intervening.some((edit) => edit.length > 0 ? edit.from < end && edit.from + edit.length > change.from || change.after.length === 0 && edit.from <= change.from && edit.from + edit.length >= change.from : edit.from > change.from && edit.from < end || change.after.length === 0 && edit.from === change.from);
     const shift = intervening.filter((edit) => edit.from + edit.length <= change.from).reduce((total, edit) => total + edit.inserted - edit.length, 0);
     const from = change.from + shift;
-    if (touched || current.slice(from, from + change.after.length) !== change.after) { skipped.push({ from, reason: "其他参与者已修改此处，需要人工处理。" }); continue; }
+    if (touched || current.slice(from, from + change.after.length) !== change.after) { skipped.push({ from, reason: guardText("其他参与者已修改此处，需要人工处理。", "Another participant changed this region; manual handling is required.") }); continue; }
     edits.push({ from, deleted: change.after, inserted: change.before });
     reverted.push({ from, beforeHash: hash(change.before), afterHash: hash(change.after) });
   }
@@ -222,10 +223,10 @@ export function mergeAgentProposal(proposal: AgentTextProposal, current: string)
       if (!other.deleted.length) return other.from > edit.from && other.from < end;
       return edit.from < otherEnd && other.from < end;
     });
-    if (overlaps) throw new Error(`${proposal.file} 的修改范围内已有其他参与者的编辑，请重新读取后再修改`);
+    if (overlaps) throw new Error(guardText(`${proposal.file} 的修改范围内已有其他参与者的编辑，请重新读取后再修改`, `Another participant edited the range of ${proposal.file}; reread the file and edit again`));
     const shift = shared.filter((other) => other.from + other.deleted.length <= edit.from).reduce((total, other) => total + other.inserted.length - other.deleted.length, 0);
     const from = edit.from + shift;
-    if (text.slice(from, from + edit.deleted.length) !== edit.deleted) throw new Error(`${proposal.file} 的共享文本与修改提案不匹配，请重新读取后再修改`);
+    if (text.slice(from, from + edit.deleted.length) !== edit.deleted) throw new Error(guardText(`${proposal.file} 的共享文本与修改提案不匹配，请重新读取后再修改`, `The shared text of ${proposal.file} does not match the proposal; reread the file and edit again`));
     text = text.slice(0, from) + edit.inserted + text.slice(from + edit.deleted.length);
   }
   return { ...proposal, before: current, after: text };

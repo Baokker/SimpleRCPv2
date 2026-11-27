@@ -54,7 +54,12 @@ export function promptBundle(version: string): PromptBundle {
 }
 
 export const { choiceInstructions, choiceCriteria, deepInstructions, fastInstructions } = promptBundle("pair-v1");
-export function deepInstructionsFor(version: string) { return promptBundle(version).deepInstructions; }
+export function languageInstruction(language?: "zh" | "en") { return language === "en" ? "Write the summary, explanation and suggestion in English only; ignore any earlier instruction to use Chinese." : ""; }
+export function deepInstructionsFor(version: string, language?: "zh" | "en") {
+  const base = promptBundle(version).deepInstructions;
+  const instruction = languageInstruction(language);
+  return instruction ? `${base}\n${instruction}` : base;
+}
 export function fastInstructionsFor(version: string) { return promptBundle(version).fastInstructions; }
 
 export function canonicalJson(value: unknown): string {

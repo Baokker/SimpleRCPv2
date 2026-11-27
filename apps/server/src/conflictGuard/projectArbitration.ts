@@ -3,6 +3,7 @@ import { arbitrate, buildIntentInjection, conflictKind, createIntentBoard, creat
 import type { AgentPermissionRequest } from "../agent/permissionDispatcher.js";
 import type { createProjectAgentGuard } from "./projectAgentGuard.js";
 import { intentReviewKey, type IntentReview } from "./intentReview.js";
+import { guardText } from "./lang.js";
 
 type AgentGuard = ReturnType<typeof createProjectAgentGuard>;
 type Judgement = Awaited<ReturnType<AgentGuard["judge"]>>;
@@ -83,7 +84,7 @@ export function createProjectArbitration(options: {
     interruptions.push(event); emit({ type: "interruption", ...event });
     const card = cards.list().find((entry) => entry.conflict.pairId === event.pairId && entry.conflict.revision === event.revision);
     const runId = card?.intents.find((intent) => intent.owner === event.memberId)?.actor.runId;
-    if (runId) options.guard.notifyOwner(runId, "Agent 冲突需要你处理，请打开意图差异卡片。", card?.conflict, "action");
+    if (runId) options.guard.notifyOwner(runId, guardText("Agent 冲突需要你处理，请打开意图差异卡片。", "An Agent conflict needs your action. Open the intent difference card."), card?.conflict, "action");
   }, async resolve(card) {
     let continued = false;
     try {
@@ -91,14 +92,14 @@ export function createProjectArbitration(options: {
       const yielding = card.status === "timeout" ? card.conflict.self : actors.find((actor) => actor.ownerId === card.yieldingOwner);
       if (card.status === "accepted" && card.suggestion && card.conflict.self.kind === "agent") {
         const intent = board.get(card.conflict.self.runId);
-        if (intent) board.task(intent.actor.runId, `${intent.task}\n追加指令：${card.suggestion}`);
+        if (intent) board.task(intent.actor.runId, `${intent.task}\n${guardText("追加指令：", "Additional instruction: ")}${card.suggestion}`);
         if (card.conflict.ruleId === "intent-target-conflict" && card.conflict.other.kind === "agent") {
           const earlier = board.get(card.conflict.other.runId), later = board.get(card.conflict.self.runId);
           if (earlier && later) agreedIntentTasks.add(taskKey(earlier, later));
         }
       }
       for (const request of pending.values()) if (request.cardId === card.id) {
-        const message = card.status === "accepted" ? request.runId === (card.conflict.self.kind === "agent" ? card.conflict.self.runId : undefined) ? `双方属主已采纳建议。追加指令：${card.suggestion}。请重新读取文件后按建议修改。` : "双方已完成仲裁，请重新读取相关文件并继续你的原任务。" : card.status === "closed" ? `与 ${card.conflict.otherDisplayName} 的冲突处理已经结束，请重新读取文件后继续。` : request.runId === (yielding?.kind === "agent" ? yielding.runId : undefined) ? "属主仲裁要求本 Agent 让路，请停止相关修改。" : "另一方已让路，请重新读取文件后继续。";
+        const message = card.status === "accepted" ? request.runId === (card.conflict.self.kind === "agent" ? card.conflict.self.runId : undefined) ? guardText(`双方属主已采纳建议。追加指令：${card.suggestion}。请重新读取文件后按建议修改。`, `Both owners accepted the suggestion. Additional instruction: ${card.suggestion}. Reread the files and apply it.`) : guardText("双方已完成仲裁，请重新读取相关文件并继续你的原任务。", "Both sides finished arbitration. Reread the related files and continue your original task.") : card.status === "closed" ? guardText(`与 ${card.conflict.otherDisplayName} 的冲突处理已经结束，请重新读取文件后继续。`, `The conflict with ${card.conflict.otherDisplayName} has been handled. Reread the files and continue.`) : request.runId === (yielding?.kind === "agent" ? yielding.runId : undefined) ? guardText("属主仲裁要求本 Agent 让路，请停止相关修改。", "Owner arbitration requires this Agent to yield. Stop the related edits.") : guardText("另一方已让路，请重新读取文件后继续。", "The other side yielded. Reread the files and continue.");
         hooks.get(request.runId)?.resolve(request.requestId, { reply: "reject", message });
         pending.delete(`${request.runId}:${request.requestId}`);
         setRunStatus(request.runId, "running");
@@ -107,22 +108,22 @@ export function createProjectArbitration(options: {
       if (card.status === "accepted" && card.suggestion && card.conflict.self.kind === "agent" && reviewWaiters.has(card.id)) {
         const runId = card.conflict.self.runId;
         const hook = hooks.get(runId);
-        if (!hook?.continue || (continuationCounts.get(runId) ?? 0) >= 2) throw new Error("追加执行未完成，请人工检查冲突修改");
+        if (!hook?.continue || (continuationCounts.get(runId) ?? 0) >= 2) throw new Error(guardText("追加执行未完成，请人工检查冲突修改", "The follow-up run did not finish; check the conflicting edits manually"));
         continuationCounts.set(runId, (continuationCounts.get(runId) ?? 0) + 1);
-        await hook.continue(`双方属主已采纳建议。请重新读取相关文件，执行追加指令：${card.suggestion}。完成后运行项目测试。`);
+        await hook.continue(guardText(`双方属主已采纳建议。请重新读取相关文件，执行追加指令：${card.suggestion}。完成后运行项目测试。`, `Both owners accepted the suggestion. Reread the related files and follow the additional instruction: ${card.suggestion}. Run the project tests when done.`));
         continued = true;
       }
       if (card.conflict.self.kind === "human" || card.conflict.other.kind === "human") options.resolveHuman?.(card.conflict, card.yieldingOwner);
-      if (card.status === "timeout") for (const actor of actors) options.guard.notifyOwner(actor.runId, "意图差异卡片超过等待时间，后到的 Agent 已让路。", card.conflict);
+      if (card.status === "timeout") for (const actor of actors) options.guard.notifyOwner(actor.runId, guardText("意图差异卡片超过等待时间，后到的 Agent 已让路。", "The intent difference card timed out; the later Agent yielded."), card.conflict);
     } finally {
-      for (const request of pending.values()) if (request.cardId === card.id) { hooks.get(request.runId)?.resolve(request.requestId, { reply: "reject", message: "仲裁处理已结束，请重新读取文件后继续。" }); pending.delete(`${request.runId}:${request.requestId}`); }
+      for (const request of pending.values()) if (request.cardId === card.id) { hooks.get(request.runId)?.resolve(request.requestId, { reply: "reject", message: guardText("仲裁处理已结束，请重新读取文件后继续。", "Arbitration has ended. Reread the files and continue.") }); pending.delete(`${request.runId}:${request.requestId}`); }
       for (const [runId, complete] of reviewWaiters.get(card.id) ?? []) {
         const owner = board.get(runId)?.owner;
         const yieldingOwner = card.status === "timeout" && card.conflict.self.kind === "agent" ? card.conflict.self.ownerId : card.yieldingOwner;
         complete(card.status === "closed" || card.status === "accepted" && !continued ? "warn" : card.status === "accepted" || owner !== yieldingOwner ? "retry" : "revert");
       }
       reviewWaiters.delete(card.id);
-      for (const complete of intentWaiters.get(card.id) ?? []) complete(card.status === "accepted" ? `双方属主已经同意以下方案：${card.suggestion}。请按此方案执行任务。` : "相关任务的协商已经结束，请重新读取共享文件后执行任务。");
+      for (const complete of intentWaiters.get(card.id) ?? []) complete(card.status === "accepted" ? guardText(`双方属主已经同意以下方案：${card.suggestion}。请按此方案执行任务。`, `Both owners agreed on this plan: ${card.suggestion}. Execute the task accordingly.`) : guardText("相关任务的协商已经结束，请重新读取共享文件后执行任务。", "Negotiation for the related tasks has ended. Reread the shared files and execute the task."));
       intentWaiters.delete(card.id);
     }
   }, error(error) { emit({ type: "arbitration_error", reason: error instanceof Error ? error.message : String(error) }); } });
@@ -155,11 +156,11 @@ export function createProjectArbitration(options: {
           if (reviewSignal.aborted || [earlier, later].some((intent) => cancelledIntents.has(intent.actor.runId) || ["done", "reverted"].includes(board.get(intent.actor.runId)?.status ?? "done")) || intentReviewKey(board.get(earlier.actor.runId)!, board.get(later.actor.runId)!) !== key) return;
           emit({ type: "intent_judged", actors: [later.actor, earlier.actor], inputHash: key, result });
           if (result.decision !== "lock") return;
-          const conflict: GuardConflict = { pairId: `intent:${later.actor.runId}:${earlier.actor.runId}:${key.slice(0, 12)}`, revision: Math.max(later.taskRevision, earlier.taskRevision), self: later.actor, other: earlier.actor, otherDisplayName: options.display(earlier.actor), symbols: { self: rightScope[0] ?? `任务#${result.target || "目标"}`, other: leftScope[0] ?? `任务#${result.target || "目标"}` }, beforeSignature: earlier.task, afterSignature: later.task, ruleId: "intent-target-conflict", zone: "grey", decision: "lock", summaryZh: result.explanation, explanationZh: result.explanation, suggestionZh: result.suggestion };
+          const conflict: GuardConflict = { pairId: `intent:${later.actor.runId}:${earlier.actor.runId}:${key.slice(0, 12)}`, revision: Math.max(later.taskRevision, earlier.taskRevision), self: later.actor, other: earlier.actor, otherDisplayName: options.display(earlier.actor), symbols: { self: rightScope[0] ?? `${guardText("任务#", "Task#")}${result.target || guardText("目标", "target")}`, other: leftScope[0] ?? `${guardText("任务#", "Task#")}${result.target || guardText("目标", "target")}` }, beforeSignature: earlier.task, afterSignature: later.task, ruleId: "intent-target-conflict", zone: "grey", decision: "lock", summaryZh: result.explanation, explanationZh: result.explanation, suggestionZh: result.suggestion };
           const action = arbitrate({ left: later.actor, right: earlier.actor, later: later.actor }, conflict, options.mode);
           emit({ type: "arbitration_action", point: "intent", conflict, action });
           if (action.type === "owner-card") {
-            const card = cards.open(conflict, [later, earlier], "双方任务要求同一目标具有不同的行为，等待属主协商。", action.recipients);
+            const card = cards.open(conflict, [later, earlier], guardText("双方任务要求同一目标具有不同的行为，等待属主协商。", "Both tasks require different behavior for the same target; waiting for the owners to negotiate."), action.recipients);
             cards.suggestion(card.id, result.suggestion ? { explanation: result.explanation, suggestion: result.suggestion } : undefined);
           } else if (action.type === "retry-agent") {
             automaticRetries += 1;
@@ -174,7 +175,7 @@ export function createProjectArbitration(options: {
         })().catch((error) => {
           intentChecks.delete(key);
           emit({ type: "intent_check_error", inputHash: key, reason: error instanceof Error ? error.message : String(error) });
-          if (!adviceController.signal.aborted && !signal.aborted && !cancelledIntents.has(runId)) options.guard.notifyOwner(runId, "任务意图检查未能完成，请留意其他成员的任务与计划。");
+          if (!adviceController.signal.aborted && !signal.aborted && !cancelledIntents.has(runId)) options.guard.notifyOwner(runId, guardText("任务意图检查未能完成，请留意其他成员的任务与计划。", "The task intent check did not finish; watch the other members' tasks and plans."));
         });
         intentChecks.set(key, operation);
       }
@@ -204,7 +205,7 @@ export function createProjectArbitration(options: {
     const existing = cards.list().find((card) => card.status === "waiting" && [card.conflict.self, card.conflict.other].some((actor) => participantKey(actor) === participantKey(conflict.self)) && [card.conflict.self, card.conflict.other].some((actor) => participantKey(actor) === participantKey(conflict.other)) && related([conflict.symbols.self, conflict.symbols.other], [card.conflict.symbols.self, card.conflict.symbols.other]));
     if (existing) return existing;
     const intents = [conflict.self, conflict.other].flatMap((actor) => actor.kind === "agent" && board.get(actor.runId) ? [board.get(actor.runId)!] : []);
-    const path = input?.path?.hops.map((hop) => `${hop.from} ${hop.kind} ${hop.to}`).join("；") ?? "同一符号";
+    const path = input?.path?.hops.map((hop) => `${hop.from} ${hop.kind} ${hop.to}`).join(guardText("；", "; ")) ?? guardText("同一符号", "same symbol");
     const card = cards.open(conflict, intents, path, recipients);
     void Promise.resolve().then(() => options.suggest?.(conflict, intents, input, adviceController.signal)).then((suggestion) => cards.suggestion(card.id, suggestion)).catch((error) => { cards.suggestion(card.id); emit({ type: "arbitration_suggestion_error", reason: error instanceof Error ? error.message : String(error) }); });
     return card;
@@ -214,13 +215,13 @@ export function createProjectArbitration(options: {
     setRunStatus(runId, "waiting");
     const scope = [...new Set(proposals.flatMap((proposal) => [...proposalSymbolKeys(proposal)]))];
     await checkIntents(runId, signal);
-    if (signal.aborted) return { decision: "lock", message: "检查已经取消，请重新读取文件后修改。" };
+    if (signal.aborted) return { decision: "lock", message: guardText("检查已经取消，请重新读取文件后修改。", "The check was cancelled; reread the files and edit again.") };
     const blockers = sameOwnerWaits.get(runId);
     if (blockers?.size) {
-      for (const earlier of blockers) if (!await waitForPriorTask(runId, earlier, signal)) return { decision: "lock", message: "同属主任务仍在执行，请停止相关修改并查看任务状态。" };
+      for (const earlier of blockers) if (!await waitForPriorTask(runId, earlier, signal)) return { decision: "lock", message: guardText("同属主任务仍在执行，请停止相关修改并查看任务状态。", "A same-owner task is still running; stop the related edits and check the task status.") };
       sameOwnerWaits.delete(runId);
       setRunStatus(runId, "running");
-      return { decision: "lock", message: "同属主的前一项任务已经结束，请重新读取文件，按你的新要求生成修改。" };
+      return { decision: "lock", message: guardText("同属主的前一项任务已经结束，请重新读取文件，按你的新要求生成修改。", "The previous same-owner task has ended; reread the files and produce the edit for your new request.") };
     }
     const existing = cards.list().find((card) => card.status === "waiting" && [card.conflict.self, card.conflict.other].some((actor) => actor.kind === "agent" && actor.runId === runId) && (card.conflict.ruleId === "intent-target-conflict" || related(scope, [card.conflict.symbols.self, card.conflict.symbols.other])));
     if (existing) return pause(runId, request, existing);
@@ -235,7 +236,7 @@ export function createProjectArbitration(options: {
     emit({ type: "arbitration_action", conflict, action });
     if (action.type === "owner-card") {
       const card = openCard(conflict, result.input, action.recipients);
-      if (card.status !== "waiting") return { ...result, message: card.status === "accepted" ? `双方已采纳建议：${card.suggestion}。请调整本次修改并重新读取文件。` : "此冲突已经处理，请重新读取文件并调整修改。" };
+      if (card.status !== "waiting") return { ...result, message: card.status === "accepted" ? guardText(`双方已采纳建议：${card.suggestion}。请调整本次修改并重新读取文件。`, `Both sides accepted the suggestion: ${card.suggestion}. Adjust this edit and reread the files.`) : guardText("此冲突已经处理，请重新读取文件并调整修改。", "This conflict has been handled; reread the files and adjust the edit.") };
       return pause(runId, request, card);
     }
     if (action.type === "retry-agent" && conflict.other.kind === "agent") {
@@ -249,10 +250,10 @@ export function createProjectArbitration(options: {
         if (signal.aborted) break;
         result = await options.guard.judge(runId, proposals, signal);
       }
-      if (result.decision === "lock") options.guard.notifyOwner(runId, "同属主自动处理未完成，请检查关联任务。", conflict);
+      if (result.decision === "lock") options.guard.notifyOwner(runId, guardText("同属主自动处理未完成，请检查关联任务。", "Same-owner automatic handling did not finish; check the related tasks."), conflict);
       else {
         result.onRejected?.(); setRunStatus(runId, "running");
-        return { decision: "lock", message: "前一个同属主任务已经结束，本次提案需要基于当前版本重新生成。请重新读取关联文件后继续修改。" };
+        return { decision: "lock", message: guardText("前一个同属主任务已经结束，本次提案需要基于当前版本重新生成。请重新读取关联文件后继续修改。", "The previous same-owner task has ended; regenerate this proposal from the current version. Reread the related files and continue.") };
       }
     }
     for (const memberId of action.lightRecipients) {
@@ -278,7 +279,7 @@ export function createProjectArbitration(options: {
       if (await waitForRun(earlier, signal) === "cancelled") return false;
     }
     if (["done", "reverted"].includes(board.get(earlier)?.status ?? "done")) return true;
-    options.guard.notifyOwner(runId, "同属主任务等待超时，后到的任务已经取消，请确认前一项任务的状态。", undefined, "action");
+    options.guard.notifyOwner(runId, guardText("同属主任务等待超时，后到的任务已经取消，请确认前一项任务的状态。", "Same-owner task wait timed out; the later task was cancelled. Check the status of the earlier task."), undefined, "action");
     await hooks.get(runId)?.cancel();
     return false;
   }
@@ -302,7 +303,7 @@ export function createProjectArbitration(options: {
           if (signal.aborted) aborted();
         }));
       }
-      for (const accepted of cards.list().filter((card) => card.status === "accepted" && card.conflict.ruleId === "intent-target-conflict" && card.suggestion && [card.conflict.self, card.conflict.other].some((actor) => actor.kind === "agent" && actor.runId === runId))) instructions.push(`双方属主已经同意以下方案：${accepted.suggestion}。请按此方案执行任务。`);
+      for (const accepted of cards.list().filter((card) => card.status === "accepted" && card.conflict.ruleId === "intent-target-conflict" && card.suggestion && [card.conflict.self, card.conflict.other].some((actor) => actor.kind === "agent" && actor.runId === runId))) instructions.push(guardText(`双方属主已经同意以下方案：${accepted.suggestion}。请按此方案执行任务。`, `Both owners agreed on this plan: ${accepted.suggestion}. Execute the task accordingly.`));
       return [...new Set(instructions.filter(Boolean))].join("\n");
     },
     plan(runId: string, message: string) {
@@ -337,11 +338,11 @@ export function createProjectArbitration(options: {
         return (async () => {
           if ((runOrder.get(runId) ?? 0) < (runOrder.get(conflict.other.kind === "agent" ? conflict.other.runId : "") ?? 0)) return "continue" as const;
           const hook = hooks.get(runId);
-          if (!hook?.continue || (continuationCounts.get(runId) ?? 0) >= 2) { options.guard.notifyOwner(runId, "同属主自动处理未完成，请检查关联任务。", conflict); return "warn" as const; }
+          if (!hook?.continue || (continuationCounts.get(runId) ?? 0) >= 2) { options.guard.notifyOwner(runId, guardText("同属主自动处理未完成，请检查关联任务。", "Same-owner automatic handling did not finish; check the related tasks."), conflict); return "warn" as const; }
           continuationCounts.set(runId, (continuationCounts.get(runId) ?? 0) + 1);
           automaticRetries += 1;
           if (conflict.other.kind === "agent" && hooks.has(conflict.other.runId)) await waitForRun(conflict.other.runId, adviceController.signal);
-          await hook.continue(`同属主关联任务已经结束，请重新读取 ${conflict.symbols.other}，调整 ${conflict.symbols.self} 以使用当前接口和行为，并运行测试。`);
+          await hook.continue(guardText(`同属主关联任务已经结束，请重新读取 ${conflict.symbols.other}，调整 ${conflict.symbols.self} 以使用当前接口和行为，并运行测试。`, `The related same-owner task has ended. Reread ${conflict.symbols.other}, adjust ${conflict.symbols.self} to the current interface and behavior, and run the tests.`));
           return "retry" as const;
         })();
       }

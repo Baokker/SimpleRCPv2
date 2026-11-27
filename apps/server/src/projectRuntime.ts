@@ -9,6 +9,7 @@ import type { ChatMessage, WorkspaceChange } from "./types.js";
 import { watchWorkspace } from "./workspaceWatcher.js";
 import { canonicalWorkspaceRoot } from "./workspacePath.js";
 import { createProjectConflictGuard, type ProjectConflictGuardConfig } from "./conflictGuard/projectConflictGuard.js";
+import { guardText } from "./conflictGuard/lang.js";
 
 export function createProjectRuntime(
   project: ProjectRecord,
@@ -42,9 +43,9 @@ export function createProjectRuntime(
         getRevision: (file) => documents.getRevision(file),
         reconcileAgentFile: (file) => documents.reloadPath(file),
         displayActor: (actor) => {
-          if (actor.kind !== "human" && actor.kind !== "agent") return "协作成员";
-          const name = room.members.find((member) => member.id === (actor.kind === "human" ? actor.memberId : actor.ownerId))?.displayName ?? "协作成员";
-          return actor.kind === "human" ? `${name}（人）` : actor.teamAgent ? `${actor.teamAgent}（由 ${name} 触发）` : `${name} 的 Agent`;
+          if (actor.kind !== "human" && actor.kind !== "agent") return guardText("协作成员", "Collaborator");
+          const name = room.members.find((member) => member.id === (actor.kind === "human" ? actor.memberId : actor.ownerId))?.displayName ?? guardText("协作成员", "Collaborator");
+          return actor.kind === "human" ? guardText(`${name}（人）`, `${name} (human)`) : actor.teamAgent ? guardText(`${actor.teamAgent}（由 ${name} 触发）`, `${actor.teamAgent} (triggered by ${name})`) : guardText(`${name} 的 Agent`, `${name}'s Agent`);
         },
         onPersistenceStateChanged: () => documents?.persistenceStateChanged(),
         onStateChanged: (version) => { for (const listener of conflictGuardStateListeners) listener(version); }

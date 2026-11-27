@@ -3,6 +3,7 @@ import type { AdjudicationConfig } from "./types.js";
 export const defaultAdjudicationConfig: AdjudicationConfig = {
   version: "adjudication-v2",
   inputVersion: "declaration-evidence-v1",
+  language: "zh",
   promptVersion: "pair-v1",
   strategy: "G3",
   fast: "jev",

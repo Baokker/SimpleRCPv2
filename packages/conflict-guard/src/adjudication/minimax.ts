@@ -3,6 +3,7 @@ import { ProviderError, type AdjudicationInput, type DeepJudge, type JudgeResult
 
 export interface MiniMaxOptions {
   apiKey?: string;
+  language?: "zh" | "en";
   baseUrl?: string;
   model: string;
   jsonMode?: boolean;
@@ -13,13 +14,13 @@ export interface MiniMaxOptions {
 
 export const miniMaxOutputInstruction = "只输出一个完整的 JSON 对象，首个字符为 {，末尾字符为 }。禁止使用 Markdown 和代码围栏，对象之前和之后不添加说明。decision 只允许字符串 allow、warn、lock；需要阻止修改时填写 lock。riskLevel 只允许 low、medium、high。严格保留规定的八个字段。";
 
-export function miniMaxRequest(input: AdjudicationInput, model: string, reasoning: boolean, jsonMode = true, temperature = 0) {
+export function miniMaxRequest(input: AdjudicationInput, model: string, reasoning: boolean, jsonMode = true, temperature = 0, language: "zh" | "en" = "zh") {
   if (!reasoning && model !== "MiniMax-M3") throw new Error("关闭推理需要使用 MiniMax-M3");
   if (!Number.isFinite(temperature) || temperature < 0 || temperature > 2) throw new Error("MiniMax temperature 必须介于 0 与 2");
-  return { model, temperature, n: 1, thinking: { type: reasoning ? "adaptive" : "disabled" }, reasoning_split: true, max_tokens: reasoning ? 4096 : 1024, ...(jsonMode ? { response_format: { type: "json_object" } } : {}), messages: [{ role: "system", content: `${deepInstructionsFor(input.promptVersion)}\n${miniMaxOutputInstruction}` }, { role: "user", content: JSON.stringify(input) }] };
+  return { model, temperature, n: 1, thinking: { type: reasoning ? "adaptive" : "disabled" }, reasoning_split: true, max_tokens: reasoning ? 4096 : 1024, ...(jsonMode ? { response_format: { type: "json_object" } } : {}), messages: [{ role: "system", content: `${deepInstructionsFor(input.promptVersion, language)}\n${miniMaxOutputInstruction}` }, { role: "user", content: JSON.stringify(input) }] };
 }
 
-export function parseMiniMaxResponse(raw: unknown, model: string, latencyMs: number): JudgeResult {
+export function parseMiniMaxResponse(raw: unknown, model: string, latencyMs: number, language: "zh" | "en" = "zh"): JudgeResult {
   const object = (value: unknown): Record<string, unknown> => {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new ProviderError("invalid-format");
     return value as Record<string, unknown>;
@@ -43,7 +44,7 @@ export function parseMiniMaxResponse(raw: unknown, model: string, latencyMs: num
   text(result.summary);
   const userExplanation = text(result.userExplanation);
   const suggestedAction = text(result.suggestedAction);
-  if (!/[\u4e00-\u9fff]/u.test(userExplanation) || !/[\u4e00-\u9fff]/u.test(suggestedAction)) throw new ProviderError("invalid-format");
+  if (language !== "en" && (!/[\u4e00-\u9fff]/u.test(userExplanation) || !/[\u4e00-\u9fff]/u.test(suggestedAction))) throw new ProviderError("invalid-format");
   const evidence = result.evidence.map((value) => {
     const entry = object(value);
     if (Object.keys(entry).sort().join(",") !== "path,reason,symbol") throw new ProviderError("invalid-format");
@@ -58,15 +59,15 @@ export function createMiniMaxJudge(options: MiniMaxOptions): DeepJudge {
   const endpoint = options.baseUrl ?? "https://api.minimax.io/v1";
   const jsonMode = options.jsonMode ?? true;
   const temperature = options.temperature ?? 0;
-  return { name: "minimax", model: options.model, cacheParameters: { endpoint, temperature, n: 1, outputInstruction: miniMaxOutputInstruction, reasoning_split: true, thinking: { disabled: "disabled", enabled: "adaptive" }, max_tokens: { disabled: 1024, enabled: 4096 }, ...(jsonMode ? { response_format: { type: "json_object" } } : {}) }, async judge(input, { reasoning }, signal) {
+  return { name: "minimax", model: options.model, cacheParameters: { endpoint, temperature, n: 1, outputInstruction: miniMaxOutputInstruction, ...(options.language === "en" ? { language: "en" } : {}), reasoning_split: true, thinking: { disabled: "disabled", enabled: "adaptive" }, max_tokens: { disabled: 1024, enabled: 4096 }, ...(jsonMode ? { response_format: { type: "json_object" } } : {}) }, async judge(input, { reasoning }, signal) {
     if (signal.aborted) throw new ProviderError("cancelled");
     if (!options.apiKey) throw new ProviderError("failed", "provider credential unavailable");
     const started = options.now();
-    const body = miniMaxRequest(input, options.model, reasoning, jsonMode, temperature);
+    const body = miniMaxRequest(input, options.model, reasoning, jsonMode, temperature, options.language);
     const response = await options.fetch(`${endpoint.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${options.apiKey}` }, body: JSON.stringify(sanitize(body, [options.apiKey])), signal });
     if (!response.ok) throw new ProviderError("failed", `provider HTTP ${response.status}`);
     const raw = sanitize(await response.json(), [options.apiKey]);
     if (signal.aborted) throw new ProviderError("cancelled");
-    return parseMiniMaxResponse(raw, options.model, Math.max(0, options.now() - started));
+    return parseMiniMaxResponse(raw, options.model, Math.max(0, options.now() - started), options.language);
   } };
 }
