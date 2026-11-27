@@ -199,7 +199,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     runId: string,
     update: Partial<AgentRun>
   ) {
-    const run = await getStore(projectId).update(runId, update);
+    const run = await getStore(projectId).update(runId, redactSensitive(update, options.sensitiveValues) as Partial<AgentRun>);
     emit({ type: "run_updated", projectId, run });
     return run;
   }
@@ -209,13 +209,13 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     runId: string,
     update: Partial<AgentRun>
   ) {
-    const run = await getStore(projectId).updateIfStatus(runId, "queued", update);
+    const run = await getStore(projectId).updateIfStatus(runId, "queued", redactSensitive(update, options.sensitiveValues) as Partial<AgentRun>);
     if (run) emit({ type: "run_updated", projectId, run });
     return run;
   }
 
   async function finishRunningRun(projectId: string, runId: string, update: Partial<AgentRun>) {
-    const run = await getStore(projectId).updateIfStatus(runId, "running", update);
+    const run = await getStore(projectId).updateIfStatus(runId, "running", redactSensitive(update, options.sensitiveValues) as Partial<AgentRun>);
     if (run) emit({ type: "run_updated", projectId, run });
     else if ((await getStore(projectId).get(runId))?.status === "cancelled") await recordCancellationCompletion(projectId, runId);
     return run;
@@ -1255,6 +1255,19 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
       const active = activeRuns.get(runId);
       if (!active?.questions || run.status !== "running") throw new Error("This task is no longer waiting for an answer");
       await active.questions.answer(requestId, answers);
+    },
+    async retryRun(projectId: string, runId: string, memberId: string) {
+      const previous = await this.getRun(projectId, runId);
+      if (previous.memberId !== memberId) throw new Error("Only the task initiator can retry");
+      if (previous.status !== "failed" || !previous.failure?.retryable) throw new Error("This task cannot be retried");
+      const projectRuntime = options.runtimeManager.get(projectId);
+      const member = projectRuntime.rooms.getMember(projectRuntime.room.id, memberId);
+      if (!member) throw new Error("Project membership is required");
+      const message = previous.source === "chat" ? await projectRuntime.chat.createMessage({ roomId: projectRuntime.room.id, authorId: memberId, authorName: member.displayName, authorRole: member.profileRole, text: previous.prompt }) : undefined;
+      const run = await this.createRun({ projectId, memberId, prompt: previous.prompt, contexts: previous.contexts, sessionId: previous.sessionId, source: previous.source, chatMessageId: message?.id, extraPrompt: previous.extraPrompt });
+      if (message) await projectRuntime.chat.updateMessage(message.id, { runId: run.id, agentSessionId: run.sessionId });
+      await appendTrace(projectId, run.id, { type: "run_retried", data: { previousRunId: previous.id } });
+      return run;
     },
     async listTrace(projectId: string, runId: string) {
       const run = await getStore(projectId).get(runId);

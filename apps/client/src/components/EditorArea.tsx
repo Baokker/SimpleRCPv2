@@ -10,6 +10,9 @@ import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { summarizeTextChange } from "../editActivity";
 import { historyEditRanges } from "../monacoHistory";
+import { saveStateText, type SaveState } from "../format";
+import { useI18n } from "../i18n";
+import { L } from "../i18n/legacy";
 import type {
   CursorPosition,
   EditorSelection,
@@ -63,7 +66,7 @@ export function EditorArea({
   canEdit: boolean;
   theme: ThemeMode;
   remoteCursors: RemoteCursor[];
-  saveState: "Saved" | "Saving" | "Sync failed";
+  saveState: SaveState;
   navigationTarget?: { path: string; lineNumber: number; sequence: number };
   onSelectFile(path: string): void;
   onCloseFile(path: string): void;
@@ -77,6 +80,7 @@ export function EditorArea({
   conflictCards?: Array<{ pairId: string; summary: string; files: string[] }>;
   analyzingRegions?: Array<{ file: string; regions: Array<{ pairId: string; startLine: number; endLine: number; summary: string }> }>;
 }) {
+  const { t } = useI18n();
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
   const monacoRef = useRef<typeof Monaco | null>(null);
   const decorationIdsRef = useRef<string[]>([]);
@@ -103,12 +107,12 @@ export function EditorArea({
 
     const decorations = remoteCursors
       .filter((cursor) => cursor.path === activeFile.path)
-      .flatMap((cursor) => createCursorDecorations(monaco, cursor));
+      .flatMap((cursor) => createCursorDecorations(monaco, cursor, cursor.displayName || t("collaborator")));
     decorationIdsRef.current = editor.deltaDecorations(
       decorationIdsRef.current,
       decorations
     );
-  }, [activeFile, editorVersion, remoteCursors]);
+  }, [activeFile, editorVersion, remoteCursors, t]);
 
   return (
     <div className="editor-area">
@@ -127,8 +131,8 @@ export function EditorArea({
             </button>
             <button
               className="tab-close"
-              aria-label={`Close ${file.path}`}
-              title="Close"
+              aria-label={t("closeFile", { path: file.path })}
+              title={t("close")}
               onClick={() => onCloseFile(file.path)}
               data-testid={`close-tab-${file.path}`}
             >
@@ -140,7 +144,7 @@ export function EditorArea({
           className={`editor-save-state ${saveState.toLowerCase().replace(" ", "-")}`}
           data-testid="editor-save-status"
         >
-          {saveState}
+          {saveStateText(t, saveState)}
         </span>
       </div>
       <div className="editor-frame" data-testid="editor-frame">
@@ -181,7 +185,7 @@ export function EditorArea({
             conflictCards={conflictCards?.filter((card) => card.files.includes(activeFile.path))}
           />
         ) : (
-          <div className="empty-state">Open a file to start collaborating.</div>
+          <div className="empty-state">{t("openFileToCollaborate")}</div>
         )}
       </div>
     </div>
@@ -216,6 +220,7 @@ function CollaborativeEditor({
   conflictCards?: Array<{ pairId: string; summary: string; files: string[] }>;
   analyzingRegions?: Array<{ pairId: string; startLine: number; endLine: number; summary: string }>;
 }) {
+  const { t } = useI18n();
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<
     "connecting" | "reconnecting" | "ready"
@@ -238,7 +243,7 @@ function CollaborativeEditor({
     const editor = editorRef.current;
     const monaco = window.__simplercpMonaco;
     if (!editor || !monaco) return;
-    frozenDecorationIdsRef.current = editor.deltaDecorations(frozenDecorationIdsRef.current, frozenRegionsRef.current.map((region) => ({ range: new monaco.Range(region.startLine, 1, region.endLine, 1), options: { isWholeLine: true, className: "conflict-frozen-range", hoverMessage: { value: `已冻结：${region.summary}` } } })));
+    frozenDecorationIdsRef.current = editor.deltaDecorations(frozenDecorationIdsRef.current, frozenRegionsRef.current.map((region) => ({ range: new monaco.Range(region.startLine, 1, region.endLine, 1), options: { isWholeLine: true, className: "conflict-frozen-range", hoverMessage: { value: L("已冻结：{0}", region.summary) } } })));
     return () => { editor.deltaDecorations(frozenDecorationIdsRef.current, []); frozenDecorationIdsRef.current = []; };
   }, [frozenRegions]);
 
@@ -271,7 +276,7 @@ function CollaborativeEditor({
       data-collaboration-status={connectionStatus}
       aria-busy={connectionStatus === "connecting"}
     >
-      {conflictCards && conflictCards.length > 0 ? <details className="editor-conflict-banner" data-testid="editor-conflict-banner"><summary><ShieldAlert size={14} aria-hidden="true" /><span>当前有 {conflictCards.length} 个冲突</span><small>在“冲突预防”页签处理</small><ChevronDown className="editor-conflict-chevron" size={14} aria-hidden="true" /></summary><ul>{conflictCards.map((card) => <li key={card.pairId}>{card.summary}</li>)}</ul><p>相关区域的冻结提示可通过悬停查看。</p></details> : null}
+      {conflictCards && conflictCards.length > 0 ? <details className="editor-conflict-banner" data-testid="editor-conflict-banner"><summary><ShieldAlert size={14} aria-hidden="true" /><span>{L("当前有 {0} 个冲突", conflictCards.length)}</span><small>{L("在“冲突预防”页签处理")}</small><ChevronDown className="editor-conflict-chevron" size={14} aria-hidden="true" /></summary><ul>{conflictCards.map((card) => <li key={card.pairId}>{card.summary}</li>)}</ul><p>{L("相关区域的冻结提示可通过悬停查看。")}</p></details> : null}
       <Editor
         path={file.path}
         defaultValue={file.content}
@@ -290,7 +295,7 @@ function CollaborativeEditor({
           editorRef.current = editor;
           onMount(editor, monaco);
           const model = editor.getModel();
-          const showFrozenNotice = () => window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: "该区域已冻结" }));
+          const showFrozenNotice = () => window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: L("该区域已冻结") }));
           const intersectsFrozenRegion = (range: Monaco.IRange) => {
             if (!model) return false;
             const validRange = model.validateRange(range);
@@ -321,7 +326,7 @@ function CollaborativeEditor({
                 if (historyEditRanges(model, action).some(intersectsFrozenRegion)) { showFrozenNotice(); return; }
               } catch (error) {
                 console.error("Conflict guard could not read Monaco edit history", error);
-                window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: "无法读取编辑历史，该操作暂不可用" }));
+                window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: L("无法读取编辑历史，该操作暂不可用") }));
                 return;
               }
             }
@@ -441,9 +446,7 @@ function CollaborativeEditor({
           data-testid="editor-collaboration-status"
         >
           <LoaderCircle size={16} aria-hidden="true" />
-          {connectionStatus === "connecting"
-            ? "Connecting collaboration"
-            : "Reconnecting collaboration"}
+          {t(connectionStatus === "connecting" ? "connectingEditor" : "reconnectingEditor")}
         </div>
       ) : null}
     </div>
@@ -457,7 +460,8 @@ function collaborativeServerUrl(projectId: string) {
 
 function createCursorDecorations(
   monaco: typeof Monaco,
-  cursor: RemoteCursor
+  cursor: RemoteCursor,
+  displayName: string
 ): Monaco.editor.IModelDeltaDecoration[] {
   const color = colorIndex(cursor.memberId);
   const decorations: Monaco.editor.IModelDeltaDecoration[] = [];
@@ -490,7 +494,7 @@ function createCursorDecorations(
     options: {
       afterContentClassName: `remote-cursor remote-color-${color}`,
       after: {
-        content: ` ${cursor.displayName}`,
+        content: ` ${displayName}`,
         inlineClassName: `remote-cursor-label remote-color-${color}`
       }
     }

@@ -4,18 +4,18 @@ import { openAs } from "./helpers";
 test("team Agent bar and shared Chat controls are visible", async ({ page }) => {
   await openAs(page, "Team Member", "demo", "Developer");
   await expect(page.getByTestId("team-agent-bar")).toContainText("@agent");
-  await expect(page.getByTestId("team-agent-bar")).toContainText("Idle");
+  await expect(page.getByTestId("team-agent-bar")).toContainText("空闲");
   await expect(page.getByTestId("chat-input")).toHaveAttribute(
     "placeholder",
-    "Message the team, or @agent to give the shared agent a task"
+    "给团队发消息，或用 @agent 给共享 Agent 派任务"
   );
   await expect(page.getByTestId("chat-command-hint")).toContainText("/agent new reviewer");
-  await expect(page.getByTestId("collab-tab-agent")).toContainText("My Agent");
+  await expect(page.getByTestId("collab-tab-agent")).toContainText("我的 Agent");
   await page.getByTestId("collab-tab-agent").click();
-  await expect(page.getByTestId("my-agent-hint")).toContainText("mention @agent in Chat");
+  await expect(page.getByTestId("my-agent-hint")).toContainText("在聊天里用 @agent");
   await expect(page.getByTestId("agent-prompt")).toHaveAttribute(
     "placeholder",
-    "Ask OpenCode about this project (only you can see this session)"
+    "给你的 Agent 发要求（这个会话只有你能看到）"
   );
 });
 
@@ -24,7 +24,7 @@ test("members can create team Agents from the bar and slash command", async ({ p
   await page.getByTestId("team-agent-create").click();
   await page.getByTestId("team-agent-name").fill("Reviewer");
   await page.getByTestId("team-agent-description").fill("reviews source changes");
-  await page.locator(".team-agent-create").getByRole("button", { name: "Create", exact: true }).click();
+  await page.locator(".team-agent-create").getByRole("button", { name: "创建", exact: true }).click();
   await expect(page.getByTestId("team-agent-bar")).toContainText("@reviewer");
 
   await page.getByTestId("chat-input").fill("/agent new planner plans release work");
@@ -59,7 +59,8 @@ test("team Agent state and Chat history survive a reload", async ({ page }) => {
   await expect(page.getByTestId("chat-transcript")).toContainText("Team discussion");
 });
 
-test("Chat and My Agent share a live team trace and download", async ({ page }) => {
+test("Chat shares a live team trace while My Agent keeps personal sessions separate", async ({ page }) => {
+  test.skip(process.env.SIMPLERCP_LIVE_AGENT_TESTS !== "1" || process.env.SIMPLERCP_SKIP_MODEL_REQUESTS === "true", "真实模型检查需要显式启用");
   const settingsResponse = await page.request.get("/api/agent/settings");
   const settings = await settingsResponse.json() as { apiKeyConfigured: boolean };
   test.skip(!settings.apiKeyConfigured, "DEEPSEEK_API_KEY is not configured");
@@ -74,11 +75,11 @@ test("Chat and My Agent share a live team trace and download", async ({ page }) 
   const card = page.getByTestId("chat-agent-card").last();
   await expect(card).toBeVisible({ timeout: 90_000 });
   await expect(card.getByTestId("agent-trace-summary")).toContainText("工作详情");
-  await expect(page.getByTestId("chat-agent-trace").last()).toContainText("Started working in the project", { timeout: 30_000 });
-  await expect(card).toContainText("Run completed", { timeout: 90_000 });
+  await expect(page.getByTestId("chat-agent-trace").last()).toContainText("开始在项目里工作", { timeout: 30_000 });
+  await expect(card).toContainText("任务完成", { timeout: 90_000 });
 
   const downloadPromise = page.waitForEvent("download");
-  await card.getByRole("button", { name: "Download complete trace" }).click();
+  await card.getByRole("button", { name: "下载完整轨迹" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^trace-.+\.jsonl$/);
 
@@ -86,10 +87,11 @@ test("Chat and My Agent share a live team trace and download", async ({ page }) 
   await expect(page.getByTestId("agent-team-traces")).toHaveCount(0);
   await expect(page.getByTestId("agent-prompt")).toBeVisible();
   await page.getByTestId("collab-tab-chat").click();
-  await expect(page.getByTestId("chat-agent-card").last()).toContainText("Run completed");
+  await expect(page.getByTestId("chat-agent-card").last()).toContainText("任务完成");
 });
 
 test("team Agent replies are shared across member browser contexts", async ({ browser }) => {
+  test.skip(process.env.SIMPLERCP_LIVE_AGENT_TESTS !== "1" || process.env.SIMPLERCP_SKIP_MODEL_REQUESTS === "true", "真实模型检查需要显式启用");
   const contextA = await browser.newContext();
   const contextB = await browser.newContext();
   const pageA = await contextA.newPage();
@@ -97,17 +99,19 @@ test("team Agent replies are shared across member browser contexts", async ({ br
   await openAs(pageA, "Shared Alice", "demo", "Developer");
   await openAs(pageB, "Shared Bob", "demo", "Reviewer");
 
-  await pageA.getByTestId("chat-input").fill("@agent fake-delay=250 fake-reply=shared response from team agent");
+  await pageA.getByTestId("chat-input").fill("@agent Do not use tools. Reply with exactly: shared response from team agent");
   await pageA.getByTestId("send-chat").click();
 
-  await expect(pageB.getByTestId("chat-transcript")).toContainText("fake-delay=250", { timeout: 10_000 });
+  await expect(pageB.getByTestId("chat-transcript")).toContainText("Reply with exactly: shared response from team agent", { timeout: 10_000 });
   await expect(pageB.getByTestId("chat-agent-card").last()).toBeVisible({ timeout: 10_000 });
-  await expect(pageB.locator(".chat-message-agent").last()).toContainText("shared response from team agent", { timeout: 15_000 });
+  await expect(pageB.locator(".chat-message-agent").last()).toContainText("shared response from team agent", { timeout: 90_000 });
   await contextA.close();
   await contextB.close();
 });
 
 test("interrupting a team run records changed files for the next run", async ({ browser }) => {
+  test.setTimeout(180_000);
+  test.skip(process.env.SIMPLERCP_LIVE_AGENT_TESTS !== "1" || process.env.SIMPLERCP_SKIP_MODEL_REQUESTS === "true", "真实模型检查需要显式启用");
   const contextA = await browser.newContext();
   const contextB = await browser.newContext();
   const pageA = await contextA.newPage();
@@ -116,18 +120,19 @@ test("interrupting a team run records changed files for the next run", async ({ 
   await openAs(pageB, "Interrupt Bob", "demo", "Reviewer");
 
   const firstNewCardIndex = await pageA.getByTestId("chat-agent-card").count();
-  await pageA.getByTestId("chat-input").fill("@agent fake-write=interrupted-file.txt fake-delay=5000 fake-reply=old work");
+  await pageA.getByTestId("chat-input").fill("@agent Write interrupted-file.txt with a short project description, then use bash to execute sleep 60. After the command finishes, reply that your task is completed.");
   await pageA.getByTestId("send-chat").click();
   const oldCard = pageA.getByTestId("chat-agent-card").nth(firstNewCardIndex);
-  await expect(oldCard).toContainText("running", { timeout: 10_000 });
+  await expect(oldCard).toContainText("运行中", { timeout: 10_000 });
+  await expect(oldCard.getByTestId("agent-current-tools")).toContainText("bash", { timeout: 90_000 });
 
-  await pageB.getByTestId("chat-input").fill("@agent fake-delay=100 fake-reply=follow up complete");
+  await pageB.getByTestId("chat-input").fill("@agent Stop the previous requirement. Read interrupted-file.txt and reply with exactly: follow up complete. Do not write files.");
   await pageB.getByTestId("send-chat").click();
   const newCard = pageA.getByTestId("chat-agent-card").nth(firstNewCardIndex + 1);
 
-  await expect(oldCard).toContainText("Interrupted by Interrupt Bob", { timeout: 10_000 });
-  await expect(pageA.getByTestId("chat-transcript")).toContainText("interrupted @agent's task", { timeout: 10_000 });
-  await expect(newCard).toContainText("completed", { timeout: 20_000 });
+  await expect(oldCard).toContainText("被 Interrupt Bob 打断", { timeout: 10_000 });
+  await expect(pageA.getByTestId("chat-transcript")).toContainText("Interrupt Bob 中断了由 Interrupt Alice 发起的 @agent 任务", { timeout: 10_000 });
+  await expect(newCard).toContainText("已完成", { timeout: 90_000 });
 
   const runs = await pageA.evaluate(async () => {
     const response = await fetch("/api/projects/demo/agent/runs", {
@@ -136,7 +141,7 @@ test("interrupting a team run records changed files for the next run", async ({ 
     return response.json();
   }) as { runs: Array<{ id: string; prompt: string; status: string; fileChanges?: Array<{ file: string }> }> };
   expect(runs.runs.some((run) => run.status === "cancelled" && run.fileChanges?.some((change) => change.file === "interrupted-file.txt"))).toBe(true);
-  const newRun = runs.runs.find((run) => run.prompt.includes("fake-delay=100"));
+  const newRun = runs.runs.find((run) => run.prompt.includes("Stop the previous requirement"));
   expect(newRun).toBeDefined();
   const trace = await pageA.evaluate(async (runId) => {
     const response = await fetch(`/api/projects/demo/agent/runs/${runId}/trace`, {
@@ -144,44 +149,46 @@ test("interrupting a team run records changed files for the next run", async ({ 
     });
     return response.json();
   }, newRun?.id) as { events: Array<{ type: string; data?: Record<string, unknown> }> };
-  expect(trace.events.some((event) => event.type === "opencode.fake.started" && String(event.data?.prompt).includes("Files changed before interruption: interrupted-file.txt"))).toBe(true);
+  expect(trace.events.some((event) => event.type === "opencode.message.part.updated" && JSON.stringify(event.data).includes("Files already changed: interrupted-file.txt"))).toBe(true);
   await contextA.close();
   await contextB.close();
 });
 
-test("team Agent waits for a personal Agent run in the project queue", async ({ page }) => {
+test("team Agent waits when personal sessions occupy the project capacity", async ({ page }) => {
+  test.setTimeout(180_000);
+  test.skip(process.env.SIMPLERCP_LIVE_AGENT_TESTS !== "1" || process.env.SIMPLERCP_SKIP_MODEL_REQUESTS === "true", "真实模型检查需要显式启用");
   const capacity = Number(process.env.SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS ?? 3);
   await openAs(page, "Queue Member", "demo", "Developer");
   await page.getByTestId("collab-tab-agent").click();
   const headers = { "X-SimpleRCP-Member": await page.evaluate(() => sessionStorage.getItem("simplercp.memberId.demo")!) };
   const blockers: string[] = [];
   for (let index = 1; index < capacity; index += 1) {
-    const response = await page.request.post("/api/projects/demo/agent/runs", { headers, data: { prompt: `fake-delay=20000 fake-reply=capacity ${index} complete` } });
+    const response = await page.request.post("/api/projects/demo/agent/runs", { headers, data: { prompt: `Use bash to execute sleep 60, then reply: capacity ${index} complete` } });
     expect(response.ok()).toBe(true);
     const { run } = await response.json();
     blockers.push(run.id);
   }
   await page.getByTestId("agent-new-session").click();
   await page.getByTestId("agent-session-title").fill("Queue capacity");
-  await page.getByRole("button", { name: "Create", exact: true }).click();
-  await page.getByTestId("agent-prompt").fill("fake-delay=5000 fake-reply=personal work complete");
+  await page.getByRole("button", { name: "创建", exact: true }).click();
+  await page.getByTestId("agent-prompt").fill("Use bash to execute sleep 60, then reply with exactly: personal work complete");
   await page.getByTestId("agent-run-submit").click();
-  await expect(page.getByTestId("agent-selected-run")).toContainText("Running", { timeout: 10_000 });
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("运行中", { timeout: 90_000 });
   await expect.poll(async () => {
     const { runs } = await page.request.get("/api/projects/demo/agent/runs", { headers }).then((response) => response.json());
     return runs.filter((run: { status: string }) => run.status === "running").length;
   }).toBe(capacity);
 
   await page.getByTestId("collab-tab-chat").click();
-  await page.getByTestId("chat-input").fill("@agent fake-reply=team work complete");
+  await page.getByTestId("chat-input").fill("@agent Do not use tools. Reply with exactly: team work complete");
   await page.getByTestId("send-chat").click();
   const teamCard = page.getByTestId("chat-agent-card").last();
-  await expect(teamCard).toContainText("queued", { timeout: 10_000 });
+  await expect(teamCard).toContainText("排队中", { timeout: 10_000 });
   for (const id of blockers) {
     const response = await page.request.post(`/api/projects/demo/agent/runs/${id}/cancel`, { headers });
     expect(response.ok()).toBe(true);
   }
-  await expect(teamCard).toContainText("completed", { timeout: 30_000 });
+  await expect(teamCard).toContainText("已完成", { timeout: 90_000 });
   await page.getByTestId("collab-tab-agent").click();
-  await expect(page.getByTestId("agent-selected-run")).toContainText("personal work complete");
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("personal work complete", { timeout: 90_000 });
 });

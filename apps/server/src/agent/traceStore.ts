@@ -44,7 +44,7 @@ export function createTraceStore(storagePath: string, sensitiveValues: string[] 
       } catch (error) {
         readFailures += 1;
         console.error("Agent trace read failed", error);
-        return [];
+        throw error;
       }
     },
     diagnostics() { return { writeFailures, readFailures }; }

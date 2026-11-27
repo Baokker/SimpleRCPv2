@@ -297,6 +297,16 @@ export function registerAgentRoutes(
     }
   );
 
+  app.post("/api/projects/:projectId/agent/runs/:runId/retry", async (req, res, next) => {
+    try {
+      const identity = requirePermission(req, res, "agent:create"); if (!identity) return;
+      const run = await agentRuns.getRun(req.params.projectId, req.params.runId);
+      if (run.memberId !== identity.memberId) { res.sendStatus(403); return; }
+      if (run.status !== "failed" || !run.failure?.retryable) { res.status(409).json({ error: "This task cannot be retried" }); return; }
+      res.status(202).json({ run: await agentRuns.retryRun(req.params.projectId, run.id, identity.memberId) });
+    } catch (error) { next(error); }
+  });
+
   app.delete("/api/projects/:projectId/agent/sessions/:sessionId", async (req, res, next) => {
     try {
       const identity = requireIdentity(req, res); if (!identity) return;

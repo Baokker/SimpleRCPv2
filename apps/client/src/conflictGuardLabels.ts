@@ -1,3 +1,5 @@
+import { L } from "./i18n/legacy";
+
 export const guardRuleLabels: Record<string, string> = {
   "same-symbol-concurrent-write": "同时修改同一处代码",
   "intent-target-conflict": "双方要求同一目标采用不同方案",
@@ -39,10 +41,11 @@ export function ruleName(ruleId?: string) {
   return ruleId ? guardRuleLabels[ruleId] ?? `${ruleId}（未翻译）` : "等待检查";
 }
 
-export function readableGuardText(text: string) {
+export function readableGuardText(text: string, ...values: unknown[]) {
   let result = text;
   for (const [identifier, label] of Object.entries(guardRuleLabels)) result = result.replaceAll(identifier, label);
-  return result.replace(/\bT[123]\b/g, (identifier) => guardCheckLabels[identifier as keyof typeof guardCheckLabels]);
+  result = result.replace(/\bT[123]\b/g, (identifier) => guardCheckLabels[identifier as keyof typeof guardCheckLabels]);
+  return L(result, ...values);
 }
 
 export function zoneName(zone: "white" | "black" | "grey") {

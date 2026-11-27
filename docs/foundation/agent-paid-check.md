@@ -7,6 +7,7 @@
 服务端代码版本为 `b712b27`，客户端展示行为由本次 `fix(agent)` 提交保存。
 
 服务端端口为 4017，客户端端口为 5187，OpenCode 端口为 4117。检查项目保存于被 Git 忽略的 `.test-workspaces/agent-paid-data/`。`CONFLICT_GUARD=off`，检查范围为 My Agent 与 Chat 的通用交互。
+服务端端口为 4017，客户端端口为 5187，OpenCode 端口为 4117。检查项目保存于被 Git 忽略的 `.test-workspaces/agent-paid-data/`。检查范围为 My Agent 与 Chat 的通用交互。
 
 共运行 6 次真实 Agent 任务，5 次完成，1 次按照新要求取消。三个真实问题均从浏览器回答，模型随后继续执行。任务记录中的 token 合计为 302543，包含输入、输出、推理与缓存 token；金额以模型服务账单为准。
 

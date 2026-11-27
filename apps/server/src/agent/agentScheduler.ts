@@ -6,6 +6,7 @@ export interface AgentSchedulerQueue {
   activeSessionIds: Set<string>;
   runningPromises: Set<Promise<void>>;
   workspacePreparing: boolean;
+  workspacePreparationRunId?: string;
   rescanRequested: boolean;
   closing: boolean;
 }
@@ -72,7 +73,10 @@ export function createAgentScheduler(options: AgentSchedulerOptions) {
         const overlappingRunIds = new Set(queue.activeRunIds);
         queue.activeRunIds.add(runId);
         queue.activeSessionIds.add(sessionId);
-        if (requiresWorkspacePreparation) queue.workspacePreparing = true;
+        if (requiresWorkspacePreparation) {
+          queue.workspacePreparing = true;
+          queue.workspacePreparationRunId = runId;
+        }
         let finishRun: () => void;
         try {
           finishRun = options.onRunStart({
@@ -85,7 +89,10 @@ export function createAgentScheduler(options: AgentSchedulerOptions) {
         } catch (error) {
           queue.activeRunIds.delete(runId);
           queue.activeSessionIds.delete(sessionId);
-          if (requiresWorkspacePreparation) queue.workspacePreparing = false;
+          if (queue.workspacePreparationRunId === runId) {
+            queue.workspacePreparing = false;
+            queue.workspacePreparationRunId = undefined;
+          }
           await reportSchedulerError(projectId, error, runId);
           continue;
         }
@@ -95,7 +102,10 @@ export function createAgentScheduler(options: AgentSchedulerOptions) {
         }).finally(() => {
           queue.activeRunIds.delete(runId);
           queue.activeSessionIds.delete(sessionId);
-          if (requiresWorkspacePreparation) queue.workspacePreparing = false;
+          if (queue.workspacePreparationRunId === runId) {
+            queue.workspacePreparing = false;
+            queue.workspacePreparationRunId = undefined;
+          }
           try {
             finishRun();
           } catch (error) {
@@ -116,5 +126,14 @@ export function createAgentScheduler(options: AgentSchedulerOptions) {
     return queue.completion;
   }
 
-  return { processQueue };
+  return {
+    processQueue,
+    workspacePrepared(projectId: string, runId: string) {
+      const queue = options.getQueue(projectId);
+      if (queue.workspacePreparationRunId !== runId) return;
+      queue.workspacePreparing = false;
+      queue.workspacePreparationRunId = undefined;
+      void processQueue(projectId);
+    }
+  };
 }
