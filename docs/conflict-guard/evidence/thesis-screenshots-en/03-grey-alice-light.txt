@@ -1,0 +1,137 @@
+Grey-zone judgment
+package.json
+README.md
+src
+cart.ts
+checkout.ts
+index.ts
+pricing.ts
+report.ts
+types.ts
+test
+src/pricing.ts
+Saved
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+import { Currency, type Money, 
+type DiscountRule } from "./types.
+ts";
+export function applyDiscount
+(price: number, rate: number): 
+number {
+  return Math.round(price * (1 - 
+}
+export function formatMoney
+(amount: Money, currency: Currency 
+= Currency.USD): string {
+  return `${currency} ${amount.
+  toFixed(2)}`;
+}
+export class PriceRule implements 
+DiscountRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  1); }
+}
+export class SeasonalRule extends 
+PriceRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  2); }
+}
+export const defaultDiscount = 
+applyDiscount;
+  rate) * 100) / 100;
+Collaboration
+Chat
+My Agent
+Project
+Team
+Conflict guard
+Panel guide
+White zone
+0
+Black zone
+0
+Grey zone
+1
+Decisions
+1
+Interruptions
+0
+Needs your action
+0
+
+No conflicts need your action.
+
+Edits in progress and their relations
+2 people and 0 Agents are editing 2 symbols, with 1 related pair(s)
+Check history and statistics
+Checks in total: 1
+Check history
+1
+All
+1
+between people
+1
+Human and Agent
+0
+between Agents
+0
+Only mine
+15:01:02
+Human edit check
+Allow
+src/pricing.ts#applyDiscount，src/checkout.ts#checkout
+Grey zone
+Judged by the deep judge
+
+Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.
+
+Alice
+applyDiscount()
+Bob
+checkout()
+Relation path
+Cart.total calls applyDiscount
+checkout calls Cart.total
+Judged
+Judged by the deep judge
+Confidence
+85.0%
+Judgment latency
+3701 ms
+
+Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.
+
+Suggestion: No change required; optionally have src/pricing.ts#applyDiscount document its new two-decimal rounding contract so future callers relying on exact arithmetic are aware.
+
+Technical details (debug)
+Showing 1 of 1
+Export trace
+View detailed statistics
+File save status (0)
+Connected
+Room ro4768Drny
+Alice
+Grey-zone judgment
+Chinese
+English

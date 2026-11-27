@@ -1,0 +1,499 @@
+{
+  "capturedAt": "2026-11-27T06:58:03.023Z",
+  "projectId": "l4_c01bqdth3",
+  "state": {
+    "mode": "full",
+    "version": 18,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 7,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 4,
+        "durationMs": 2.5649170000106096,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/pricing.ts",
+            "ranges": [
+              {
+                "start": 128,
+                "end": 146
+              }
+            ],
+            "firstTouchedAt": 1795762680656,
+            "lastTouchedAt": 1795762680656
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/cart.ts",
+            "ranges": [
+              {
+                "start": 357,
+                "end": 361
+              }
+            ],
+            "firstTouchedAt": 1795762680911,
+            "lastTouchedAt": 1795762680911
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+        },
+        "symbols": [
+          {
+            "key": "src/pricing.ts#applyDiscount",
+            "file": "src/pricing.ts",
+            "name": "applyDiscount",
+            "kind": "function",
+            "exported": true,
+            "status": "modified",
+            "startLine": 3,
+            "endLine": 5,
+            "editedLineRanges": [
+              {
+                "start": 3,
+                "end": 3
+              }
+            ],
+            "lastTouchedAt": 1795762680656
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+        },
+        "symbols": [
+          {
+            "key": "src/cart.ts#Cart.total",
+            "file": "src/cart.ts",
+            "name": "total",
+            "kind": "method",
+            "container": "Cart",
+            "exported": false,
+            "status": "modified",
+            "startLine": 11,
+            "endLine": 15,
+            "editedLineRanges": [
+              {
+                "start": 14,
+                "end": 14
+              }
+            ],
+            "lastTouchedAt": 1795762680911
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+          },
+          "symbol": "src/pricing.ts#applyDiscount",
+          "symbols": [
+            "src/pricing.ts#applyDiscount"
+          ],
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+          },
+          "symbol": "src/cart.ts#Cart.total",
+          "symbols": [
+            "src/cart.ts#Cart.total"
+          ],
+          "status": "modified"
+        },
+        "relations": [
+          {
+            "left": "src/pricing.ts#applyDiscount",
+            "right": "src/cart.ts#Cart.total",
+            "path": {
+              "from": "src/pricing.ts#applyDiscount",
+              "to": "src/cart.ts#Cart.total",
+              "hops": [
+                {
+                  "from": "src/pricing.ts#applyDiscount",
+                  "to": "src/cart.ts#Cart.total",
+                  "kind": "call",
+                  "direction": "backward"
+                }
+              ],
+              "typeOnly": false
+            }
+          }
+        ],
+        "distance": 1,
+        "path": {
+          "from": "src/pricing.ts#applyDiscount",
+          "to": "src/cart.ts#Cart.total",
+          "hops": [
+            {
+              "from": "src/pricing.ts#applyDiscount",
+              "to": "src/cart.ts#Cart.total",
+              "kind": "call",
+              "direction": "backward"
+            }
+          ],
+          "typeOnly": false
+        },
+        "firstSeenAt": 1795762680957,
+        "updatedAt": 1795762680957,
+        "revisionKey": "5ccd8a66d8fcf7e45d019a51902d8d3637c0cd83b71a12a50d51d5ff50e4f269"
+      }
+    ],
+    "pairDecisions": [
+      {
+        "pair": {
+          "id": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+          "left": {
+            "actor": {
+              "kind": "human",
+              "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+            },
+            "symbol": "src/pricing.ts#applyDiscount",
+            "symbols": [
+              "src/pricing.ts#applyDiscount"
+            ],
+            "status": "modified"
+          },
+          "right": {
+            "actor": {
+              "kind": "human",
+              "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+            },
+            "symbol": "src/cart.ts#Cart.total",
+            "symbols": [
+              "src/cart.ts#Cart.total"
+            ],
+            "status": "modified"
+          },
+          "relations": [
+            {
+              "left": "src/pricing.ts#applyDiscount",
+              "right": "src/cart.ts#Cart.total",
+              "path": {
+                "from": "src/pricing.ts#applyDiscount",
+                "to": "src/cart.ts#Cart.total",
+                "hops": [
+                  {
+                    "from": "src/pricing.ts#applyDiscount",
+                    "to": "src/cart.ts#Cart.total",
+                    "kind": "call",
+                    "direction": "backward"
+                  }
+                ],
+                "typeOnly": false
+              }
+            }
+          ],
+          "distance": 1,
+          "path": {
+            "from": "src/pricing.ts#applyDiscount",
+            "to": "src/cart.ts#Cart.total",
+            "hops": [
+              {
+                "from": "src/pricing.ts#applyDiscount",
+                "to": "src/cart.ts#Cart.total",
+                "kind": "call",
+                "direction": "backward"
+              }
+            ],
+            "typeOnly": false
+          },
+          "firstSeenAt": 1795762680957,
+          "updatedAt": 1795762680957,
+          "revisionKey": "5ccd8a66d8fcf7e45d019a51902d8d3637c0cd83b71a12a50d51d5ff50e4f269"
+        },
+        "status": "judged",
+        "revision": 0,
+        "leftConfirmed": false,
+        "rightConfirmed": false,
+        "totalLockMs": 0,
+        "updatedAt": 1795762682732,
+        "revisionKey": "5ccd8a66d8fcf7e45d019a51902d8d3637c0cd83b71a12a50d51d5ff50e4f269",
+        "lastAttempt": {
+          "zone": "black",
+          "decision": "lock",
+          "ruleId": "call-signature-incompatible",
+          "summary": "One side's call does not satisfy the other side's changed function signature.",
+          "evidence": [
+            {
+              "file": "src/pricing.ts",
+              "symbol": "src/pricing.ts#applyDiscount",
+              "detail": "对外接口发生变化"
+            },
+            {
+              "file": "src/cart.ts",
+              "symbol": "src/cart.ts#Cart.total",
+              "detail": "对外接口未发生变化"
+            },
+            {
+              "file": "src/pricing.ts",
+              "detail": "applyDiscount 的调用参数数量与签名不兼容"
+            }
+          ],
+          "contractChanged": {
+            "left": true,
+            "right": false
+          }
+        },
+        "analysisVisible": false,
+        "firstLockedAt": 1795762682732,
+        "verdict": {
+          "zone": "black",
+          "decision": "lock",
+          "ruleId": "call-signature-incompatible",
+          "summary": "One side's call does not satisfy the other side's changed function signature.",
+          "evidence": [
+            {
+              "file": "src/pricing.ts",
+              "symbol": "src/pricing.ts#applyDiscount",
+              "detail": "对外接口发生变化"
+            },
+            {
+              "file": "src/cart.ts",
+              "symbol": "src/cart.ts#Cart.total",
+              "detail": "对外接口未发生变化"
+            },
+            {
+              "file": "src/pricing.ts",
+              "detail": "applyDiscount 的调用参数数量与签名不兼容"
+            }
+          ],
+          "contractChanged": {
+            "left": true,
+            "right": false
+          }
+        },
+        "conflict": {
+          "pairId": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+          "revision": 0,
+          "self": {
+            "kind": "human",
+            "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+          },
+          "other": {
+            "kind": "human",
+            "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+          },
+          "otherDisplayName": "Bob (human)",
+          "symbols": {
+            "self": "src/pricing.ts#applyDiscount",
+            "other": "src/cart.ts#Cart.total"
+          },
+          "beforeSignature": "total(): number",
+          "afterSignature": "total(): number",
+          "ruleId": "call-signature-incompatible",
+          "zone": "black",
+          "decision": "lock",
+          "summaryZh": "One side's call does not satisfy the other side's changed function signature."
+        },
+        "warningKey": "1efac9c8ce06b5a26eb8f9118e14ac74913b4c58768905c388d0504731ca184b",
+        "acknowledged": false
+      }
+    ],
+    "agentNotices": [],
+    "intents": [],
+    "ownerCards": [],
+    "arbitration": {
+      "mode": "owner",
+      "members": [
+        {
+          "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 0,
+          "byKind": {
+            "human-human": 1,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 0,
+          "byKind": {
+            "human-human": 1,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    },
+    "frozenFiles": [
+      {
+        "file": "src/pricing.ts",
+        "regions": [
+          {
+            "pairId": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+            "actor": {
+              "kind": "human",
+              "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+            },
+            "startLine": 3,
+            "endLine": 5,
+            "summary": "One side's call does not satisfy the other side's changed function signature."
+          }
+        ]
+      },
+      {
+        "file": "src/cart.ts",
+        "regions": [
+          {
+            "pairId": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+            "actor": {
+              "kind": "human",
+              "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+            },
+            "startLine": 11,
+            "endLine": 15,
+            "summary": "One side's call does not satisfy the other side's changed function signature."
+          }
+        ]
+      }
+    ],
+    "analyzingFiles": [],
+    "adjudication": {
+      "calls": 0,
+      "cacheHits": 0,
+      "judgements": 0,
+      "escalations": 0,
+      "escalationRatio": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "syntaxDeferred": 0,
+      "syntaxWaitP50Ms": null,
+      "syntaxWaitP95Ms": null,
+      "failures": 0,
+      "infrastructureFailures": 0,
+      "costUsd": 0
+    },
+    "blockedPersists": [
+      {
+        "file": "src/cart.ts",
+        "reason": "lock"
+      },
+      {
+        "file": "src/pricing.ts",
+        "reason": "lock"
+      }
+    ],
+    "persistConflicts": 0,
+    "persistBlockedCount": 2,
+    "uiActionCount": 0,
+    "intervention": {
+      "decisions": 1,
+      "localDecisionRatio": 1,
+      "white": 0,
+      "black": 1,
+      "grey": 0,
+      "frozenDurationMs": 281,
+      "persistBlockedCount": 2,
+      "uiActionCount": 0
+    },
+    "t0Warnings": [],
+    "statistics": {
+      "total": 2,
+      "related": 2,
+      "unrelated": 0,
+      "unrelatedRatio": 0,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "hanCheck": {
+    "alice-light": {
+      "hasHan": false,
+      "samples": []
+    },
+    "bob-light": {
+      "hasHan": false,
+      "samples": []
+    }
+  },
+  "verification": {
+    "zone": "black",
+    "decision": "lock",
+    "frozenFiles": [
+      {
+        "file": "src/pricing.ts",
+        "regions": [
+          {
+            "pairId": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+            "actor": {
+              "kind": "human",
+              "memberId": "269d5306-95dd-4f7f-84b9-a8005cc800fe"
+            },
+            "startLine": 3,
+            "endLine": 5,
+            "summary": "One side's call does not satisfy the other side's changed function signature."
+          }
+        ]
+      },
+      {
+        "file": "src/cart.ts",
+        "regions": [
+          {
+            "pairId": "6b38049b8654d9428c4927e89f9770bddfe57f3a9aaad66411f6c188866225fb",
+            "actor": {
+              "kind": "human",
+              "memberId": "7b3a238b-6a07-40b6-a221-4b0db77b15ff"
+            },
+            "startLine": 11,
+            "endLine": 15,
+            "summary": "One side's call does not satisfy the other side's changed function signature."
+          }
+        ]
+      }
+    ]
+  }
+}

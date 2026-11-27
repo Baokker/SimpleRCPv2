@@ -1,0 +1,209 @@
+An Agent conflict needs your action. Open the intent difference card.
+×
+Agents of two owners
+package.json
+README.md
+src
+cart.ts
+checkout.ts
+index.ts
+pricing.ts
+report.ts
+types.ts
+test
+src/pricing.ts
+Saved
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+import { Currency, type Money, 
+type DiscountRule } from "./types.
+ts";
+export function applyDiscount
+(price: number, rate: number): 
+number {
+  return price * (1 - rate);
+}
+export function formatMoney
+(amount: Money, currency: Currency 
+= Currency.USD): string {
+  return `${currency} ${amount.
+  toFixed(2)}`;
+}
+export class PriceRule implements 
+DiscountRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  1); }
+}
+export class SeasonalRule extends 
+PriceRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  2); }
+}
+export const defaultDiscount = 
+applyDiscount;
+Collaboration
+Chat
+My Agent
+Project
+Team
+Conflict guard
+1
+Panel guide
+
+Conflicts between collaborators fall into three levels.
+
+White zone
+The edit does not affect others; the system allows it.
+Black zone
+The edit breaks a function or export others use; the system blocks it.
+Grey zone
+The impact is unclear; a large model decides whether to allow, warn or block.
+Conflicts between people are handled by both sides.
+An Agent yields to people; Agents of the same owner queue automatically.
+Cross-owner Agent conflicts are decided by the owners.
+White zone
+0
+Black zone
+0
+Grey zone
+0
+Decisions
+0
+Interruptions
+2
+Needs your action
+1
+Cross-owner intent difference
+Waiting for both owners
+Bob's Agent (1d16c2)
+
+Change the summer sale to 20% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Changed
+Not changed yet
+Alice's Agent (a72b62)
+
+Change the summer sale to 50% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Changed
+Not changed yet
+Bob's Agent (1d16c2)
+summerSale
+Alice's Agent (a72b62)
+summerSale
+Relation path
+Both tasks require different behavior for the same target; waiting for the owners to negotiate.
+
+Both collaborators target the same symbol summerSale in src/pricing.ts but require mutually incompatible behavior: one mandates a 50% discount while the other mandates a 20% discount for the same function. A single function cannot simultaneously return price*0.5 and price*0.8 for the same input, so the requirements directly contradict each other.
+
+Expand
+
+Compromise suggestion: Agree on a single discount rate, or refactor to support both via distinct named functions or a parameterized discount (e.g., summerSale(price, rate)) with one shared default. Coordinate before either side implements.
+
+Expand
+Accept suggestion
+Have my Agent yield
+Discuss in chat
+Technical details (debug)
+Showing 1 of 1
+Edits in progress and their relations
+0 people and 2 Agents are editing 0 symbols, with 0 related pair(s)
+Intent board
+2
+Alice's Agent (a72b62)
+Waiting for the owner
+
+Change the summer sale to 50% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Actual scope
+Not changed yet
+Task revision 0
+Bob's Agent (1d16c2)
+Waiting for the owner
+
+Change the summer sale to 20% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Actual scope
+Not changed yet
+Task revision 0
+Showing 2 of 2
+Editing now
+0
+All
+0
+between people
+0
+Human and Agent
+0
+between Agents
+0
+Only mine
+
+No symbol edits match this filter.
+
+Related edits
+0
+All
+0
+between people
+0
+Human and Agent
+0
+between Agents
+0
+Only mine
+
+No related edits match this filter.
+
+Check history and statistics
+Checks in total: 0
+Connected
+Room tuTEujlM_t
+Alice
+Agents of two owners
+Chinese
+English

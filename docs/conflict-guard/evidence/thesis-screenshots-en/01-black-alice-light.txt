@@ -1,0 +1,131 @@
+This region is frozen
+×
+Black-zone block
+package.json
+README.md
+src
+cart.ts
+checkout.ts
+index.ts
+pricing.ts
+report.ts
+types.ts
+test
+src/pricing.ts
+Saving
+Conflicts in this file: 1
+Handle it in the Conflict guard tab
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+import { Currency, type Money, 
+type DiscountRule } from "./types.
+ts";
+export function applyDiscount
+(price: number, rate: number, 
+currency: string): number {
+  return price * (1 - rate);
+}
+export function formatMoney
+(amount: Money, currency: Currency 
+= Currency.USD): string {
+  return `${currency} ${amount.
+  toFixed(2)}`;
+}
+export class PriceRule implements 
+DiscountRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  1); }
+}
+export class SeasonalRule extends 
+PriceRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  2); }
+}
+export const defaultDiscount = 
+applyDiscount;
+Collaboration
+Chat
+My Agent
+Project
+Team
+Conflict guard
+1
+Panel guide
+
+Conflicts between collaborators fall into three levels.
+
+White zone
+The edit does not affect others; the system allows it.
+Black zone
+The edit breaks a function or export others use; the system blocks it.
+Grey zone
+The impact is unclear; a large model decides whether to allow, warn or block.
+Conflicts between people are handled by both sides.
+An Agent yields to people; Agents of the same owner queue automatically.
+Cross-owner Agent conflicts are decided by the owners.
+White zone
+0
+Black zone
+1
+Grey zone
+0
+Decisions
+1
+Interruptions
+2
+Needs your action
+1
+Edit conflict with Bob
+Black zone
+Frozen
+Changed a function signature
+
+Files not yet saved to disk (2)
+
+One side's call does not satisfy the other side's changed function signature.
+
+Alice
+applyDiscount()
+Bob
+Cart.total()
+Relation path
+Cart.total calls applyDiscount
+View before and after code
+
+Not yet confirmed by both
+
+I will adapt
+Both confirm and continue
+Discuss in chat
+Technical details (debug)
+Showing 1 of 1
+Edits in progress and their relations
+2 people and 0 Agents are editing 2 symbols, with 1 related pair(s)
+Check history and statistics
+Checks in total: 1
+Connected
+Room 0fAlQYSpNN
+Alice
+Black-zone block
+Chinese
+English

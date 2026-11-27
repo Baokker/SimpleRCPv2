@@ -1,0 +1,211 @@
+An Agent conflict needs your action. Open the intent difference card.
+×
+Agents of two owners
+package.json
+README.md
+src
+cart.ts
+checkout.ts
+index.ts
+pricing.ts
+report.ts
+types.ts
+test
+src/pricing.ts
+Saved
+1
+2
+3
+4
+5
+6
+7
+12
+13
+14
+15
+16
+17
+18
+19
+20
+8
+9
+10
+11
+21
+22
+23
+24
+import { Currency, type Money, 
+type DiscountRule } from "./types.
+ts";
+export function applyDiscount
+(price: number, rate: number): 
+number {
+  return price * (1 - rate);
+}
+export function summerSale(price: 
+number, rate: number = 0.2): 
+  return `${currency} ${amount.
+  toFixed(2)}`;
+}
+export class PriceRule implements 
+DiscountRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  1); }
+}
+export class SeasonalRule extends 
+PriceRule {
+  apply(price: Money): Money { 
+  return applyDiscount(price, 0.
+  return applyDiscount(price, 
+}
+export function formatMoney
+(amount: Money, currency: Currency 
+= Currency.USD): string {
+  2); }
+}
+export const defaultDiscount = 
+number {
+  rate);
+applyDiscount;
+Collaboration
+Chat
+My Agent
+Project
+Team
+Conflict guard
+1
+Panel guide
+
+Conflicts between collaborators fall into three levels.
+
+White zone
+The edit does not affect others; the system allows it.
+Black zone
+The edit breaks a function or export others use; the system blocks it.
+Grey zone
+The impact is unclear; a large model decides whether to allow, warn or block.
+Conflicts between people are handled by both sides.
+An Agent yields to people; Agents of the same owner queue automatically.
+Cross-owner Agent conflicts are decided by the owners.
+White zone
+0
+Black zone
+1
+Grey zone
+0
+Decisions
+1
+Interruptions
+4
+Needs your action
+1
+Cross-owner intent difference
+Waiting for both owners
+Bob's Agent (1d16c2)
+
+Change the summer sale to 20% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+Additional instruction: Agree on a single discount rate, or refactor to support both via distinct named functions or a parameterized discount (e.g., summerSale(price, rate)) with one shared default. Coordinate before either side implements.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Changed（1）
+src/pricing.ts
+summerSale
+Alice's Agent (a72b62)
+
+Change the summer sale to 50% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Changed（1）
+src/pricing.ts
+summerSale
+Bob's Agent (1d16c2)
+summerSale
+Alice's Agent (a72b62)
+summerSale
+Relation path
+same symbol
+
+Both edits merge into one parameterized summerSale, but the default discount silently shifts from 50% to 20% with no caller or test evidence to confirm that is safe.
+
+Compromise suggestion: Have the owner of src/pricing.ts#summerSale keep the parameterized signature but set the default rate explicitly to the agreed value (e.g., rate: number = 0.5 to preserve prior behavior, or 0.2 only after both sides confirm), and add a caller or test proving the chosen default.
+
+Expand
+Accept suggestion
+Have my Agent yield
+Discuss in chat
+Technical details (debug)
+Showing 1 of 1
+Edits in progress and their relations
+0 people and 1 Agents are editing 1 symbols, with 0 related pair(s)
+Intent board
+1
+Bob's Agent (1d16c2)
+Waiting for the owner
+
+Change the summer sale to 20% off. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.
+
+Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN.
+Additional instruction: Agree on a single discount rate, or refactor to support both via distinct named functions or a parameterized discount (e.g., summerSale(price, rate)) with one shared default. Coordinate before either side implements.
+
+Expand
+Planned scope（1）
+src/pricing.ts
+summerSale
+Actual scope（1）
+src/pricing.ts
+summerSale
+Task revision 2
+Showing 1 of 1
+Editing now
+1
+All
+1
+between people
+0
+Human and Agent
+0
+between Agents
+1
+Only mine
+Bob's Agent (1d16c2)
+summerSale()
+Edit
+src/pricing.ts:7–9
+14 s ago
+Showing 1 of 1
+Related edits
+0
+All
+0
+between people
+0
+Human and Agent
+0
+between Agents
+0
+Only mine
+
+No related edits match this filter.
+
+Check history and statistics
+Checks in total: 1
+Connected
+Room tuTEujlM_t
+Bob
+Agents of two owners
+Chinese
+English

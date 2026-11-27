@@ -1,0 +1,119 @@
+Someone is editing applyDiscount, which you depend on: its public interface changed.
+×
+Black-zone block
+package.json
+README.md
+src
+cart.ts
+checkout.ts
+index.ts
+pricing.ts
+report.ts
+types.ts
+test
+src/cart.ts
+Saving
+Conflicts in this file: 1
+Handle it in the Conflict guard tab
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+import type { CartItem } from "./
+types.ts";
+import { applyDiscount } from "./
+pricing.ts";
+export class Cart {
+  items: CartItem[] = [];
+  add(item: CartItem): void {
+    this.items = [...this.items, 
+    item];
+  }
+  total(): number {
+    let amount = 0;
+    for (const item of this.items) 
+    amount += item.price * item.
+    quantity;
+    return applyDiscount(amount + 
+    1, 0.1);
+  }
+}
+Collaboration
+Chat
+My Agent
+Project
+Team
+Conflict guard
+1
+Panel guide
+
+Conflicts between collaborators fall into three levels.
+
+White zone
+The edit does not affect others; the system allows it.
+Black zone
+The edit breaks a function or export others use; the system blocks it.
+Grey zone
+The impact is unclear; a large model decides whether to allow, warn or block.
+Conflicts between people are handled by both sides.
+An Agent yields to people; Agents of the same owner queue automatically.
+Cross-owner Agent conflicts are decided by the owners.
+White zone
+0
+Black zone
+1
+Grey zone
+0
+Decisions
+1
+Interruptions
+2
+Needs your action
+1
+Edit conflict with Alice
+Black zone
+Frozen
+Changed a function signature
+
+Files not yet saved to disk (2)
+
+One side's call does not satisfy the other side's changed function signature.
+
+Alice
+applyDiscount()
+Bob
+Cart.total()
+Relation path
+Cart.total calls applyDiscount
+View before and after code
+
+Not yet confirmed by both
+
+I will adapt
+Both confirm and continue
+Discuss in chat
+Technical details (debug)
+Showing 1 of 1
+Edits in progress and their relations
+2 people and 0 Agents are editing 2 symbols, with 1 related pair(s)
+Check history and statistics
+Checks in total: 1
+Connected
+Room 0fAlQYSpNN
+Bob
+Black-zone block
+Chinese
+English

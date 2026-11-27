@@ -1,0 +1,565 @@
+{
+  "capturedAt": "2026-11-27T07:01:03.742Z",
+  "projectId": "vIidrgOKhiH5",
+  "state": {
+    "mode": "full",
+    "version": 19,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 7,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 2,
+        "durationMs": 3.9600829999999405,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "56c43ae0-be16-4f7b-b170-55053ed3b99e"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/pricing.ts",
+            "ranges": [
+              {
+                "start": 149,
+                "end": 160
+              },
+              {
+                "start": 178,
+                "end": 191
+              }
+            ],
+            "firstTouchedAt": 1795762856762,
+            "lastTouchedAt": 1795762856762
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "6d49d19e-c779-4f3d-a62b-0eef84097b1c"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/checkout.ts",
+            "ranges": [
+              {
+                "start": 160,
+                "end": 167
+              }
+            ],
+            "firstTouchedAt": 1795762857036,
+            "lastTouchedAt": 1795762857036
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "56c43ae0-be16-4f7b-b170-55053ed3b99e"
+        },
+        "symbols": [
+          {
+            "key": "src/pricing.ts#applyDiscount",
+            "file": "src/pricing.ts",
+            "name": "applyDiscount",
+            "kind": "function",
+            "exported": true,
+            "status": "modified",
+            "startLine": 3,
+            "endLine": 5,
+            "editedLineRanges": [
+              {
+                "start": 4,
+                "end": 4
+              }
+            ],
+            "lastTouchedAt": 1795762856762
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "6d49d19e-c779-4f3d-a62b-0eef84097b1c"
+        },
+        "symbols": [
+          {
+            "key": "src/checkout.ts#checkout",
+            "file": "src/checkout.ts",
+            "name": "checkout",
+            "kind": "function",
+            "exported": true,
+            "status": "modified",
+            "startLine": 4,
+            "endLine": 6,
+            "editedLineRanges": [
+              {
+                "start": 5,
+                "end": 5
+              }
+            ],
+            "lastTouchedAt": 1795762857036
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "da989a0f4bc7676f0471bde3f5ddcf1fec668d0379f2bc18e9d9e07a64acc5d2",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "56c43ae0-be16-4f7b-b170-55053ed3b99e"
+          },
+          "symbol": "src/pricing.ts#applyDiscount",
+          "symbols": [
+            "src/pricing.ts#applyDiscount"
+          ],
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "6d49d19e-c779-4f3d-a62b-0eef84097b1c"
+          },
+          "symbol": "src/checkout.ts#checkout",
+          "symbols": [
+            "src/checkout.ts#checkout"
+          ],
+          "status": "modified"
+        },
+        "relations": [
+          {
+            "left": "src/pricing.ts#applyDiscount",
+            "right": "src/checkout.ts#checkout",
+            "path": {
+              "from": "src/pricing.ts#applyDiscount",
+              "to": "src/checkout.ts#checkout",
+              "hops": [
+                {
+                  "from": "src/pricing.ts#applyDiscount",
+                  "to": "src/cart.ts#Cart.total",
+                  "kind": "call",
+                  "direction": "backward"
+                },
+                {
+                  "from": "src/cart.ts#Cart.total",
+                  "to": "src/checkout.ts#checkout",
+                  "kind": "call",
+                  "direction": "backward"
+                }
+              ],
+              "typeOnly": false
+            }
+          }
+        ],
+        "distance": 2,
+        "path": {
+          "from": "src/pricing.ts#applyDiscount",
+          "to": "src/checkout.ts#checkout",
+          "hops": [
+            {
+              "from": "src/pricing.ts#applyDiscount",
+              "to": "src/cart.ts#Cart.total",
+              "kind": "call",
+              "direction": "backward"
+            },
+            {
+              "from": "src/cart.ts#Cart.total",
+              "to": "src/checkout.ts#checkout",
+              "kind": "call",
+              "direction": "backward"
+            }
+          ],
+          "typeOnly": false
+        },
+        "firstSeenAt": 1795762857088,
+        "updatedAt": 1795762857088,
+        "revisionKey": "3c9ea73c1679befa6f383134217273108ef082e92f5dcdea314d99ade71ebdb1"
+      }
+    ],
+    "pairDecisions": [
+      {
+        "pair": {
+          "id": "da989a0f4bc7676f0471bde3f5ddcf1fec668d0379f2bc18e9d9e07a64acc5d2",
+          "left": {
+            "actor": {
+              "kind": "human",
+              "memberId": "56c43ae0-be16-4f7b-b170-55053ed3b99e"
+            },
+            "symbol": "src/pricing.ts#applyDiscount",
+            "symbols": [
+              "src/pricing.ts#applyDiscount"
+            ],
+            "status": "modified"
+          },
+          "right": {
+            "actor": {
+              "kind": "human",
+              "memberId": "6d49d19e-c779-4f3d-a62b-0eef84097b1c"
+            },
+            "symbol": "src/checkout.ts#checkout",
+            "symbols": [
+              "src/checkout.ts#checkout"
+            ],
+            "status": "modified"
+          },
+          "relations": [
+            {
+              "left": "src/pricing.ts#applyDiscount",
+              "right": "src/checkout.ts#checkout",
+              "path": {
+                "from": "src/pricing.ts#applyDiscount",
+                "to": "src/checkout.ts#checkout",
+                "hops": [
+                  {
+                    "from": "src/pricing.ts#applyDiscount",
+                    "to": "src/cart.ts#Cart.total",
+                    "kind": "call",
+                    "direction": "backward"
+                  },
+                  {
+                    "from": "src/cart.ts#Cart.total",
+                    "to": "src/checkout.ts#checkout",
+                    "kind": "call",
+                    "direction": "backward"
+                  }
+                ],
+                "typeOnly": false
+              }
+            }
+          ],
+          "distance": 2,
+          "path": {
+            "from": "src/pricing.ts#applyDiscount",
+            "to": "src/checkout.ts#checkout",
+            "hops": [
+              {
+                "from": "src/pricing.ts#applyDiscount",
+                "to": "src/cart.ts#Cart.total",
+                "kind": "call",
+                "direction": "backward"
+              },
+              {
+                "from": "src/cart.ts#Cart.total",
+                "to": "src/checkout.ts#checkout",
+                "kind": "call",
+                "direction": "backward"
+              }
+            ],
+            "typeOnly": false
+          },
+          "firstSeenAt": 1795762857088,
+          "updatedAt": 1795762857088,
+          "revisionKey": "3c9ea73c1679befa6f383134217273108ef082e92f5dcdea314d99ade71ebdb1"
+        },
+        "status": "judged",
+        "revision": 0,
+        "leftConfirmed": false,
+        "rightConfirmed": false,
+        "totalLockMs": 0,
+        "updatedAt": 1795762862649,
+        "revisionKey": "3c9ea73c1679befa6f383134217273108ef082e92f5dcdea314d99ade71ebdb1",
+        "analysisPending": false,
+        "verdict": {
+          "zone": "grey",
+          "decision": "allow",
+          "ruleId": "model-deep",
+          "summary": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+          "evidence": [
+            {
+              "file": "src/pricing.ts",
+              "symbol": "src/pricing.ts#applyDiscount",
+              "detail": "Signature unchanged and still exported; rounding to two decimals preserves the tested outputs 90 and 18."
+            },
+            {
+              "file": "src/cart.ts",
+              "symbol": "src/cart.ts#Cart.total",
+              "detail": "Caller passes amount and 0.1; discounted values in tests are exact to two decimals, so rounding is a no-op for them."
+            },
+            {
+              "file": "src/checkout.ts",
+              "symbol": "src/checkout.ts#checkout",
+              "detail": "Added .trim() does not change the expected \"USD 18.00\" string; signature and export status unchanged."
+            },
+            {
+              "file": "test/shop.test.mjs",
+              "symbol": "test/shop.test.mjs#discount returns the discounted price",
+              "detail": "Assertion applyDiscount(100,0.1)===90 remains satisfied under rounding."
+            },
+            {
+              "file": "test/shop.test.mjs",
+              "symbol": "test/shop.test.mjs#checkout uses the discounted cart total",
+              "detail": "Assertions cart.total()===18 and checkout(cart)===\"USD 18.00\" remain satisfied."
+            }
+          ],
+          "contractChanged": {
+            "left": false,
+            "right": false
+          },
+          "typecheck": {
+            "ran": true,
+            "durationMs": 141.57625000000007,
+            "states": {
+              "baseline": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "leftOnly": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "rightOnly": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "merged": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              }
+            },
+            "mergeOnlyDiagnostics": []
+          },
+          "adjudication": {
+            "strategy": "G1",
+            "source": "deep",
+            "adapter": "deepseek",
+            "model": "deepseek-flash",
+            "confidence": 0.85,
+            "latencyMs": 3701,
+            "status": "success",
+            "escalated": false,
+            "userExplanation": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+            "suggestedAction": "No change required; optionally have src/pricing.ts#applyDiscount document its new two-decimal rounding contract so future callers relying on exact arithmetic are aware.",
+            "inputHash": "e6cb92586d91089948161fa439b0d79c3cbf044feb61a696df0318bcb1ea5389",
+            "promptVersion": "pair-v1"
+          }
+        },
+        "analysisStartedAt": 1795762858931,
+        "analysisVisible": false,
+        "lastAttempt": {
+          "zone": "grey",
+          "decision": "allow",
+          "ruleId": "model-deep",
+          "summary": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+          "evidence": [
+            {
+              "file": "src/pricing.ts",
+              "symbol": "src/pricing.ts#applyDiscount",
+              "detail": "Signature unchanged and still exported; rounding to two decimals preserves the tested outputs 90 and 18."
+            },
+            {
+              "file": "src/cart.ts",
+              "symbol": "src/cart.ts#Cart.total",
+              "detail": "Caller passes amount and 0.1; discounted values in tests are exact to two decimals, so rounding is a no-op for them."
+            },
+            {
+              "file": "src/checkout.ts",
+              "symbol": "src/checkout.ts#checkout",
+              "detail": "Added .trim() does not change the expected \"USD 18.00\" string; signature and export status unchanged."
+            },
+            {
+              "file": "test/shop.test.mjs",
+              "symbol": "test/shop.test.mjs#discount returns the discounted price",
+              "detail": "Assertion applyDiscount(100,0.1)===90 remains satisfied under rounding."
+            },
+            {
+              "file": "test/shop.test.mjs",
+              "symbol": "test/shop.test.mjs#checkout uses the discounted cart total",
+              "detail": "Assertions cart.total()===18 and checkout(cart)===\"USD 18.00\" remain satisfied."
+            }
+          ],
+          "contractChanged": {
+            "left": false,
+            "right": false
+          },
+          "typecheck": {
+            "ran": true,
+            "durationMs": 141.57625000000007,
+            "states": {
+              "baseline": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "leftOnly": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "rightOnly": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              },
+              "merged": {
+                "diagnostics": [
+                  "src/pricing.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/checkout.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+                  "src/cart.ts:5097:An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled."
+                ]
+              }
+            },
+            "mergeOnlyDiagnostics": []
+          },
+          "adjudication": {
+            "strategy": "G1",
+            "source": "deep",
+            "adapter": "deepseek",
+            "model": "deepseek-flash",
+            "confidence": 0.85,
+            "latencyMs": 3701,
+            "status": "success",
+            "escalated": false,
+            "userExplanation": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+            "suggestedAction": "No change required; optionally have src/pricing.ts#applyDiscount document its new two-decimal rounding contract so future callers relying on exact arithmetic are aware.",
+            "inputHash": "e6cb92586d91089948161fa439b0d79c3cbf044feb61a696df0318bcb1ea5389",
+            "promptVersion": "pair-v1"
+          }
+        },
+        "conflict": {
+          "pairId": "da989a0f4bc7676f0471bde3f5ddcf1fec668d0379f2bc18e9d9e07a64acc5d2",
+          "revision": 0,
+          "self": {
+            "kind": "human",
+            "memberId": "56c43ae0-be16-4f7b-b170-55053ed3b99e"
+          },
+          "other": {
+            "kind": "human",
+            "memberId": "6d49d19e-c779-4f3d-a62b-0eef84097b1c"
+          },
+          "otherDisplayName": "Bob (human)",
+          "symbols": {
+            "self": "src/pricing.ts#applyDiscount",
+            "other": "src/checkout.ts#checkout"
+          },
+          "beforeSignature": "export function checkout(cart: Cart): string",
+          "afterSignature": "export function checkout(cart: Cart): string",
+          "ruleId": "model-deep",
+          "zone": "grey",
+          "decision": "allow",
+          "summaryZh": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+          "explanationZh": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+          "suggestionZh": "No change required; optionally have src/pricing.ts#applyDiscount document its new two-decimal rounding contract so future callers relying on exact arithmetic are aware."
+        },
+        "warningKey": "2992f23fbaff9d5b7d1170acb29ca7a6ef25e8701edc6bf4cb8590d0a18cae56",
+        "acknowledged": false
+      }
+    ],
+    "agentNotices": [],
+    "intents": [],
+    "ownerCards": [],
+    "arbitration": {
+      "mode": "owner",
+      "members": [],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    },
+    "frozenFiles": [],
+    "analyzingFiles": [],
+    "adjudication": {
+      "calls": 1,
+      "cacheHits": 0,
+      "judgements": 1,
+      "escalations": 0,
+      "escalationRatio": 0,
+      "p50Ms": 3701,
+      "p95Ms": 3701,
+      "syntaxDeferred": 0,
+      "syntaxWaitP50Ms": null,
+      "syntaxWaitP95Ms": null,
+      "failures": 0,
+      "infrastructureFailures": 0,
+      "costUsd": 0.0010875
+    },
+    "blockedPersists": [],
+    "persistConflicts": 0,
+    "persistBlockedCount": 2,
+    "uiActionCount": 0,
+    "intervention": {
+      "decisions": 1,
+      "localDecisionRatio": 0,
+      "white": 0,
+      "black": 0,
+      "grey": 1,
+      "frozenDurationMs": 0,
+      "persistBlockedCount": 2,
+      "uiActionCount": 0
+    },
+    "t0Warnings": [],
+    "statistics": {
+      "total": 2,
+      "related": 2,
+      "unrelated": 0,
+      "unrelatedRatio": 0,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "hanCheck": {
+    "alice-light": {
+      "hasHan": false,
+      "samples": []
+    },
+    "bob-light": {
+      "hasHan": false,
+      "samples": []
+    }
+  },
+  "verification": {
+    "zone": "grey",
+    "decision": "allow",
+    "model": {
+      "strategy": "G1",
+      "source": "deep",
+      "adapter": "deepseek",
+      "model": "deepseek-flash",
+      "confidence": 0.85,
+      "latencyMs": 3701,
+      "status": "success",
+      "escalated": false,
+      "userExplanation": "Both changes preserve the tested discount and checkout outputs, so the merged behavior does not break any relied-upon invariant.",
+      "suggestedAction": "No change required; optionally have src/pricing.ts#applyDiscount document its new two-decimal rounding contract so future callers relying on exact arithmetic are aware.",
+      "inputHash": "e6cb92586d91089948161fa439b0d79c3cbf044feb61a696df0318bcb1ea5389",
+      "promptVersion": "pair-v1"
+    },
+    "frozenFiles": []
+  }
+}
