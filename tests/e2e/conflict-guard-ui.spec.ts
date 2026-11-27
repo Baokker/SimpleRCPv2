@@ -102,7 +102,7 @@ test("两个冲突的卡片、关联列表、页签与编辑器横幅", async ({
     expect(light.metricBackground).not.toBe(dark.metricBackground);
     expect(light.headingColor).not.toBe(dark.headingColor);
     await alice.getByTestId("theme-toggle").click();
-    const handle = await alice.getByRole("separator", { name: "Resize collaboration panel" }).boundingBox();
+    const handle = await alice.getByRole("separator", { name: /调整协作面板宽度|Resize collaboration panel/ }).boundingBox();
     await alice.mouse.move(handle!.x + handle!.width / 2, handle!.y + 80);
     await alice.mouse.down();
     await alice.mouse.move(handle!.x + handle!.width / 2 + 100, handle!.y + 80, { steps: 5 });
