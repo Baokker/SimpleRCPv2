@@ -21,7 +21,20 @@ const scale = 2;
 const runtime = path.join(intermediate, "runtime");
 const origin = "http://127.0.0.1:5187";
 const action = process.argv[2];
-const boundaries = "仅修改当前项目。使用 edit 或 write 修改文件，不使用 bash 写入文件。不要读取环境文件、密钥、父目录和其他项目。收到审批拒绝后，请根据原因重新读取共享文件，调整修改，然后继续。输出 PLAN、文件#符号与 END_PLAN。";
+// CAPTURE_LANG=en switches the interface, server text and demo project to English.
+const captureLang = process.env.CAPTURE_LANG === "en" ? "en" : "zh";
+const english = captureLang === "en";
+const demoRoot = path.join(root, english ? "demo/conflict-shop-en" : "demo/conflict-shop");
+const boundaries = english
+  ? "Only modify the current project. Use edit or write to change files, and do not write files with bash. Do not read environment files, secrets, the parent directory, or other projects. If an approval is rejected, reread the shared files according to the reason, adjust the change, and continue. Output PLAN, file#symbol, and END_PLAN."
+  : "仅修改当前项目。使用 edit 或 write 修改文件，不使用 bash 写入文件。不要读取环境文件、密钥、父目录和其他项目。收到审批拒绝后，请根据原因重新读取共享文件，调整修改，然后继续。输出 PLAN、文件#符号与 END_PLAN。";
+const projectNames = english
+  ? { black: "Black-zone block", white: "White-zone allow", grey: "Grey-zone judgment", "human-agent": "Human and agent", "agent-agent": "Agents of two owners" }
+  : { black: "黑区拦截", white: "白区放行", grey: "灰区模型研判", "human-agent": "人与 Agent 协作", "agent-agent": "跨属主 Agent 协商" };
+const roleName = english ? "Collaborator" : "协作者";
+const acceptSuggestion = english ? "Accept suggestion" : "采纳建议";
+const themes = english ? ["light", "light"] : ["dark", "light"];
+const actorNames = [`alice-${themes[0]}`, `bob-${themes[1]}`];
 await fs.mkdir(runtime, { recursive: true });
 await fs.mkdir(evidence, { recursive: true });
 
@@ -39,17 +52,18 @@ if (action === "serve") {
     SIMPLERCP_DATA_DIR: path.join(intermediate, "data"),
     SIMPLERCP_OPENCODE_PORT: "4107", SIMPLERCP_FAKE_AGENT_RUNTIME: "false",
     SIMPLERCP_SKIP_MODEL_REQUESTS: "false", SIMPLERCP_TERMINAL_ENABLED: "false",
-    CONFLICT_GUARD: "full", CONFLICT_GUARD_STRATEGY: "G3",
+    CONFLICT_GUARD: "full", CONFLICT_GUARD_LANG: captureLang, CONFLICT_GUARD_STRATEGY: process.env.CAPTURE_STRATEGY ?? "G3",
     CONFLICT_GUARD_T2_STRATEGY: "G3", CONFLICT_GUARD_T3_STRATEGY: "G3",
     CONFLICT_GUARD_PROVIDER_MODE: "live", CONFLICT_GUARD_ARBITRATION: "owner",
-    CONFLICT_GUARD_INTENT_INJECTION: "on", CONFLICT_GUARD_T2_REASONING: "false", CONFLICT_GUARD_T3_REASONING: "false", DEEPSEEK_MODEL: "deepseek-flash",
+    CONFLICT_GUARD_INTENT_INJECTION: "on", CONFLICT_GUARD_T2_REASONING: "false", CONFLICT_GUARD_T3_REASONING: "false",
+    CONFLICT_GUARD_DEEP_JUDGE: "deepseek", DEEPSEEK_MODEL: "deepseek-flash", SIMPLERCP_AGENT_PROVIDER: "minimax",
     // Jev rejects requests from this region (HTTP 451) unless they go through the local proxy.
     TYPESAFE_PROXY_URL: process.env.TYPESAFE_PROXY_URL ?? "http://127.0.0.1:7897",
     VITE_SIMPLERCP_API_ORIGIN: "http://127.0.0.1:4027",
     VITE_SIMPLERCP_CLIENT_PORT: "5187", VITE_SIMPLERCP_CLIENT_HOST: "127.0.0.1",
     TMPDIR: runtime
   };
-  await writeJson("config.json", { ...settings, codeCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(), modelEndpoint: environment.DEEPSEEK_BASE_URL, startedAt: new Date().toISOString(), viewport, scale });
+  await writeJson("config.json", { ...settings, captureLang, demoProject: path.relative(root, demoRoot), codeCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(), modelEndpoint: environment.DEEPSEEK_BASE_URL, startedAt: new Date().toISOString(), viewport, scale });
   const children = [
     spawn(process.execPath, ["--import", "tsx", "src/index.ts"], { cwd: path.join(root, "apps/server"), env: { ...process.env, ...settings }, stdio: ["ignore", "pipe", "pipe"] }),
     spawn(process.execPath, [path.join(root, "apps/client/node_modules/vite/bin/vite.js")], { cwd: path.join(root, "apps/client"), env: { ...process.env, ...settings }, stdio: ["ignore", "pipe", "pipe"] })
@@ -120,31 +134,32 @@ async function request(page, id, route, method = "GET", body) {
   }, { id, route, method, body });
 }
 async function openPair(browser, scenario) {
-  const contexts = await Promise.all(["dark", "light"].map(async (theme) => {
+  const contexts = await Promise.all(themes.map(async (theme) => {
     const context = await browser.newContext({ viewport, deviceScaleFactor: scale });
-    await context.addInitScript(({ theme }) => {
+    await context.addInitScript(({ theme, locale }) => {
+      localStorage.setItem("simplercp.locale", locale);
       localStorage.setItem("simplercp.theme", theme);
-      localStorage.setItem("simplercp.layout.collaborationWidth", "420");
+      localStorage.setItem("simplercp.layout.collaborationWidth", "460");
       localStorage.setItem("simplercp.layout.workspaceWidth", "180");
-    }, { theme });
+    }, { theme, locale: english ? "en" : "zh-CN" });
     return context;
   }));
   const [alice, bob] = await Promise.all(contexts.map((context) => context.newPage()));
-  const labels = { black: "黑区拦截", white: "白区放行", grey: "灰区模型研判", "human-agent": "人与 Agent 协作", "agent-agent": "跨属主 Agent 协商" };
+  const labels = projectNames;
   // Project names appear in the status bar, so a retake replaces the earlier project instead of adding a suffix.
   const { projects } = await fetch(`${origin}/api/projects`).then((response) => response.json());
   for (const project of projects.filter((project) => project.name === labels[scenario])) await fetch(`${origin}/api/projects/${project.id}`, { method: "DELETE" });
   await alice.goto(origin);
   await alice.getByTestId("import-directory").click();
   await alice.getByTestId("project-name").fill(labels[scenario]);
-  await alice.getByTestId("project-directory").fill(path.join(root, "demo/conflict-shop"));
+  await alice.getByTestId("project-directory").fill(demoRoot);
   await alice.getByTestId("create-project-submit").click();
   await alice.waitForURL(/\/projects\/[^/]+$/);
   const id = new URL(alice.url()).pathname.split("/").at(-1);
   for (const [page, name] of [[alice, "Alice"], [bob, "Bob"]]) {
     await page.goto(`${origin}/projects/${id}`);
     await page.getByTestId("display-name").fill(name);
-    await page.getByTestId("member-role").fill("协作者");
+    await page.getByTestId("member-role").fill(roleName);
     await page.getByTestId("join-project").click();
     await page.getByTestId("status-bar").waitFor();
     await page.getByTestId("dir-src").click();
@@ -173,8 +188,15 @@ async function disclosure(page, testId, open) {
 }
 async function save(pair, name, extra = {}) {
   const state = await request(pair.alice, pair.id, "/conflict-guard/state");
-  await writeJson(`${name}.json`, { capturedAt: new Date().toISOString(), projectId: pair.id, state, ...extra });
-  for (const [page, actor] of [[pair.alice, "alice-dark"], [pair.bob, "bob-light"]]) {
+  const hanCheck = {};
+  for (const [page, actor] of [[pair.alice, actorNames[0]], [pair.bob, actorNames[1]]]) {
+    const text = await page.locator("body").innerText();
+    const samples = [...new Set(text.match(/\p{Script=Han}+/gu) ?? [])];
+    hanCheck[actor] = { hasHan: samples.length > 0, samples };
+    if (samples.length) throw new Error(`截图 ${name}-${actor} 含有中文：${samples.slice(0, 8).join(" / ")}`);
+  }
+  await writeJson(`${name}.json`, { capturedAt: new Date().toISOString(), projectId: pair.id, state, hanCheck, ...extra });
+  for (const [page, actor] of [[pair.alice, actorNames[0]], [pair.bob, actorNames[1]]]) {
     const text = await page.locator("body").innerText();
     safe(text);
     await fs.writeFile(path.join(evidence, `${name}-${actor}.txt`), text);
@@ -240,7 +262,7 @@ async function humans(pair, kind) {
 }
 async function startRun(page, id, prompt) {
   const budgetFile = path.join(intermediate, "agent-budget.json");
-  let budget = { limit: 4, runs: [] };
+  let budget = { limit: 6, runs: [] };
   if ((await fs.readdir(intermediate)).includes("agent-budget.json")) budget = JSON.parse(await fs.readFile(budgetFile, "utf8"));
   assert(budget.runs.length < budget.limit, "本次截图 Agent 次数已经达到上限");
   budget.runs.push({ projectId: id, startedAt: new Date().toISOString() });
@@ -267,7 +289,10 @@ async function humanAgent(pair) {
   const { alice, bob, id } = pair;
   await openFile(alice, "src/cart.ts");
   await openFile(bob, "src/pricing.ts");
-  const run = await startRun(alice, id, `在 src/cart.ts 中新增常量 const CART_DISCOUNT_RATE = 0.1，并让 Cart.total 改用这个常量计算折扣，计算结果保持不变。先读取 cart.ts 与 pricing.ts，输出计划；使用 bash 执行 sleep 20，给协作者编辑时间，然后进行修改。第一次修改将 applyDiscount(amount, 0.1) 改为 applyDiscount(amount, CART_DISCOUNT_RATE)，保持阅读时的两个参数调用。如果审批被拒，请重新读取 pricing.ts 与 cart.ts，按 applyDiscount 的最新签名补齐参数（currency 可传 Currency.USD，并从 types.ts 导入 Currency），再提交修改。仅修改 cart.ts，保留其他逻辑。${boundaries}`);
+  const task = english
+    ? "In src/cart.ts, add the constant const CART_DISCOUNT_RATE = 0.1 and make Cart.total use it to compute the discount, keeping the result unchanged. First read cart.ts and pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to edit, and then make the change. In the first change, replace applyDiscount(amount, 0.1) with applyDiscount(amount, CART_DISCOUNT_RATE), keeping the two-argument call that you read. Use exactly that two-argument call in the first change, even if pricing.ts changes while you sleep; do not add a third argument until an approval is rejected. If the approval is rejected, reread pricing.ts and cart.ts, complete the arguments according to the latest signature of applyDiscount (pass Currency.USD as currency and import Currency from types.ts), and submit the change again. Only modify cart.ts and keep the other logic."
+    : "在 src/cart.ts 中新增常量 const CART_DISCOUNT_RATE = 0.1，并让 Cart.total 改用这个常量计算折扣，计算结果保持不变。先读取 cart.ts 与 pricing.ts，输出计划；使用 bash 执行 sleep 20，给协作者编辑时间，然后进行修改。第一次修改将 applyDiscount(amount, 0.1) 改为 applyDiscount(amount, CART_DISCOUNT_RATE)，保持阅读时的两个参数调用。如果审批被拒，请重新读取 pricing.ts 与 cart.ts，按 applyDiscount 的最新签名补齐参数（currency 可传 Currency.USD，并从 types.ts 导入 Currency），再提交修改。仅修改 cart.ts，保留其他逻辑。";
+  const run = await startRun(alice, id, `${task}\n\n${boundaries}`);
   await waitUntil(() => request(alice, id, `/agent/runs/${run.id}`), ({ run }) => run.activity?.tools.some((tool) => tool.name === "bash" && tool.status === "running"), 90_000);
   await edit(bob, "src/pricing.ts", "rate: number)", "rate: number, currency: string)");
   await waitUntil(() => request(bob, id, "/conflict-guard/state"), (state) => state.activeSymbols.some((entry) => entry.actor.kind === "human" && entry.symbols.some((symbol) => symbol.key.endsWith("#applyDiscount"))));
@@ -295,10 +320,12 @@ async function agents(pair) {
   const { alice, bob, id } = pair;
   await openFile(alice, "src/pricing.ts");
   await openFile(bob, "src/pricing.ts");
-  const prompt = (rate) => `将 618 促销调整为${rate}。在 src/pricing.ts 中新增 export function promotion618(price: number): number，返回指定折扣后的价格。先读取 pricing.ts，输出计划，然后使用 bash 执行 sleep 20，给协作者协商时间。不要修改其他文件。如果收到双方确认的兼容建议，按建议实现可选折扣并保持各个方案。${boundaries}`;
-  const first = await startRun(alice, id, prompt("五折"));
+  const prompt = (rate) => english
+    ? `Change the summer sale to ${rate}. In src/pricing.ts, add export function summerSale(price: number): number, which returns the price after this discount. First read pricing.ts and output a plan; then run sleep 20 with bash to give your collaborators time to negotiate. Do not modify other files. If you receive a compatible suggestion confirmed by both sides, implement an optional discount as suggested and keep both options.\n\n${boundaries}`
+    : `将 618 促销调整为${rate}。在 src/pricing.ts 中新增 export function promotion618(price: number): number，返回指定折扣后的价格。先读取 pricing.ts，输出计划，然后使用 bash 执行 sleep 20，给协作者协商时间。不要修改其他文件。如果收到双方确认的兼容建议，按建议实现可选折扣并保持各个方案。${boundaries}`;
+  const first = await startRun(alice, id, prompt(english ? "50% off" : "五折"));
   await waitUntil(() => request(alice, id, `/agent/runs/${first.id}`), ({ run }) => run.activity?.tools.some((tool) => tool.status === "running"), 90_000);
-  const second = await startRun(bob, id, prompt("八折"));
+  const second = await startRun(bob, id, prompt(english ? "20% off" : "八折"));
   const state = await waitUntil(() => request(alice, id, "/conflict-guard/state"), (state) => state.ownerCards.some((card) => card.status === "waiting" && card.suggestion), 90_000);
   for (const page of [alice, bob]) {
     await page.getByTestId("collab-tab-conflict").click();
@@ -306,15 +333,15 @@ async function agents(pair) {
     await page.getByTestId("owner-intent-card").first().waitFor();
   }
   // The narrow panel pushes the suggestion below the fold; show it on Bob's side as in the paper figure.
-  await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: "采纳建议" }).scrollIntoViewIfNeeded();
+  await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: acceptSuggestion }).scrollIntoViewIfNeeded();
   await exportRun(alice, id, first.id, "05-agent-agent-paused");
   await exportRun(bob, id, second.id, "05-agent-agent-paused");
   await save(pair, "05-agent-agent-paused", { card: state.ownerCards.find((card) => card.status === "waiting"), firstRunId: first.id, secondRunId: second.id });
-  for (const [page, actor] of [[alice, "alice-dark"], [bob, "bob-light"]]) {
+  for (const [page, actor] of [[alice, actorNames[0]], [bob, actorNames[1]]]) {
     await page.getByTestId("owner-intent-card").first().screenshot({ path: path.join(evidence, `05-agent-agent-card-${actor}.png`) });
   }
-  await alice.getByTestId("owner-intent-card").first().getByRole("button", { name: "采纳建议" }).click();
-  await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: "采纳建议" }).click();
+  await alice.getByTestId("owner-intent-card").first().getByRole("button", { name: acceptSuggestion }).click();
+  await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: acceptSuggestion }).click();
   let results;
   let extraCards = 0;
   await waitUntil(async () => {
@@ -326,8 +353,8 @@ async function agents(pair) {
       extraCards += 1;
       for (const page of [alice, bob]) await page.getByTestId("collab-tab-conflict").click();
       await save(pair, `05-agent-agent-code-conflict-${extraCards}`, { card, runs: results });
-      await alice.getByTestId("owner-intent-card").first().getByRole("button", { name: "采纳建议" }).click();
-      await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: "采纳建议" }).click();
+      await alice.getByTestId("owner-intent-card").first().getByRole("button", { name: acceptSuggestion }).click();
+      await bob.getByTestId("owner-intent-card").first().getByRole("button", { name: acceptSuggestion }).click();
     }
     return results;
   }, (runs) => runs.every((run) => ["completed", "failed", "cancelled"].includes(run.status)), 240_000);
@@ -338,9 +365,9 @@ async function agents(pair) {
 }
 async function compose(browser) {
   const files = await fs.readdir(evidence);
-  for (const name of files.filter((name) => name.endsWith("-alice-dark.png") && !name.includes("-card-"))) {
-    const prefix = name.replace("-alice-dark.png", "");
-    const counterpart = `${prefix}-bob-light.png`;
+  for (const name of files.filter((name) => name.endsWith(`-${actorNames[0]}.png`) && !name.includes("-card-"))) {
+    const prefix = name.replace(`-${actorNames[0]}.png`, "");
+    const counterpart = `${prefix}-${actorNames[1]}.png`;
     assert(files.includes(counterpart), "缺少另一位协作者的截图");
     const gap = 8;
     const context = await browser.newContext({ viewport: { width: viewport.width * 2 + gap, height: viewport.height }, deviceScaleFactor: scale });
