@@ -569,7 +569,7 @@ function AgentMessage({
           { id: "approval-wait", label: L("审批等待"), value: `${Math.round(run.conflictGuard.approvalWaitMs ?? 0)} ms` }
         ]} />
         {run.conflictGuard.lastRejection ? <div className="agent-guard-explanation"><span className="conflict-field-label">{L("最近一次拒绝")}</span><ReadableText text={readableGuardText(run.conflictGuard.lastRejection)} testId="agent-last-rejection" /></div> : null}
-        {run.conflictGuard.t3 ? <div className="agent-guard-check"><span className="conflict-field-label">{guardCheckLabels.T3}</span><GuardBadge tone={run.conflictGuard.t3 === "passed" ? "success" : "warning"}>{readableGuardText(({ passed: "检查通过", warned: "请检查关联修改", reverted: "已撤回修改", "partially-reverted": "部分修改已撤回，其余需要人工处理" })[run.conflictGuard.t3])}</GuardBadge></div> : null}
+        {run.conflictGuard.t3 ? <div className="agent-guard-check"><span className="conflict-field-label">{guardCheckLabels.T3}</span><GuardBadge tone={run.conflictGuard.t3 === "passed" ? "success" : "warning"}>{readableGuardText(({ passed: L("检查通过"), warned: L("请检查关联修改"), reverted: L("已撤回修改"), "partially-reverted": L("部分修改已撤回，其余需要人工处理") })[run.conflictGuard.t3])}</GuardBadge></div> : null}
       </section> : null}
       {run.fileChanges?.length ? (
         <ul className="agent-file-changes">

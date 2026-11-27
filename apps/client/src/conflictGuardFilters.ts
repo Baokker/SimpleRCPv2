@@ -1,10 +1,11 @@
 import type { ConflictGuardState, GuardActorRef } from "./conflictGuardTypes";
 import { guardActorKey } from "./conflictGuardPresentation";
+import { L } from "./i18n/legacy";
 
 export type PairKind = "human-human" | "human-agent" | "agent-agent";
 export interface GuardListFilter { kinds: PairKind[]; mine: boolean }
 export const pairKindLabels: Record<PairKind, string> = {
-  "human-human": "人之间", "human-agent": "人与 Agent", "agent-agent": "Agent 之间"
+  "human-human": L("人之间"), "human-agent": L("人与 Agent"), "agent-agent": L("Agent 之间")
 };
 
 export function actorIsMine(actor: GuardActorRef, memberId?: string) {

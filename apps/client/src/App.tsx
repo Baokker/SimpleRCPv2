@@ -905,8 +905,8 @@ function WorkspacePage({
       <div className="conflict-warning-list">{conflictWarnings.map((warning) => (
         <div className="workspace-notice conflict-warning" role="status" data-testid="conflict-warning" key={warning.id}>
           <div className="conflict-warning-content"><div className="conflict-item-header"><strong className="conflict-warning-title"><ShieldAlert size={14} aria-hidden="true" />{L("冲突预防提醒")}</strong><GuardBadge tone="warning">{L("提醒")}</GuardBadge></div><ReadableText text={warning.summary} />{warning.suggestion ? <ReadableText text={L("建议：{0}", warning.suggestion)} /> : null}{warning.modelLabel ? <small>{warning.modelLabel}</small> : null}<div className="conflict-relation"><span className="conflict-field-label">{L("关联路径")}</span><ul className="conflict-relation-lines">{warning.path.split(" → ").map((line, index) => <li key={index}>{line}</li>)}</ul></div></div>
-          <button type="button" onClick={() => void acknowledgeConflictWarning(projectId, warning.pairId, warning.revision, warning.warningKey).then(() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))).catch(showWorkspaceError)}>我已了解</button>
-          <button type="button" aria-label="关闭通知" onClick={() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))}>×</button>
+          <button type="button" onClick={() => void acknowledgeConflictWarning(projectId, warning.pairId, warning.revision, warning.warningKey).then(() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))).catch(showWorkspaceError)}>{L("我已了解")}</button>
+          <button type="button" aria-label={L("关闭通知")} onClick={() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))}>×</button>
         </div>
       ))}</div>
       <aside className="workspace-pane">
@@ -955,7 +955,7 @@ function WorkspacePage({
           analyzingRegions={conflictGuardState?.analyzingFiles}
           conflictCards={(conflictGuardState?.pairDecisions ?? []).filter((record) => humanConflict(record.pair) && record.status === "judged" && record.verdict?.decision === "lock").map((record) => ({
             pairId: record.pair.id,
-            summary: record.verdict?.adjudication ? `${record.conflict?.explanationZh ?? record.verdict.adjudication.userExplanation} 建议：${record.conflict?.suggestionZh ?? record.verdict.adjudication.suggestedAction} · 由${record.verdict.adjudication.source === "fast" ? "快判" : "深判"}模型判定 · ${Math.round(record.verdict.adjudication.latencyMs)} ms` : record.conflict?.summaryZh ?? record.verdict?.summary ?? "修改之间存在冲突",
+            summary: record.verdict?.adjudication ? L("{0} 建议：{1} · 由{2}模型判定 · {3} ms", record.conflict?.explanationZh ?? record.verdict.adjudication.userExplanation, record.conflict?.suggestionZh ?? record.verdict.adjudication.suggestedAction, record.verdict.adjudication.source === "fast" ? L("快判") : L("深判"), Math.round(record.verdict.adjudication.latencyMs)) : record.conflict?.summaryZh ?? record.verdict?.summary ?? L("修改之间存在冲突"),
             files: [record.pair.left.symbol.split("#")[0] ?? "", record.pair.right.symbol.split("#")[0] ?? ""]
           }))}
         />

@@ -1,10 +1,11 @@
 import type { ConflictGuardState, GuardActorRef } from "./conflictGuardTypes";
 import type { RoomMember } from "./types";
 import { readableGuardText } from "./conflictGuardLabels";
+import { L } from "./i18n/legacy";
 
 export function guardActorName(actor: GuardActorRef, members: RoomMember[]) {
-  const name = (id?: string) => members.find((member) => member.id === id)?.displayName ?? id ?? "成员";
-  if (actor.kind === "agent") return actor.teamAgent ? `${actor.teamAgent}（由 ${name(actor.ownerId)} 触发）` : `${name(actor.ownerId)} 的 Agent（${actor.runId?.slice(0, 6) ?? "run"}）`;
+  const name = (id?: string) => members.find((member) => member.id === id)?.displayName ?? id ?? L("成员");
+  if (actor.kind === "agent") return actor.teamAgent ? L("{0}（由 {1} 触发）", actor.teamAgent, name(actor.ownerId)) : L("{0} 的 Agent（{1}）", name(actor.ownerId), actor.runId?.slice(0, 6) ?? "run");
   return name(actor.memberId);
 }
 export function guardActorKey(actor: GuardActorRef) { return actor.kind === "agent" ? `agent:${actor.runId}` : `${actor.kind}:${actor.memberId}`; }
@@ -29,9 +30,9 @@ export function guardDecisionCounts(state: ConflictGuardState) {
 }
 
 const relations: Record<string, string> = {
-  call: "调用", "value-reference": "引用值", "type-reference": "引用类型",
-  inheritance: "继承", implementation: "实现", "state-read": "读取状态",
-  "state-write": "写入状态", contains: "包含", override: "覆写", "implements-member": "实现成员"
+  call: L("调用"), "value-reference": L("引用值"), "type-reference": L("引用类型"),
+  inheritance: L("继承"), implementation: L("实现"), "state-read": L("读取状态"),
+  "state-write": L("写入状态"), contains: L("包含"), override: L("覆写"), "implements-member": L("实现成员")
 };
 
 export function relationPathLines(path: ConflictGuardState["candidatePairs"][number]["path"]) {
@@ -39,7 +40,7 @@ export function relationPathLines(path: ConflictGuardState["candidatePairs"][num
     const from = hop.direction === "forward" ? hop.from : hop.to;
     const to = hop.direction === "forward" ? hop.to : hop.from;
     return `${from.slice(from.indexOf("#") + 1)} ${relations[hop.kind] ?? hop.kind} ${to.slice(to.indexOf("#") + 1)}`;
-  }) ?? ["双方正在修改同一声明"];
+  }) ?? [L("双方正在修改同一声明")];
 }
 
 export function relationPathText(path: ConflictGuardState["candidatePairs"][number]["path"]) {
@@ -59,7 +60,7 @@ export function conflictWarning(record: NonNullable<ConflictGuardState["pairDeci
     warningKey: record.warningKey,
     summary: readableGuardText(model ? record.conflict?.explanationZh ?? model.userExplanation : record.conflict?.summaryZh ?? record.verdict.summary),
     suggestion: model ? readableGuardText(record.conflict?.suggestionZh ?? model.suggestedAction) : undefined,
-    modelLabel: model ? model.status === "degraded" ? "研判失败，已改为提醒" : `由${model.source === "fast" ? "快判" : "深判"}模型判定，耗时 ${Math.round(model.latencyMs)} ms` : undefined,
+    modelLabel: model ? model.status === "degraded" ? L("研判失败，已改为提醒") : L("由{0}模型判定，耗时 {1} ms", model.source === "fast" ? L("快判") : L("深判"), Math.round(model.latencyMs)) : undefined,
     path: relationPathText(record.pair.path)
   };
 }

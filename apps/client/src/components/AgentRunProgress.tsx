@@ -67,7 +67,7 @@ export function AgentRunProgress({ run, memberId, config, onCancel, onRetry }: {
           <div><dt>{t("lastSuccessfulEvent")}</dt><dd>{run.failure.lastSuccessfulSequence}</dd></div>
         </dl></details> : null}
         <p>{t(run.fileChanges?.length ? "changesRetained" : "noRecordedChanges")}</p>
-        <p>{guardCheckLabels.T3}：{run.conflictGuard?.t3Executed || run.conflictGuard?.t3 ? L("已执行，结果见冲突检查") : run.conflictGuard?.t3Error ? L("执行失败：{0}", run.conflictGuard.t3Error) : L("未执行")}</p>
+        <p>{guardCheckLabels.T3}: {run.conflictGuard?.t3Executed || run.conflictGuard?.t3 ? L("已执行，结果见冲突检查") : run.conflictGuard?.t3Error ? L("执行失败：{0}", run.conflictGuard.t3Error) : L("未执行")}</p>
         {run.failure?.retryable && onRetry ? <button type="button" onClick={onRetry}><RotateCcw size={14} />{t("retryTask")}</button> : null}
       </div>
     ) : null}

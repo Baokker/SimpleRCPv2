@@ -1,6 +1,7 @@
 import type { AgentTraceEvent } from "./types";
 import { guardCheckLabels, readableGuardText } from "./conflictGuardLabels";
 import { serverText, type Translate } from "./i18n/messages";
+import { L } from "./i18n/legacy";
 
 export interface TraceEntry {
   sequence: number;
@@ -46,17 +47,17 @@ function presentTraceEvent(
       );
     }
     case "concurrent_change": return entry(event, t("traceConcurrentEdit"), serverText(t, event.summary ?? ""), "warning");
-    case "permission_reply": return entry(event, event.data?.reply === "reject" ? readableGuardText("修改被拒绝") : readableGuardText("修改已批准"), typeof event.data?.message === "string" ? readableGuardText(event.data.message) : undefined, event.data?.reply === "reject" ? "warning" : "success");
-    case "t3_revert": return { ...entry(event, readableGuardText("Agent 任务完成后撤回修改"), undefined, "warning"), metrics: [
-      { id: "reverted-blocks", label: readableGuardText("已撤回修改"), value: readableGuardText("{0} 处", event.data?.reverted ?? 0) },
-      { id: "retained-blocks", label: readableGuardText("保留修改"), value: readableGuardText("{0} 处", event.data?.skipped ?? 0) }
+    case "permission_reply": return entry(event, event.data?.reply === "reject" ? readableGuardText(L("修改被拒绝")) : readableGuardText(L("修改已批准")), typeof event.data?.message === "string" ? readableGuardText(event.data.message) : undefined, event.data?.reply === "reject" ? "warning" : "success");
+    case "t3_revert": return { ...entry(event, readableGuardText(L("Agent 任务完成后撤回修改")), undefined, "warning"), metrics: [
+      { id: "reverted-blocks", label: readableGuardText(L("已撤回修改")), value: readableGuardText(L("{0} 处"), event.data?.reverted ?? 0) },
+      { id: "retained-blocks", label: readableGuardText(L("保留修改")), value: readableGuardText(L("{0} 处"), event.data?.skipped ?? 0) }
     ] };
     case "t3_completed": {
       const result = String(event.data?.result ?? "passed");
-      const labels: Record<string, string> = { passed: "检查通过", warned: "请检查关联修改", reverted: "已撤回修改", "partially-reverted": "部分修改已撤回，其余需要人工处理" };
-      return entry(event, readableGuardText(`${guardCheckLabels.T3}完成`), readableGuardText(labels[result] ?? `${result}（未翻译）`));
+      const labels: Record<string, string> = { passed: L("检查通过"), warned: L("请检查关联修改"), reverted: L("已撤回修改"), "partially-reverted": L("部分修改已撤回，其余需要人工处理") };
+      return entry(event, readableGuardText(L("{0}完成", guardCheckLabels.T3)), readableGuardText(labels[result] ?? L("{0}（未翻译）", result)));
     }
-    case "t3_incomplete": return entry(event, readableGuardText(`${guardCheckLabels.T3}未完成`), readableGuardText("修改归属无法核验，需要人工处理"), "warning");
+    case "t3_incomplete": return entry(event, readableGuardText(L("{0}未完成", guardCheckLabels.T3)), readableGuardText(L("修改归属无法核验，需要人工处理")), "warning");
     case "run_completed": return entry(event, t("traceCompleted"), undefined, "success");
     case "run_cancelled": return entry(event, t("traceCancelled"), serverText(t, event.summary ?? ""), "warning");
     case "run_interrupted": return entry(event, t("traceInterrupted"), undefined, "warning");
