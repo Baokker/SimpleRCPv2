@@ -6,6 +6,10 @@ import { replayLibraries } from "../../scripts/replay-libs.ts";
 import { ConflictGuardTracker } from "../tracking/tracker.js";
 import { createSemanticIndex } from "../semantic/index.js";
 import { mapSymbolChanges } from "../semantic/changes.js";
+import { createAdjudicationService } from "../adjudication/service.js";
+import { buildAdjudicationInput } from "../adjudication/invariants.js";
+import { defaultAdjudicationConfig } from "../adjudication/config.js";
+import { ProviderError } from "../adjudication/types.js";
 
 it("includes multiline parameters in function and method signatures", () => {
   expect(symbolSignature("export function price(\n value: number,\n currency: string\n): number { return value; }")).toBe("export function price( value: number, currency: string ): number");
@@ -141,4 +145,34 @@ it("T2 与 T3 保留人与 Agent 的精确修改范围", async () => {
   }
   expect(t3.inputs[0]!.left.symbol.editedLineRanges).toEqual([{ start: 4, end: 4 }]);
   expect(t3.inputs[0]!.right.symbol.editedLineRanges).toEqual([{ start: 10, end: 10 }]);
+});
+
+it("Agent 检查点在深判两次失败后拒绝修改", async () => {
+  const baseline = "export function price(value: number) { return value; }\n";
+  const current = baseline.replace("return value", "return value * 2");
+  const consumer = 'import { price } from "./pricing";\nexport function total() { return price(10); }\n';
+  const files = new Map([["pricing.ts", current], ["cart.ts", consumer]]);
+  const config = { ...defaultAdjudicationConfig, strategy: "G4" as const, point: "T2" as const, t2Strategy: "G1" as const, hardDeadlineMs: 30_000 };
+  let attempts = 0;
+  const service = createAdjudicationService({
+    clock: new VirtualClock(),
+    mode: "live",
+    config,
+    fast: { name: "jev", model: "jev-1.13.0", async judge() { throw new Error("T2 must select deep"); } },
+    deep: { name: "minimax", model: "MiniMax-M3", async judge() { attempts += 1; throw new ProviderError("invalid-format"); } }
+  });
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "deep-fail", ownerId: "bob" },
+    proposals: [{ file: "cart.ts", before: consumer, after: consumer.replace("price(10)", "price(20)") }],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", { file: "pricing.ts", baseText: baseline, ranges: [{ start: 0, end: current.length }], firstTouchedAt: 0, lastTouchedAt: 1 }]]) }],
+    files: { listFiles: () => [...files.keys()], readFile: (file) => files.get(file)!, version: () => 1 },
+    now: () => 2,
+    signal: new AbortController().signal,
+    adjudicate(input, local, signal) {
+      return service.judge(buildAdjudicationInput(input, local, config), local, signal);
+    }
+  });
+  expect(attempts).toBe(2);
+  expect(result.decision).toBe("lock");
+  expect(result.records[0]?.verdict).toMatchObject({ decision: "lock", ruleId: "agent-analysis-unavailable" });
 });

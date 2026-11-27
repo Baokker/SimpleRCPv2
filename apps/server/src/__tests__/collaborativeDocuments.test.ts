@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createCollaborativeDocumentStore } from "../collaborativeDocuments.js";
 import { createTestWorkspace } from "./testWorkspace.js";
 
@@ -178,5 +178,60 @@ describe("collaborative document store", () => {
     store.releaseUnpinned();
     await pending;
     expect(released).toEqual(["src/hello.ts"]);
+  });
+
+  it("rechecks the persist gate after reading disk and keeps the old content when the second check blocks", async () => {
+    const blocked: Array<{ file: string; reason?: string }> = [];
+    let calls = 0;
+    let allowed = false;
+    let opened = 0;
+    const store = createCollaborativeDocumentStore({
+      workspaceRoot: root,
+      persistDelayMs: 60_000,
+      persistGate: () => {
+        calls += 1;
+        if (calls === 1) return { allowed: true };
+        return allowed ? { allowed: true } : { allowed: false, reason: "lock" };
+      },
+      onPersistBlocked: (file, reason) => blocked.push({ file, reason }),
+      onPersistenceGateOpened: () => { opened += 1; }
+    });
+    const document = await store.getDocument("room-gate", "src/hello.ts");
+    document.getText("content").insert(5, " world");
+
+    await store.flush("room-gate", "src/hello.ts");
+
+    expect(calls).toBe(2);
+    expect(blocked).toEqual([{ file: "src/hello.ts", reason: "lock" }]);
+    await expect(fs.readFile(path.join(root, "src", "hello.ts"), "utf8")).resolves.toBe("hello");
+
+    allowed = true;
+    store.persistenceStateChanged();
+
+    await vi.waitFor(async () => {
+      await expect(fs.readFile(path.join(root, "src", "hello.ts"), "utf8")).resolves.toBe("hello world");
+    });
+    expect(opened).toBe(1);
+    await store.dispose();
+  });
+
+  it("writes the document when both persist gate checks allow", async () => {
+    const blocked: Array<{ file: string; reason?: string }> = [];
+    let calls = 0;
+    const store = createCollaborativeDocumentStore({
+      workspaceRoot: root,
+      persistDelayMs: 60_000,
+      persistGate: () => { calls += 1; return { allowed: true }; },
+      onPersistBlocked: (file, reason) => blocked.push({ file, reason })
+    });
+    const document = await store.getDocument("room-gate-open", "src/hello.ts");
+    document.getText("content").insert(5, " world");
+
+    await store.flush("room-gate-open", "src/hello.ts");
+
+    expect(calls).toBe(2);
+    expect(blocked).toEqual([]);
+    await expect(fs.readFile(path.join(root, "src", "hello.ts"), "utf8")).resolves.toBe("hello world");
+    await store.dispose();
   });
 });

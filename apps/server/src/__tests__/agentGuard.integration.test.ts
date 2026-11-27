@@ -289,6 +289,7 @@ for (const decision of ["lock", "warn"] as const) it(`uses the configured T2 mod
 
 it("rejects a timed out T2 without failing the run", async () => {
   const context = await setup("full", { decision: "allow", timeout: true });
+  const original = await context.disk("src/checkout.ts");
   const pricing = await context.connect("src/pricing.ts");
   replace(pricing, "return price * (1 - rate);", "return price - rate;");
   await waitFor(() => context.runtime.conflictGuard!.state().activeSymbols.some((set) => set.symbols.some((symbol) => symbol.key.endsWith("#applyDiscount"))));
@@ -296,6 +297,8 @@ it("rejects a timed out T2 without failing the run", async () => {
   await waitFor(async () => (await context.getRun(created.id)).status === "completed");
   expect((await context.getRun(created.id)).conflictGuard?.lastRejection).toContain("研判未完成");
   expect(context.runtime.conflictGuard!.state().frozenFiles).toEqual([]);
+  // Property 1(a): a write that never receives an allow verdict must not reach the shared workspace.
+  expect(await context.disk("src/checkout.ts")).toBe(original);
 }, 15000);
 
 it("rechecks a dependency changed while T2 is awaiting a model verdict", async () => {
