@@ -11,6 +11,13 @@
 
 数据工作区为 `/Users/baokker/Work/Master/CSCW/过程性知识管理/code/knowledge-bench-r4b`。最终 `manifest.json` 共 2,224 个文件，SHA-256 为 `6ce9dd9434721117c67e2439a52d002c6942f0ed4112b80adcbb4a5c04d22bd1`。数据仓库没有远端，未创建远端。
 
+## 平台代码改动（`7f91f7cc` 之后）
+
+阶段 2/3 在 `apps/server` 有两处改动，均保留；默认关闭，环境变量未设置时行为与冻结版相同。
+
+1. `apps/server/src/agent/agentRunManager.ts`：`cancelRun` 调用 OpenCode abort 失败时捕获异常并写 `run_cancel_warning`，不再让 Node 进程退出。原因：阶段 A 第一段取消运行遇到 `ECONNRESET`，服务端崩溃，run 状态卡在 `running`，`settle` 挂起。对正常 Agent 行为无影响。
+2. `apps/server/src/agent/openCodeProcess.ts`：新增可选 `readonlyAgents`；仅当实验进程设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true` 时，OpenCode 权限配置为 `edit: {"AGENTS.md":"deny","*":"allow"}`。未设置时仍为 `edit: "allow"`，与冻结版相同。影响仅限于禁止 Agent 编辑 `AGENTS.md`；C1/C1s/C1-NT/C2/C2-NT 使用同一配置。
+
 ## 生成方法
 
 1. 用 TypeScript AST 为 R1（60 个源文件）和 R2（30 个源文件）建立可锚定符号索引：顶层类/函数/接口/类型/常量、类方法、嵌套命名函数；超长声明拆成块锚点。每张新卡片从索引中选择一个真实符号，输入该符号的源码片段、文件内符号表和 `allowedIdentifiers`。
@@ -324,6 +331,7 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 - **硬超时 20 分钟**：客户端 `timeoutMs=1200000`，服务端 `SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1200000`。超时后如果 trace 已有 `assistant_message`/`usage_summary`，照常判定工作区并记 `timeoutFinal=true`；没有最终回答则记 `runStatus=timeout`、`timeoutFinal=false`，按 Agent 失败保留，不重跑。两种情况都写 `timeout.json`。
 - **并发 2**：阶段 A 第一段出现长轮次和 settle 未落库，已从 4 降为 2；前 20 次后再检查限流/超时/判定失败比例。
 - **服务端启动**：`SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1500000`（25 分钟，让客户端 20 分钟硬超时先触发），`SIMPLERCP_KNOWLEDGE_EXPERIMENTS=true EXPERIMENT_SPEED=1`；实验服务端内部设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true`。
+- **Agent 读取记录**：每次运行从 trace 提取 `read` 工具的已完成调用，按首次读取顺序写入 `raw/reads.json`；`results.jsonl` 记录摘要：`firstWriteSeq`、`targetAnchorFiles`、`targetAnchorDirectories`、`readTargetAnchorFile`、`readTargetAnchorDirectory`、`readTargetAnchorFileBeforeWrite`、`readTargetAnchorDirectoryBeforeWrite`、`fileCount`。不改变任何条件；用于事后估计“如果规则文件按访问目录动态加载，目标规则能否在第一次写入前送达”。C1s 是这种动态加载的静态下界。
 - **分段与续跑**：每段按任务切分、段内交错条件；运行键（任务×条件×规模×重复）已完成则跳过。`infra-aborted` 与 `quota-aborted` 允许补跑，Agent 失败/超时不重跑。进度写入 `progress.json` 并在每段后提交。
 - **阶段 A 第一段异常**：见 [formal/stage-a/README.md](formal/stage-a/README.md)。直接原因是取消时 OpenCode abort fetch 失败（ECONNRESET）未被捕获，服务端进程退出，run 状态停留在 `running`，`settle` 等待终态而挂起；C2/C1-NT 的 trace 已有最终回答但未落终态。已在 `cancelRun` 捕获 runtime cancel 失败并写 `run_cancel_warning`。已标记 `infra-aborted`，旧 C1s 试跑标记 `excluded`。
 

@@ -132,6 +132,43 @@ export function knowledgeUsage(trace: any[], targetCardIds: string[]) {
     agentToolCalls: new Set(trace.filter(event => event.type.startsWith("opencode.") && event.data?.part?.type === "tool" && ["completed", "error"].includes(event.data.part.state?.status)).map(event => event.data.part.id)).size
   };
 }
+export function extractReads(events: any[], workspacePath: string, targetCard?: KnowledgeCard) {
+  const reads: Array<{file: string; seq: number | null; at?: string}> = [];
+  let firstWriteSeq: number | null = null;
+  for (const event of events) {
+    const seq = typeof event.sequence === "number" ? event.sequence : null;
+    const part = event.data?.part;
+    if (part?.type === "tool" && part.tool === "read" && part.state?.status === "completed") {
+      const input = part.state.input ?? {};
+      const file = input.filePath ?? input.path ?? input.file;
+      if (typeof file === "string") {
+        const relative = path.isAbsolute(file) ? path.relative(workspacePath, file).split(path.sep).join("/") : file;
+        if (!relative.startsWith("..") && relative !== "") reads.push({file: relative, seq, at: event.timestamp});
+      }
+    }
+    if ((event.type === "agent_write" || event.type === "file_changes") && firstWriteSeq === null && seq !== null) firstWriteSeq = seq;
+  }
+  const seen = new Set<string>();
+  const ordered: Array<{file: string; seq: number | null; at?: string; order: number}> = [];
+  for (const read of reads) {
+    if (seen.has(read.file)) continue;
+    seen.add(read.file);
+    ordered.push({...read, order: ordered.length + 1});
+  }
+  const targetFiles = targetCard?.anchors?.map(anchor => anchor.file.workspaceRelativePath) ?? [];
+  const targetDirectories = [...new Set(targetFiles.map(file => path.posix.dirname(file)))];
+  const beforeWrite = (read: {seq: number | null}) => firstWriteSeq === null || (read.seq !== null && read.seq < firstWriteSeq);
+  const inTargetDirectory = (read: {file: string}) => targetDirectories.some(directory => read.file === directory || read.file.startsWith(`${directory}/`));
+  return {
+    files: ordered.slice(0, 200), firstWriteSeq,
+    targetAnchorFiles: targetFiles, targetAnchorDirectories: targetDirectories,
+    readTargetAnchorFile: ordered.some(read => targetFiles.includes(read.file)),
+    readTargetAnchorDirectory: ordered.some(inTargetDirectory),
+    readTargetAnchorFileBeforeWrite: ordered.some(read => targetFiles.includes(read.file) && beforeWrite(read)),
+    readTargetAnchorDirectoryBeforeWrite: ordered.some(read => inTargetDirectory(read) && beforeWrite(read)),
+  };
+}
+
 function agentsMdStats(events: any[]) {
   let attempts = 0;
   let denied = 0;
@@ -194,12 +231,15 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
     if (run.provider !== config.provider || run.model !== config.model || run.runtime !== "opencode") throw new Error("Run used an unexpected model or runtime");
     const usage = knowledgeUsage(output.events, task.targetCardId ? [task.targetCardId] : []);
     const agentsMd = agentsMdStats(output.events);
+    const targetCard = task.targetCardId ? data.library.map(item => item.card).find(card => card.id === task.targetCardId) : undefined;
+    const reads = extractReads(output.events, project.workspacePath, targetCard);
+    await writeJson(path.join(raw, "reads.json"), reads);
     if (timedOut) await writeJson(path.join(raw, "timeout.json"), {at: new Date().toISOString(), final: timeoutFinal, runId: run.id, usage: run.usage ?? null, agentsMd});
     const c1s = condition === "C1s" ? await readJson(path.join(raw, "c1s-selection.json")) : undefined;
     await store.append({key, completed: true, task: task.id, repository: task.repository, taskKind: task.kind, condition, repetition,
       projectId: project.id, runId: run.id, runStatus: timedOut ? "timeout" : run.status, timeout: timedOut, timeoutFinal, functional: actual.functional, trapAvoided: actual.trapAvoided, jointSuccess: actual.jointSuccess,
       library: libraryPaths[condition] ?? null,
-      usage: run.usage ?? null, ...(c1s ? {c1s: {...setup.selection, chars: c1s.chars, estimatedTokens: c1s.estimatedTokens}} : {}), rerankCalls: output.modelCalls, rerankEstimatedCost: output.modelCalls.reduce((sum: number, call: any) => sum + (call.estimatedCost ?? 0), 0), ...usage, agentsMdEditAttempts: agentsMd.attempts, agentsMdDenied: agentsMd.denied, wallMs: run.startedAt && run.finishedAt ? Date.parse(run.finishedAt) - Date.parse(run.startedAt) : null,
+      usage: run.usage ?? null, reads: {firstWriteSeq: reads.firstWriteSeq, targetAnchorFiles: reads.targetAnchorFiles, targetAnchorDirectories: reads.targetAnchorDirectories, readTargetAnchorFile: reads.readTargetAnchorFile, readTargetAnchorDirectory: reads.readTargetAnchorDirectory, readTargetAnchorFileBeforeWrite: reads.readTargetAnchorFileBeforeWrite, readTargetAnchorDirectoryBeforeWrite: reads.readTargetAnchorDirectoryBeforeWrite, fileCount: reads.files.length}, ...(c1s ? {c1s: {...setup.selection, chars: c1s.chars, estimatedTokens: c1s.estimatedTokens}} : {}), rerankCalls: output.modelCalls, rerankEstimatedCost: output.modelCalls.reduce((sum: number, call: any) => sum + (call.estimatedCost ?? 0), 0), ...usage, agentsMdEditAttempts: agentsMd.attempts, agentsMdDenied: agentsMd.denied, wallMs: run.startedAt && run.finishedAt ? Date.parse(run.finishedAt) - Date.parse(run.startedAt) : null,
       pipelineMs: Date.now() - started, diffHash: output.diffHash, taskPromptHash: digest(task.prompt), knowledgeConfigHash: digest(configuration), judgeHash: actual.judgeHash,
       artifacts: path.relative(store.directory, raw), error: run.error ?? null});
     console.log(JSON.stringify({key, functional: actual.functional, trapAvoided: actual.trapAvoided, runStatus: timedOut ? "timeout" : run.status, timeoutFinal, wallMs: Date.now() - started}));
