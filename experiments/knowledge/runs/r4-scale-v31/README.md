@@ -323,7 +323,7 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 - **历史比较**：历史 `exp3-c1-v31` 没有这一限制；R4 内部 C1 比较以同批次重跑的 C1@40 为准，不与历史 C1 数字直接比较。
 - **硬超时 20 分钟**：客户端 `timeoutMs=1200000`，服务端 `SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1200000`。超时后如果 trace 已有 `assistant_message`/`usage_summary`，照常判定工作区并记 `timeoutFinal=true`；没有最终回答则记 `runStatus=timeout`、`timeoutFinal=false`，按 Agent 失败保留，不重跑。两种情况都写 `timeout.json`。
 - **并发 2**：阶段 A 第一段出现长轮次和 settle 未落库，已从 4 降为 2；前 20 次后再检查限流/超时/判定失败比例。
-- **服务端启动**：`SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1200000`（与客户端 20 分钟一致），`SIMPLERCP_KNOWLEDGE_EXPERIMENTS=true EXPERIMENT_SPEED=1`；实验服务端内部设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true`。
+- **服务端启动**：`SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1500000`（25 分钟，让客户端 20 分钟硬超时先触发），`SIMPLERCP_KNOWLEDGE_EXPERIMENTS=true EXPERIMENT_SPEED=1`；实验服务端内部设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true`。
 - **分段与续跑**：每段按任务切分、段内交错条件；运行键（任务×条件×规模×重复）已完成则跳过。`infra-aborted` 与 `quota-aborted` 允许补跑，Agent 失败/超时不重跑。进度写入 `progress.json` 并在每段后提交。
 - **阶段 A 第一段异常**：见 [formal/stage-a/README.md](formal/stage-a/README.md)。直接原因是取消时 OpenCode abort fetch 失败（ECONNRESET）未被捕获，服务端进程退出，run 状态停留在 `running`，`settle` 等待终态而挂起；C2/C1-NT 的 trace 已有最终回答但未落终态。已在 `cancelRun` 捕获 runtime cancel 失败并写 `run_cancel_warning`。已标记 `infra-aborted`，旧 C1s 试跑标记 `excluded`。
 
