@@ -1,7 +1,7 @@
 {
   "experiment": "k3",
-  "commit": "4e2de0f0e3f5dcf77a61cfa2c5875636e1577ae3",
-  "configHash": "69c8ede09f012a7a1cc3c845ae7eb5e53b22379bf9df5422eff6e42ffbcb9ba4",
+  "commit": "42d4a02830b5834a0a5d80dbf8bf2ba3c87a2735",
+  "configHash": "ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2",
   "manifestHash": "6ce9dd9434721117c67e2439a52d002c6942f0ed4112b80adcbb4a5c04d22bd1",
   "libraries": {
     "C1": "trapbench/cards/library-500.json",
@@ -16,8 +16,8 @@
     "origin": "http://127.0.0.1:4203",
     "provider": "minimax",
     "model": "MiniMax-M3",
-    "concurrency": 4,
-    "timeoutMs": 600000,
+    "concurrency": 2,
+    "timeoutMs": 1200000,
     "delayMs": 0,
     "speed": 1,
     "repetitions": 3,
