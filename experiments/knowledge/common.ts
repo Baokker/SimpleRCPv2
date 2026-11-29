@@ -107,7 +107,7 @@ export class RunStore {
     const configurationPath = path.join(this.directory, "configuration.json");
     if (await exists(configurationPath)) {
       const previous = await readJson(configurationPath);
-      for (const key of ["experiment", "commit", "configHash", "manifestHash", "libraries", "provider", "model"]) {
+      for (const key of ["experiment", "configHash", "manifestHash", "libraries", "provider", "model"]) {
         if (previous[key] !== this.metadata[key]) throw new Error(`Resume metadata changed: ${key}`);
       }
     } else await writeJson(configurationPath, {...this.metadata, config});
