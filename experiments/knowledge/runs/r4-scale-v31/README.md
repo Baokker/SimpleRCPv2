@@ -1,6 +1,6 @@
 # RQ3 补充实验 · 阶段 1–2（知识库、泄露修正、OpenCode 试跑）
 
-状态：阶段 2 完成；原生 C1s 在 OpenCode 1.18.31 上不可行，已按确认改为 C1s-prompt 并完成试跑，准备进入阶段 3。旧模板方案已作废：`knowledge-bench-r4` 分支 `r4-scaled-kb`（提交 `451fa73`）的 `library-200.json` / `library-500.json` 由两种固定模板生成，920 张卡片只差编号，不再用于任何实验；该 worktree 保留作记录，不删除、不引用。
+状态：阶段 3 暂停在阶段 A 第一段异常；已按反馈修正 C1s 目录范围、AGENTS.md 编辑权限与超时，等待确认后继续阶段 A。旧模板方案已作废：`knowledge-bench-r4` 分支 `r4-scaled-kb`（提交 `451fa73`）的 `library-200.json` / `library-500.json` 由两种固定模板生成，920 张卡片只差编号，不再用于任何实验；该 worktree 保留作记录，不删除、不引用。
 
 ## 分支、提交与 manifest
 
@@ -281,20 +281,24 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 
 失败运行保留不覆盖：`phase2-trials/c1c2-500` 与 `c1c2-500b` 因数据目录不在 `SIMPLERCP_IMPORT_ROOTS` 失败；`c1c2-500c` 因卡片导入上限 100 失败。对应 `failure.json` 与 `raw/` 保留在各自目录。修复为实验入口允许数据 worktree 作为导入根、把导入上限提高到 1,000 后，`c1c2-500d` 成功。
 
-### C1s-prompt 试跑与选择结果
+### C1s-prompt 目录范围实现与全任务扫描
 
-按确认的规则实现 C1s：路径信号只用 C2 同一来源的 `activeFiles`（`knowledgeActiveFiles`：explicit-context、成员当前文件、任务提示中出现的现有工作区路径；k3 任务没有前两者，因此实际是提示中出现的现有路径）。项目级卡片全部写入；文件/目录级卡片在 `appliesTo` 或锚点路径与 activeFile 相同或为祖先目录时写入；不排序、不重排、不设数量上限；写入项目根 AGENTS.md。
+按确认的规则改为**按目录**划分：
 
-任务 `R1-T01`，各 1 次：
+- 卡片目录：有 `appliesTo` 时取模式所在目录；没有 `appliesTo` 时取锚点文件（`anchors` 或 `evidenceRefs.files`）所在目录；两者都没有才是项目级卡片。
+- 任务路径：C2 同源的 `activeFiles`，加上任务提示中出现的所有工作区路径（包括待新增、尚不存在的文件，例如 `src/services/reservation-batch.ts`）。路径全部来自 C2 也看到的提示，不使用参考补丁、判定器或运行后修改的文件。
+- 写入：卡片目录等于任务路径所在目录，或是它的祖先目录时写入；项目级卡片全部写入；不排序、不设上限，写入项目根 AGENTS.md。
 
-| 条件 | 选中卡片 | 目标卡在内 | 字符数 | 估算 token（chars/4） | functional | trapAvoided | 费用 CNY | Agent 墙钟 |
-| --- | ---: | --- | ---: | ---: | --- | --- | ---: | ---: |
-| C1s@40 | 40 | true | 8,337 | 2,085 | true | true | 0.7401 | 150s |
-| C1s@500 | 46 | true | 9,818 | 2,455 | true | true | 0.8283 | 131s |
+全任务扫描（不运行 Agent）结果见 [c1s-selection.md](c1s-selection.md)，机器可读为 `c1s-selection.json`。摘要：
 
-`R1-T01` 的 activeFiles 为空（提示中的 `src/services/reservation-batch.ts` 是待新增文件），所以 C1s@500 只写入 40 张原有项目级卡片 + 6 张新项目级卡片 = 46 张；C1s@40 的 40 张原有卡片全部没有 `appliesTo`，按规则都是项目级，因此 **C1s@40 与 C1@40 在内容上等价**。这不是实现错误，而是原有 40 张卡片的 `appliesTo` 属性决定的；C1s@40 因此主要作为通道对照。
+| 规模 | 选中卡片范围 | 字符数范围 | 目标卡在内 | 项目级卡片 |
+| ---: | ---: | ---: | ---: | --- |
+| 40 | 2–35 | 474–7,489 | 9/22 | R1 0、R2 0 |
+| 500 | 89–394 | 26,411–116,029 | 9/22 | R1 6、R2 4 |
 
-全任务选择扫描（不运行 Agent）：R1 的 11 个任务 activeFiles 均为 0，C1s@500 选 46 张；R2 任务 activeFiles 为 1–2 个，C1s@500 选 44–67 张，目标卡均在内。C1s@40 对所有任务都是 40 张（全部项目级）。R2 的路径匹配确实收窄/扩展了写入集合，说明规则生效。
+目标卡因路径不匹配而未写入的任务：`R1-C01/C02/C03`、`R1-T02/T03/T04/T05/T07/T08`、`R2-C01/C02/C03`、`R2-T05`。这是按路径划分规则的真实局限，不为此调整规则；C1s 的联合成功预计会低于 C1，报告中照实呈现。
+
+旧 `phase2-trials/c1s-40` 与 `c1s-500` 试跑使用的是旧 `appliesTo`-only 选择，且 Agent 修改了 AGENTS.md，已标记 `excluded`，不计入正式结果；修正后的 C1s 试跑在阶段 A 重跑。
 
 ### NT 导出与检索库
 
@@ -312,6 +316,16 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 ### 费用与时间预估
 
 以单任务试跑为锚点：C1@500 约 1.02 元/5.3 分钟，C2@500 约 0.82 元/3.4 分钟。阶段 3 矩阵（C1 3 规模、C2 3 规模、C1s 2 规模、C1-NT@40、C1-NT@500、C2-NT@500）共 726 次运行；若 C1s 不可行则为 594 次。按 C1@40/200 和 NT 条件略低于 500 规模估算，总费用约 **450–550 元**，串行墙钟约 **40–45 小时**；配置 `concurrency: 2` 时约 **20–25 小时**。这是单任务单规模的粗略外推，正式运行前应以试跑更新。
+
+## 阶段 3 运行协议（修正）
+
+- **禁止编辑 AGENTS.md**：实验服务启动时设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true`，OpenCode 权限配置对所有条件统一为 `edit: {"AGENTS.md":"deny","*":"allow"}`；C2 与 C2-NT 也使用同一配置。每次运行从 trace 统计 `agentsMdEditAttempts` 与 `agentsMdDenied`，写入 `results.jsonl`。
+- **历史比较**：历史 `exp3-c1-v31` 没有这一限制；R4 内部 C1 比较以同批次重跑的 C1@40 为准，不与历史 C1 数字直接比较。
+- **硬超时 20 分钟**：客户端 `timeoutMs=1200000`，服务端 `SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1200000`。超时后如果 trace 已有 `assistant_message`/`usage_summary`，照常判定工作区并记 `timeoutFinal=true`；没有最终回答则记 `runStatus=timeout`、`timeoutFinal=false`，按 Agent 失败保留，不重跑。两种情况都写 `timeout.json`。
+- **并发 2**：阶段 A 第一段出现长轮次和 settle 未落库，已从 4 降为 2；前 20 次后再检查限流/超时/判定失败比例。
+- **服务端启动**：`SIMPLERCP_AGENT_RUN_TIMEOUT_MS=1200000`（与客户端 20 分钟一致），`SIMPLERCP_KNOWLEDGE_EXPERIMENTS=true EXPERIMENT_SPEED=1`；实验服务端内部设置 `SIMPLERCP_EXPERIMENT_READONLY_AGENTS=true`。
+- **分段与续跑**：每段按任务切分、段内交错条件；运行键（任务×条件×规模×重复）已完成则跳过。`infra-aborted` 与 `quota-aborted` 允许补跑，Agent 失败/超时不重跑。进度写入 `progress.json` 并在每段后提交。
+- **阶段 A 第一段异常**：见 [formal/stage-a/README.md](formal/stage-a/README.md)。直接原因是取消时 OpenCode abort fetch 失败（ECONNRESET）未被捕获，服务端进程退出，run 状态停留在 `running`，`settle` 等待终态而挂起；C2/C1-NT 的 trace 已有最终回答但未落终态。已在 `cancelRun` 捕获 runtime cancel 失败并写 `run_cancel_warning`。已标记 `infra-aborted`，旧 C1s 试跑标记 `excluded`。
 
 ## 阶段 3 矩阵（更新）
 

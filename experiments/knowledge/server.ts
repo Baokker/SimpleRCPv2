@@ -41,6 +41,7 @@ configuration.captureConfig = {
 configuration.agent = {...upstream, apiKey: "experiment-local", baseUrl: `http://127.0.0.1:${configuration.port}/experiments/model/v1`};
 // 模型凭据由当前服务进程保管，OpenCode 使用本机代理地址。
 for (const name of Object.keys(process.env)) if (/KEY|TOKEN|SECRET|PASSWORD/u.test(name)) delete process.env[name];
+process.env.SIMPLERCP_EXPERIMENT_READONLY_AGENTS = "true";
 process.env.TMPDIR = path.join(directory, "temporary");
 await fs.mkdir(process.env.TMPDIR, {recursive: true});
 const app = await createApp(configuration);

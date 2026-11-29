@@ -5,6 +5,12 @@ import type {ExperimentConfig, Task} from "./common.js";
 import {benchRoot, exec, exists, hash, pause, readJson, root, writeJson} from "./common.js";
 import {isQuotaFailure} from "./interruption.js";
 
+export class AgentTimeoutError extends Error {
+  constructor(readonly run: AgentRun, readonly final: boolean, readonly events: AgentTraceEvent[]) {
+    super(`Agent wait exceeded configured timeout: ${run.id}`);
+  }
+}
+
 export class PlatformClient {
   private active = new Map<string, {project: ProjectRecord; member: string; saved: string}>();
   private interruption: Error | undefined;
@@ -142,13 +148,16 @@ export class PlatformClient {
       }
       await pause(500);
     }
-    await this.request(this.projectRoute(project, `agent/runs/${run.id}/cancel`), member, {});
-    throw new Error(`Agent wait exceeded configured timeout: ${run.id}`);
-  }
-  async collect(project: ProjectRecord, member: string, run: AgentRun, raw: string) {
-    if (!["completed", "failed", "cancelled"].includes(run.status)) throw new Error("Only a finished Agent workspace can be collected");
     const {events} = await this.request<{events: AgentTraceEvent[]}>(this.projectRoute(project, `agent/runs/${run.id}/trace`), member);
-    await writeJson(path.join(raw, "run.json"), run);
+    const final = events.some(event => event.type === "assistant_message" || event.type === "usage_summary");
+    await this.request(this.projectRoute(project, `agent/runs/${run.id}/cancel`), member, {});
+    await pause(1000);
+    throw new AgentTimeoutError(run, final, events);
+  }
+  async collect(project: ProjectRecord, member: string, run: AgentRun, raw: string, options: {allowUnfinished?: boolean} = {}) {
+    if (!options.allowUnfinished && !["completed", "failed", "cancelled"].includes(run.status)) throw new Error("Only a finished Agent workspace can be collected");
+    const {events} = await this.request<{events: AgentTraceEvent[]}>(this.projectRoute(project, `agent/runs/${run.id}/trace`), member);
+    await writeJson(path.join(raw, "run.json"), options.allowUnfinished ? {...run, status: "timeout"} : run);
     await writeJson(path.join(raw, "trace.json"), events);
     const {calls} = await this.request(this.projectRoute(project, "experiments/llm-calls"), member);
     const modelCalls = calls.filter((call: any) => call.runId === run.id);

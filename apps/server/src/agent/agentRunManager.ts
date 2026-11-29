@@ -449,7 +449,13 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     if (!cancelled) return manager.getRun(projectId, runId);
     await appendTrace(projectId, runId, { type: interruptedBy ? "run_interrupted" : "run_cancelled", summary: interruptedBy ? "Agent run interrupted" : "Agent run cancelled", data: interruptedBy ? { interruptedByRunId: interruptedBy.runId, interruptedByMemberId: interruptedBy.memberId } : undefined });
     const active = activeRuns.get(runId);
-    if (active) await options.runtime.cancel({ workspacePath: active.workspacePath, sessionId: active.runtimeSessionId });
+    if (active) {
+      try {
+        await options.runtime.cancel({ workspacePath: active.workspacePath, sessionId: active.runtimeSessionId });
+      } catch (error) {
+        await appendTrace(projectId, runId, { type: "run_cancel_warning", summary: "Runtime cancel failed", data: { message: error instanceof Error ? error.message : String(error) } });
+      }
+    }
     await questions.get(runId)?.dispose();
     appendActivity(projectId, { type: "agent_task_cancelled", memberId: run.memberId, participantId: run.participantId, payload: { runId, sessionId: run.sessionId, name: run.memberName, reason: interruptedBy ? "interrupted" : "cancelled" } });
     if (!getQueue(projectId).activeRunIds.has(runId)) await captureFinished(projectId, cancelled);

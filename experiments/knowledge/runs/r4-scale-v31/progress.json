@@ -1,17 +1,25 @@
 {
-  "updatedAt": "2026-11-27T09:21:01.081Z",
+  "updatedAt": "2026-11-29T13:10:55.869Z",
   "stages": {
     "stage-a": {
-      "completed": 1,
-      "resultsFile": "formal/stage-a/results.jsonl"
+      "completed": 0,
+      "resultsFile": "formal/stage-a/results.jsonl",
+      "infraAborted": [
+        "R1-T01-C1-1",
+        "R1-T01-C2-1",
+        "R1-T01-C1-NT500-1",
+        "R1-T01-C2-NT500-1"
+      ]
     },
     "stage-b": {
       "completed": 0,
-      "resultsFile": "formal/stage-b/results.jsonl"
+      "resultsFile": "formal/stage-b/results.jsonl",
+      "infraAborted": []
     },
     "stage-c": {
       "completed": 0,
-      "resultsFile": "formal/stage-c/results.jsonl"
+      "resultsFile": "formal/stage-c/results.jsonl",
+      "infraAborted": []
     }
   },
   "groups": {
@@ -38,9 +46,9 @@
       "condition": "C1s",
       "scale": 500,
       "kind": "trap",
-      "completed": 1,
+      "completed": 0,
       "planned": 48,
-      "remaining": 47
+      "remaining": 48
     },
     "C1-NT@500": {
       "stage": "stage-a",
@@ -170,7 +178,7 @@
     }
   },
   "totals": {
-    "completed": 1,
+    "completed": 0,
     "planned": 636
   },
   "quotaAborted": []

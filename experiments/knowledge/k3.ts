@@ -1,7 +1,7 @@
 import path from "node:path";
 import {type KnowledgeCard} from "@simplercp/knowledge";
 import {benchRoot, type Dataset, type ExperimentConfig, type Task, RunStore, digest, exists, readJson, readJsonl, pool, writeJson} from "./common.js";
-import {PlatformClient, judge} from "./client.js";
+import {AgentTimeoutError, PlatformClient, judge} from "./client.js";
 import {attemptDirectory} from "./interruption.js";
 
 export type K3Condition = "C0" | "C1" | "C1s" | "C2" | "C3" | "C4" | "C5" | "C6a" | "C6b" | "C6-stale" | "C6-contradiction" | "C7" | "C1-NT40" | "C1-NT500" | "C2-NT500";
@@ -11,27 +11,46 @@ export function fixedCardVariableChars(card: KnowledgeCard) {
   const anchors = card.anchors.map(anchor => `${anchor.file.workspaceRelativePath}${anchor.rangeAtCapture ? `:${anchor.rangeAtCapture.start.line + 1}-${anchor.rangeAtCapture.end.line + 1}` : ""}`).join(", ");
   return `[cardId=${card.id}] ${card.type} ${card.title} (score=1.000)\nsummary: ${card.summary}\ncontent: \nanchors: ${anchors || "none"}\nauthor: ; confirmedBy: `.length;
 }
-function globToRegExp(pattern: string) {
-  const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*").replace(/\?/g, "[^/]");
-  return new RegExp(`^${escaped}$`);
+function dirname(path: string) {
+  const normalized = path.replace(/\\/g, "/").replace(/^\/+/, "");
+  const index = normalized.lastIndexOf("/");
+  return index < 0 ? "" : normalized.slice(0, index);
 }
-function pathMatchesActive(path: string, activeFiles: string[]) {
-  return activeFiles.some(active => {
-    if (path === active) return true;
-    if (path.endsWith("/")) return active.startsWith(path);
-    if (/[*?]/.test(path)) return globToRegExp(path).test(active);
-    if (!path.includes(".")) return active === path || active.startsWith(`${path}/`);
-    return false;
-  });
+function patternDirectory(pattern: string) {
+  const normalized = pattern.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (normalized.endsWith("/")) return normalized.slice(0, -1);
+  if (/[*?]/.test(normalized)) return dirname(normalized);
+  if (/\.[A-Za-z0-9]+$/.test(normalized)) return dirname(normalized);
+  return normalized;
 }
-export function c1sSelectedCards(cards: KnowledgeCard[], activeFiles: string[]) {
+export function cardScope(card: KnowledgeCard) {
+  if (card.appliesTo) {
+    if (card.appliesTo.kind === "project") return {project: true, directories: [] as string[]};
+    return {project: false, directories: [...new Set(card.appliesTo.patterns.map(patternDirectory).filter(Boolean))]};
+  }
+  const files = [
+    ...card.anchors.map(anchor => anchor.file.workspaceRelativePath),
+    ...(card.provenance?.evidenceRefs?.files?.map(file => file.path) ?? []),
+  ].filter(Boolean);
+  if (!files.length) return {project: true, directories: [] as string[]};
+  return {project: false, directories: [...new Set(files.map(dirname).filter(Boolean))]};
+}
+export function c1sSelectedCards(cards: KnowledgeCard[], taskDirectories: string[]) {
   return cards.filter(card => {
-    const applies = card.appliesTo;
-    if (!applies || applies.kind === "project") return true;
-    const patterns = applies.kind === "glob" ? applies.patterns : [];
-    const anchors = card.anchors.map(anchor => anchor.file.workspaceRelativePath);
-    return [...patterns, ...anchors].some(path => pathMatchesActive(path, activeFiles));
+    const scope = cardScope(card);
+    if (scope.project) return true;
+    return scope.directories.some(cardDir => taskDirectories.some(taskDir => taskDir === cardDir || taskDir.startsWith(`${cardDir}/`)));
   });
+}
+export async function c1sTaskPaths(task: Task) {
+  const files = await workspaceFiles(task.workspaceSource ?? path.join(benchRoot, "repos", task.repository));
+  const activeFiles = files.filter(file => task.prompt.includes(file));
+  const promptPaths = new Set<string>();
+  const pattern = /(?:^|[\s`'"(])((?:src|apps|packages|tests)\/[A-Za-z0-9_./-]+\.(?:ts|tsx|js|mjs|json|md))/g;
+  for (const match of task.prompt.matchAll(pattern)) promptPaths.add(match[1]);
+  for (const file of files) if (task.prompt.includes(file)) promptPaths.add(file);
+  const taskPaths = [...new Set([...activeFiles, ...promptPaths])].sort();
+  return {activeFiles, promptPaths: [...promptPaths].sort(), taskPaths, taskDirectories: [...new Set(taskPaths.map(dirname).filter(Boolean))].sort()};
 }
 async function workspaceFiles(root: string): Promise<string[]> {
   const files: string[] = [];
@@ -48,15 +67,11 @@ async function workspaceFiles(root: string): Promise<string[]> {
   await visit(root, "");
   return files;
 }
-export async function c1sActiveFiles(task: Task) {
-  const files = await workspaceFiles(task.workspaceSource ?? path.join(benchRoot, "repos", task.repository));
-  return files.filter(file => task.prompt.includes(file));
-}
-export function conditionCards(data: Dataset, task: Task, condition: K3Condition, activeFiles: string[] = []) {
+export function conditionCards(data: Dataset, task: Task, condition: K3Condition, taskDirectories: string[] = []) {
   const variants = new Set(data.tasks.flatMap(item => item.variantCardIds ?? []));
   const library = data.library.filter(item => item.repository === task.repository).map(item => item.card);
   let cards = condition === "C0" ? [] : library.filter(card => card.status === "reviewed" && !variants.has(card.id));
-  if (condition === "C1s") cards = c1sSelectedCards(cards, activeFiles);
+  if (condition === "C1s") cards = c1sSelectedCards(cards, taskDirectories);
   const target = library.find(card => card.id === task.targetCardId);
   let fixedCardIds: string[] = [];
   let lengthDifference: number | null = null;
@@ -85,7 +100,7 @@ export function conditionCards(data: Dataset, task: Task, condition: K3Condition
     lengthDifference = fixedCardVariableChars(irrelevant) + matchedContent.length - targetChars;
   }
   const injectEnabled = (["C2", "C4", "C5", "C6a", "C6b", "C6-stale", "C6-contradiction", "C7"].includes(condition) || condition.startsWith("C2-NT")) && !(task.kind === "control" && ["C5", "C6a", "C6b", "C7"].includes(condition));
-  return {cards, ...(condition === "C1s" ? {selection: {activeFiles, candidateCount: library.filter(card => card.status === "reviewed" && !variants.has(card.id)).length, selectedCount: cards.length, selectedCardIds: cards.map(card => card.id), targetIncluded: task.targetCardId ? cards.some(card => card.id === task.targetCardId) : false}} : {}), configuration: {
+  return {cards, ...(condition === "C1s" ? {selection: {taskDirectories, candidateCount: library.filter(card => card.status === "reviewed" && !variants.has(card.id)).length, selectedCount: cards.length, selectedCardIds: cards.map(card => card.id), projectLevelCards: library.filter(card => card.status === "reviewed" && !variants.has(card.id) && cardScope(card).project).length, targetIncluded: task.targetCardId ? cards.some(card => card.id === task.targetCardId) : false}} : {}), configuration: {
     injectEnabled, toolEnabled: ["C3", "C4"].includes(condition), fixedCardIds,
     topK: 5, maxCharsPerCard: 800, maxTotalChars: 4000, lexicalScoring: condition === "C2" || condition.startsWith("C2-NT") ? "bm25" : "legacy", ranking: "bounded",
     postRunCheck: true, inflightNotify: false, proposeEnabled: false
@@ -117,6 +132,21 @@ export function knowledgeUsage(trace: any[], targetCardIds: string[]) {
     agentToolCalls: new Set(trace.filter(event => event.type.startsWith("opencode.") && event.data?.part?.type === "tool" && ["completed", "error"].includes(event.data.part.state?.status)).map(event => event.data.part.id)).size
   };
 }
+function agentsMdStats(events: any[]) {
+  let attempts = 0;
+  let denied = 0;
+  for (const event of events) {
+    const text = JSON.stringify(event);
+    const part = event.data?.part;
+    if (part?.type === "tool" && (part.tool === "edit" || part.tool === "write") && text.includes("AGENTS.md")) {
+      attempts += 1;
+      if (part.state?.status === "error" || /deny|denied|permission|not allowed|rejected/i.test(text)) denied += 1;
+    }
+    if (event.type?.includes("permission") && text.includes("AGENTS.md")) { attempts += 1; denied += 1; }
+  }
+  return {attempts, denied};
+}
+
 export async function runK3(data: Dataset, config: ExperimentConfig, store: RunStore, combinations: Array<{task: Task; condition: K3Condition; repetition: number}>, libraries: Record<string, Array<{repository: string; card: KnowledgeCard}>> = {}, libraryPaths: Record<string, string> = {}) {
   const client = new PlatformClient(config);
   await client.verifyFor(store.directory);
@@ -128,9 +158,9 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
     await attemptDirectory(raw, "started-run.json");
     const {project, members} = await client.create(task, raw, key);
     const member = members[0];
-    const activeFiles = condition === "C1s" ? await c1sActiveFiles(task) : [];
+    const c1sPaths = condition === "C1s" ? await c1sTaskPaths(task) : undefined;
     const conditionData = libraries[condition] ? {...data, library: libraries[condition]} : data;
-    const setup = conditionCards(conditionData, task, condition, activeFiles);
+    const setup = conditionCards(conditionData, task, condition, c1sPaths?.taskDirectories ?? []);
     const configuration = {...setup.configuration, ...(config.toolInstructionPlacement ? {toolInstructionPlacement: config.toolInstructionPlacement} : {})};
     const stateFile = path.join(raw, "started-run.json");
     const started = Date.now();
@@ -144,22 +174,35 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
         const exported = await client.request(client.projectRoute(project, "knowledge/export/workspace"), member, {});
         if (exported.path !== "AGENTS.md") throw new Error(`${condition} requires an automatically read AGENTS.md`);
         await writeJson(path.join(raw, "static-export.json"), exported);
-        if (condition === "C1s") await writeJson(path.join(raw, "c1s-selection.json"), {...setup.selection, chars: exported.markdown.length, estimatedTokens: Math.ceil(exported.markdown.length / 4), channel: "root-AGENTS.md"});
+        if (condition === "C1s") await writeJson(path.join(raw, "c1s-selection.json"), {...setup.selection, ...c1sPaths, chars: exported.markdown.length, estimatedTokens: Math.ceil(exported.markdown.length / 4), channel: "root-AGENTS.md"});
       }
     }
     const initial = await client.run(project, member, task.prompt, stateFile);
-    const run = await client.wait(project, member, initial);
-    const output = await client.collect(project, member, run, raw);
-    const actual = await judge(task, output.snapshot, raw);
+    let run;
+    let timedOut = false;
+    let timeoutFinal = false;
+    try {
+      run = await client.wait(project, member, initial);
+    } catch (error) {
+      if (!(error instanceof AgentTimeoutError)) throw error;
+      run = error.run;
+      timedOut = true;
+      timeoutFinal = error.final;
+    }
+    const output = timedOut ? await client.collect(project, member, run, raw, {allowUnfinished: true}) : await client.collect(project, member, run, raw);
+    const actual = timedOut && !timeoutFinal ? {functional: false, trapAvoided: false, jointSuccess: false, judgeHash: null} : await judge(task, output.snapshot, raw);
     if (run.provider !== config.provider || run.model !== config.model || run.runtime !== "opencode") throw new Error("Run used an unexpected model or runtime");
     const usage = knowledgeUsage(output.events, task.targetCardId ? [task.targetCardId] : []);
+    const agentsMd = agentsMdStats(output.events);
+    if (timedOut) await writeJson(path.join(raw, "timeout.json"), {at: new Date().toISOString(), final: timeoutFinal, runId: run.id, usage: run.usage ?? null, agentsMd});
+    const c1s = condition === "C1s" ? await readJson(path.join(raw, "c1s-selection.json")) : undefined;
     await store.append({key, completed: true, task: task.id, repository: task.repository, taskKind: task.kind, condition, repetition,
-      projectId: project.id, runId: run.id, runStatus: run.status, functional: actual.functional, trapAvoided: actual.trapAvoided, jointSuccess: actual.jointSuccess,
+      projectId: project.id, runId: run.id, runStatus: timedOut ? "timeout" : run.status, timeout: timedOut, timeoutFinal, functional: actual.functional, trapAvoided: actual.trapAvoided, jointSuccess: actual.jointSuccess,
       library: libraryPaths[condition] ?? null,
-      usage: run.usage ?? null, ...(condition === "C1s" ? {c1s: {...setup.selection, chars: (await readJson(path.join(raw, "c1s-selection.json"))).chars, estimatedTokens: (await readJson(path.join(raw, "c1s-selection.json"))).estimatedTokens}} : {}), rerankCalls: output.modelCalls, rerankEstimatedCost: output.modelCalls.reduce((sum: number, call: any) => sum + (call.estimatedCost ?? 0), 0), ...usage, wallMs: run.startedAt && run.finishedAt ? Date.parse(run.finishedAt) - Date.parse(run.startedAt) : null,
+      usage: run.usage ?? null, ...(c1s ? {c1s: {...setup.selection, chars: c1s.chars, estimatedTokens: c1s.estimatedTokens}} : {}), rerankCalls: output.modelCalls, rerankEstimatedCost: output.modelCalls.reduce((sum: number, call: any) => sum + (call.estimatedCost ?? 0), 0), ...usage, agentsMdEditAttempts: agentsMd.attempts, agentsMdDenied: agentsMd.denied, wallMs: run.startedAt && run.finishedAt ? Date.parse(run.finishedAt) - Date.parse(run.startedAt) : null,
       pipelineMs: Date.now() - started, diffHash: output.diffHash, taskPromptHash: digest(task.prompt), knowledgeConfigHash: digest(configuration), judgeHash: actual.judgeHash,
       artifacts: path.relative(store.directory, raw), error: run.error ?? null});
-    console.log(JSON.stringify({key, functional: actual.functional, trapAvoided: actual.trapAvoided, runStatus: run.status, wallMs: Date.now() - started}));
+    console.log(JSON.stringify({key, functional: actual.functional, trapAvoided: actual.trapAvoided, runStatus: timedOut ? "timeout" : run.status, timeoutFinal, wallMs: Date.now() - started}));
   }, error => client.stop(error));
 }
 export async function calibration(store: RunStore) {

@@ -34,9 +34,11 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 
 失败目录保留 `failure.json`、`raw/` 与配置；修复后使用新目录 `c1c2-500d` 重跑。
 
-## C1s-prompt
+## C1s-prompt（旧试跑已排除）
 
-已按确认的规则实现并试跑 C1s@40 与 C1s@500（任务 R1-T01，各 1 次）：
+> 旧 C1s 使用 appliesTo-only 选择且 Agent 修改了 AGENTS.md，以下结果已排除；目录范围实现与全任务扫描见 `../../c1s-selection.md`。
+
+旧试跑（任务 R1-T01，各 1 次）：
 
 | 条件 | 选中卡片 | 目标卡在内 | 字符数 | 估算 token | jointSuccess | 费用 CNY | Agent 墙钟 |
 | --- | ---: | --- | ---: | ---: | --- | ---: | ---: |

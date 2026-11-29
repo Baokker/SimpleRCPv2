@@ -32,12 +32,16 @@ for (const stage of stages) {
   const directory = path.join(root, "formal", stage);
   const completed = new Map();
   for (const row of await rows(path.join(directory, "results.jsonl"))) if (row.completed) completed.set(row.key, row);
+  const excluded = new Set();
+  try { for (const key of JSON.parse(await fs.readFile(path.join(directory, "excluded.json"), "utf8")).keys) excluded.add(key); } catch (error) { if (error.code !== "ENOENT") throw error; }
+  for (const key of excluded) completed.delete(key);
   progress.stages[stage] = {completed: completed.size, resultsFile: path.relative(root, path.join(directory, "results.jsonl"))};
   for (const group of groups.filter(item => item.stage === stage)) {
     const selected = [...completed.values()].filter(row => row.condition === group.condition && row.taskKind === group.kind);
     progress.groups[group.id] = {stage, condition: group.condition, scale: group.scale, kind: group.kind, completed: selected.length, planned: group.planned, remaining: Math.max(0, group.planned - selected.length)};
   }
   for (const row of await rows(path.join(directory, "quota-aborted.jsonl"))) progress.quotaAborted.push(row);
+  try { progress.stages[stage].infraAborted = JSON.parse(await fs.readFile(path.join(directory, "infra-aborted.json"), "utf8")).keys; } catch (error) { if (error.code !== "ENOENT") throw error; progress.stages[stage].infraAborted = []; }
 }
 progress.totals.completed = Object.values(progress.groups).reduce((sum, group) => sum + group.completed, 0);
 await fs.mkdir(root, {recursive: true});

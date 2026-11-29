@@ -15,6 +15,7 @@ interface OpenCodeProcessOptions {
   baseUrl: string;
   model: string;
   mcp?: { url: string | (() => string); token: string };
+  readonlyAgents?: boolean;
 }
 
 interface RunningOpenCodeProcess {
@@ -43,7 +44,8 @@ export function createOpenCodeProcess(options: OpenCodeProcessOptions) {
           ...agentEnv(process.env, options.provider ?? "deepseek"),
           ...(options.provider === "minimax" ? { MINIMAX_API_KEY: options.apiKey ?? "" } : { DEEPSEEK_API_KEY: options.apiKey ?? "" }),
           OPENCODE_ENABLE_QUESTION_TOOL: "true",
-          OPENCODE_CONFIG_CONTENT: JSON.stringify(openCodeConfig(options))
+          ...(process.env.SIMPLERCP_EXPERIMENT_READONLY_AGENTS === "true" ? {SIMPLERCP_EXPERIMENT_READONLY_AGENTS: "true"} : {}),
+          OPENCODE_CONFIG_CONTENT: JSON.stringify(openCodeConfig({...options, readonlyAgents: process.env.SIMPLERCP_EXPERIMENT_READONLY_AGENTS === "true"}))
         },
         stdio: ["ignore", "pipe", "pipe"]
       }
@@ -135,7 +137,7 @@ export function openCodeConfig(options: OpenCodeProcessOptions): Config {
       }
     },
     permission: {
-      edit: "allow",
+      edit: options.readonlyAgents ? {"AGENTS.md": "deny", "*": "allow"} : "allow",
       bash: "allow",
       webfetch: "allow",
       doom_loop: "allow",
