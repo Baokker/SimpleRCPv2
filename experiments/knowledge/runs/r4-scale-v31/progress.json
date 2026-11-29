@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-29T16:19:55.986Z",
+  "updatedAt": "2026-11-29T19:01:10.611Z",
   "stages": {
     "stage-a": {
-      "completed": 60,
+      "completed": 120,
       "resultsFile": "formal/stage-a/results.jsonl",
       "infraAborted": []
     },
@@ -23,45 +23,45 @@
       "condition": "C1",
       "scale": 500,
       "kind": "trap",
-      "completed": 12,
+      "completed": 24,
       "planned": 48,
-      "remaining": 36
+      "remaining": 24
     },
     "C2@500": {
       "stage": "stage-a",
       "condition": "C2",
       "scale": 500,
       "kind": "trap",
-      "completed": 12,
+      "completed": 24,
       "planned": 48,
-      "remaining": 36
+      "remaining": 24
     },
     "C1s@500": {
       "stage": "stage-a",
       "condition": "C1s",
       "scale": 500,
       "kind": "trap",
-      "completed": 12,
+      "completed": 24,
       "planned": 48,
-      "remaining": 36
+      "remaining": 24
     },
     "C1-NT@500": {
       "stage": "stage-a",
       "condition": "C1-NT500",
       "scale": 500,
       "kind": "trap",
-      "completed": 12,
+      "completed": 24,
       "planned": 48,
-      "remaining": 36
+      "remaining": 24
     },
     "C2-NT@500": {
       "stage": "stage-a",
       "condition": "C2-NT500",
       "scale": 500,
       "kind": "trap",
-      "completed": 12,
+      "completed": 24,
       "planned": 48,
-      "remaining": 36
+      "remaining": 24
     },
     "C1@500-control": {
       "stage": "stage-a",
@@ -173,7 +173,7 @@
     }
   },
   "totals": {
-    "completed": 60,
+    "completed": 120,
     "planned": 636
   },
   "quotaAborted": []

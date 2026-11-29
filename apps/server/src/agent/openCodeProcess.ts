@@ -137,7 +137,7 @@ export function openCodeConfig(options: OpenCodeProcessOptions): Config {
       }
     },
     permission: {
-      edit: options.readonlyAgents ? {"AGENTS.md": "deny", "*": "allow"} : "allow",
+      edit: options.readonlyAgents ? {"*": "allow", "AGENTS.md": "deny", "*/AGENTS.md": "deny"} : "allow",
       bash: "allow",
       webfetch: "allow",
       doom_loop: "allow",
