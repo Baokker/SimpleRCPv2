@@ -43,3 +43,13 @@ docs/conflict-guard/evidence/**/results.json
 docs/conflict-guard/experiment/**/results.json
 # 实验输出统一保存在仓库根目录的 docs 下。
 packages/conflict-guard/docs/
+# S1 真实合并数据集：只提交归档与哈希，展开文件留在本机。
+packages/conflict-guard/bench/datasets/s1-safe-v1/manifest.json
+packages/conflict-guard/bench/datasets/s1-safe-v1/labels.json
+packages/conflict-guard/bench/datasets/s1-safe-v1/excluded.json
+packages/conflict-guard/bench/datasets/s1-safe-v1/samples.json
+packages/conflict-guard/bench/datasets/s1-safe-v1/traces/
+docs/conflict-guard/experiment/s1-real/replay/
+docs/conflict-guard/experiment/s1-real/replay-p4/
+docs/conflict-guard/experiment/s1-real/replay-merged/
+docs/conflict-guard/experiment/s1-real/replay*.log

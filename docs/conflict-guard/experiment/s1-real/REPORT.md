@@ -161,6 +161,7 @@ RQ1 的合成安全样本上，DAL（P2）与 GreyLock（P4）的最终误拦分
 - `d50627ef` `docs(s1-real): freeze the s1-safe mining protocol`
 - `be17d9d8` `feat(s1-real): register the s1-safe journal budget scope`
 - `4f356554` `chore(s1-real): align mining with the frozen s1-safe protocol`
-- 本次最终提交：数据集归档、转换/分析脚本、录制结果、分析结果与本报告。
+- `64c4ccec` `feat(s1-real): add the real safe-merge false-block evaluation`（数据集归档、转换/分析脚本、录制结果、分析结果与本报告）
+- 本次补充提交：`.gitignore` 忽略展开的回放结果与数据集展开文件；最终 `git status` 只显示本报告与 `.gitignore` 的补充。
 
 工作树中 `.test-workspaces/` 为忽略目录；`packages/conflict-guard/bench/datasets/s1-safe-v1/manifest.json`、`labels.json`、`traces/` 不提交，完整内容在 `dataset.json.gz` 中。最终 `git status` 在提交后记录于对话摘要。
