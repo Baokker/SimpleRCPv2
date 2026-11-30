@@ -347,5 +347,49 @@
     "testLabel": "",
     "install": "npm",
     "notes": ""
+  },
+  "inversify/InversifyJS": {
+    "dir": "inversify",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "run",
+      "test"
+    ],
+    "testLabel": "mocha via package.json test",
+    "install": "npm",
+    "notes": ""
+  },
+  "jquense/yup": {
+    "dir": "yup",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run (package.json testonly)",
+    "install": "yarn4",
+    "notes": ""
+  },
+  "pmndrs/zustand": {
+    "dir": "zustand",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run",
+    "install": "pnpm",
+    "notes": ""
+  },
+  "developit/mitt": {
+    "dir": "mitt",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/mocha"
+    ],
+    "testLabel": "mocha (package.json test subset)",
+    "install": "npm",
+    "notes": ""
   }
 }

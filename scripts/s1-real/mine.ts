@@ -67,6 +67,23 @@ function isBenign(file: string): boolean {
   return BENIGN.some((pattern) => pattern.test(file));
 }
 
+const TEST_CONFIG = /(^|\/)(tsconfig[^/]*\.json|jest\.config\.[^/]+|vitest\.config\.[^/]+|\.mocharc[^/]*|babel\.config\.[^/]+|ava\.config\.[^/]+)$/;
+
+function isTestConfig(file: string): boolean {
+  return TEST_CONFIG.test(file);
+}
+
+const locCache = new Map<string, number>();
+function sourceLocAt(dir: string, revision: string): number {
+  const cached = locCache.get(`${dir}\0${revision}`);
+  if (cached !== undefined) return cached;
+  const files = git(dir, ["ls-tree", "-r", "--name-only", revision]).split("\n").filter((file) => file.endsWith(".ts") && !/(^|\/)(test|tests|__tests__|spec|docs|website|examples?)\//.test(file));
+  let total = 0;
+  for (const file of files) total += fileAt(dir, revision, file).split("\n").length;
+  locCache.set(`${dir}\0${revision}`, total);
+  return total;
+}
+
 function numstatTs(dir: string, base: string, side: string): number {
   const out = git(dir, ["diff", "--no-renames", "--numstat", base, side, "--", "*.ts"]);
   let total = 0;
@@ -189,7 +206,7 @@ function execWithTimeout(command: string, args: string[], options: { cwd: string
     const started = Date.now();
     const child = spawn(command, args, {
       cwd: options.cwd,
-      env: { ...process.env, TZ: "UTC", CI: "true", NO_COLOR: "1", FORCE_COLOR: "0", ...options.env },
+      env: { ...process.env, TZ: "UTC", CI: "true", NO_COLOR: "1", FORCE_COLOR: "0", COREPACK_ENABLE_PROJECT_SPEC: "0", ...options.env },
       detached: true,
       stdio: ["ignore", "pipe", "pipe"]
     });
@@ -215,7 +232,10 @@ function execWithTimeout(command: string, args: string[], options: { cwd: string
         }
       }
     }, options.timeoutMs);
-    child.on("close", (code, signal) => {
+    let settled = false;
+    const finish = (code: number | null, signal: string | null) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       resolve({
         ok: code === 0 && !timedOut,
@@ -226,8 +246,20 @@ function execWithTimeout(command: string, args: string[], options: { cwd: string
         tail: lastLines(`${stdout}\n${stderr}`, 14),
         full: `${stdout}\n${stderr}`.slice(-4_000_000)
       });
+    };
+    child.on("close", (code, signal) => finish(code, signal));
+    // Some test runners spawn grandchildren that keep the stdout/stderr pipes
+    // open after the direct child exits. Resolve shortly after exit instead of
+    // waiting forever for the pipes to close.
+    child.on("exit", (code, signal) => {
+      setTimeout(() => {
+        try { process.kill(-child.pid!, "SIGKILL"); } catch { /* already gone */ }
+        finish(code, signal);
+      }, 2_000);
     });
     child.on("error", (error) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       resolve({ ok: false, code: null, signal: null, timedOut, durationMs: Date.now() - started, tail: String(error).slice(-4000), full: String(error) });
     });
@@ -352,6 +384,8 @@ function analyzeMerge(repoDir: string, repo: string, license: string, merge: str
   const tsFiles1 = files1.filter(isTs);
   const tsFiles2 = files2.filter(isTs);
   if (tsFiles1.length === 0 || tsFiles2.length === 0) return { skip: "no-ts-change-on-a-side" };
+  if (files1.some(isTestConfig) || files2.some(isTestConfig)) return { skip: "test-config-change" };
+  if (sourceLocAt(repoDir, base) > 20_000) return { skip: "source-too-large" };
   // Only TypeScript edits are modelled. Non-TypeScript files are recorded as
   // ignored context; the pilot report quantifies them. The test command is
   // checked separately for stability across B/P1/P2/A.
