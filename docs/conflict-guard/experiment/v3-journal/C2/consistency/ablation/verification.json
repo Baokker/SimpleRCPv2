@@ -1,0 +1,68 @@
+{
+  "statistics": {
+    "seed": 20261007,
+    "samplingUnit": "relationGroupId",
+    "pairedCorrectness": "all-variants-correct",
+    "multiplicity": "Holm-all-policy-pairs-within-experiment",
+    "mcnemar": "exact-two-sided",
+    "bootstrapRepetitions": 2000,
+    "intervals": {
+      "P4-no-four-state-typecheck": {
+        "agreement": {
+          "estimate": 0.7279411764705882,
+          "low": 0.656934306569343,
+          "high": 0.8014184397163121,
+          "groups": 95,
+          "repetitions": 2000,
+          "seed": 20261007
+        },
+        "missed": {
+          "estimate": 0.3333333333333333,
+          "low": 0.19047619047619047,
+          "high": 0.47619047619047616,
+          "groups": 42,
+          "repetitions": 2000,
+          "seed": 20261007
+        },
+        "falseBlocking": {
+          "estimate": 0.0851063829787234,
+          "low": 0.03225806451612903,
+          "high": 0.14583333333333334,
+          "groups": 93,
+          "repetitions": 2000,
+          "seed": 20261007
+        },
+        "escape": {
+          "estimate": 0.07142857142857142,
+          "low": 0,
+          "high": 0.14285714285714285,
+          "groups": 42,
+          "repetitions": 2000,
+          "seed": 20261007
+        },
+        "p50Ms": {
+          "estimate": 402.1110000000335,
+          "low": 388.2890830000397,
+          "high": 413.79374999995343,
+          "groups": 39,
+          "repetitions": 2000,
+          "seed": 20261007
+        },
+        "p95Ms": {
+          "estimate": 18934.447207999998,
+          "low": 8771.91945799999,
+          "high": 22185.030790999997,
+          "groups": 39,
+          "repetitions": 2000,
+          "seed": 20261007
+        }
+      }
+    },
+    "comparisons": []
+  },
+  "cacheMisses": {
+    "P4-no-four-state-typecheck": 0
+  },
+  "ablationComparable": true,
+  "t3Applicable": true
+}

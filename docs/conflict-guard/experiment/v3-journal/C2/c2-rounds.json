@@ -1,0 +1,223 @@
+{
+ "policy": "P4",
+ "strategy": "G3a",
+ "dataset": "d1-v4 holdout",
+ "reference": {
+  "P4": {
+   "samples": 136,
+   "conflicts": 42,
+   "safe": 94,
+   "lateNotice": 2,
+   "blocked": 28,
+   "falseBlocks": 8,
+   "safeWarned": 13,
+   "balancedAccuracyStrict": 0.7907801418439716,
+   "balancedAccuracyEffective": 0.8644883485309016,
+   "localDecisionRatio": 0.294478527607362,
+   "frozenPersonSeconds": 1969.735576459999,
+   "cacheMisses": 0,
+   "modelTasks": 128,
+   "successfulModelTasks": 128,
+   "httpCalls": 0
+  },
+  "P2": {
+   "samples": 136,
+   "conflicts": 42,
+   "safe": 94,
+   "lateNotice": 1,
+   "blocked": 40,
+   "falseBlocks": 34,
+   "safeWarned": 0,
+   "balancedAccuracyStrict": 0.795339412360689,
+   "balancedAccuracyEffective": 0.8072441742654508,
+   "localDecisionRatio": null,
+   "frozenPersonSeconds": 7075.847999999997,
+   "cacheMisses": 0,
+   "modelTasks": 0,
+   "successfulModelTasks": 0,
+   "httpCalls": 0
+  }
+ },
+ "rounds": {
+  "1": {
+   "samples": 136,
+   "conflicts": 42,
+   "safe": 94,
+   "lateNotice": 2,
+   "blocked": 28,
+   "falseBlocks": 8,
+   "safeWarned": 13,
+   "balancedAccuracyStrict": 0.7907801418439716,
+   "balancedAccuracyEffective": 0.8644883485309016,
+   "localDecisionRatio": 0.294478527607362,
+   "frozenPersonSeconds": 1969.735576459999,
+   "cacheMisses": 0,
+   "modelTasks": 128,
+   "successfulModelTasks": 128,
+   "httpCalls": 0
+  },
+  "2": {
+   "samples": 136,
+   "conflicts": 42,
+   "safe": 94,
+   "lateNotice": 2,
+   "blocked": 29,
+   "falseBlocks": 9,
+   "safeWarned": 13,
+   "balancedAccuracyStrict": 0.7973657548125633,
+   "balancedAccuracyEffective": 0.8591691995947315,
+   "localDecisionRatio": 0.294478527607362,
+   "frozenPersonSeconds": 2008.7684144500001,
+   "cacheMisses": 0,
+   "modelTasks": 133,
+   "successfulModelTasks": 133,
+   "httpCalls": 0
+  },
+  "3": {
+   "samples": 136,
+   "conflicts": 42,
+   "safe": 94,
+   "lateNotice": 2,
+   "blocked": 26,
+   "falseBlocks": 7,
+   "safeWarned": 15,
+   "balancedAccuracyStrict": 0.772289766970618,
+   "balancedAccuracyEffective": 0.8591691995947315,
+   "localDecisionRatio": 0.294478527607362,
+   "frozenPersonSeconds": 1992.910018328,
+   "cacheMisses": 0,
+   "modelTasks": 130,
+   "successfulModelTasks": 130,
+   "httpCalls": 0
+  }
+ },
+ "summary": {
+  "lateNotice": {
+   "mean": 2.0,
+   "min": 2,
+   "max": 2,
+   "range": 0
+  },
+  "blocked": {
+   "mean": 27.666666666666668,
+   "min": 26,
+   "max": 29,
+   "range": 3
+  },
+  "falseBlocks": {
+   "mean": 8.0,
+   "min": 7,
+   "max": 9,
+   "range": 2
+  },
+  "safeWarned": {
+   "mean": 13.666666666666666,
+   "min": 13,
+   "max": 15,
+   "range": 2
+  },
+  "balancedAccuracyStrict": {
+   "mean": 0.7868118878757177,
+   "min": 0.772289766970618,
+   "max": 0.7973657548125633,
+   "range": 0.025075987841945313
+  },
+  "balancedAccuracyEffective": {
+   "mean": 0.8609422492401215,
+   "min": 0.8591691995947315,
+   "max": 0.8644883485309016,
+   "range": 0.005319148936170137
+  },
+  "localDecisionRatio": {
+   "mean": 0.294478527607362,
+   "min": 0.294478527607362,
+   "max": 0.294478527607362,
+   "range": 0.0
+  },
+  "frozenPersonSeconds": {
+   "mean": 1990.4713364126665,
+   "min": 1969.735576459999,
+   "max": 2008.7684144500001,
+   "range": 39.0328379900011
+  }
+ },
+ "deltaVsP2": {
+  "1": {
+   "strict": -0.00455927051671734,
+   "effective": 0.05724417426545081
+  },
+  "2": {
+   "strict": 0.0020263424518743856,
+   "effective": 0.05192502532928067
+  },
+  "3": {
+   "strict": -0.023049645390070927,
+   "effective": 0.05192502532928067
+  }
+ },
+ "roundOneVerification": {
+  "compared": true,
+  "perSampleIdentical": true,
+  "differingSamples": [],
+  "missingSamples": [],
+  "extraSamples": [],
+  "aggregateMismatch": {},
+  "e1HoldoutMismatch": {}
+ },
+ "decisionFlips": {
+  "d1-0008-conflict": {
+   "relationGroupId": "d1-0008",
+   "truth": "lock",
+   "decisions": [
+    "warn",
+    "lock",
+    "warn"
+   ]
+  },
+  "d1-0126-conflict": {
+   "relationGroupId": "d1-0126",
+   "truth": "allow",
+   "decisions": [
+    "allow",
+    "lock",
+    "warn"
+   ]
+  },
+  "d1-0135-conflict": {
+   "relationGroupId": "d1-0135",
+   "truth": "lock",
+   "decisions": [
+    "allow",
+    "lock",
+    "warn"
+   ]
+  },
+  "d1-0145-conflict": {
+   "relationGroupId": "d1-0145",
+   "truth": "lock",
+   "decisions": [
+    "lock",
+    "warn",
+    "warn"
+   ]
+  },
+  "d1-0169-safe": {
+   "relationGroupId": "d1-0169",
+   "truth": "allow",
+   "decisions": [
+    "lock",
+    "lock",
+    "warn"
+   ]
+  },
+  "d1-0172-conflict": {
+   "relationGroupId": "d1-0172",
+   "truth": "lock",
+   "decisions": [
+    "lock",
+    "lock",
+    "warn"
+   ]
+  }
+ }
+}
