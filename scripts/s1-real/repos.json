@@ -1,0 +1,351 @@
+{
+  "immerjs/immer": {
+    "dir": "immerjs__immer",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "jest (unit tests only; package.json test also runs build and flow)",
+    "install": "yarn1",
+    "notes": "Tests are .js; source is .ts.",
+    "testCommand": [
+      "./node_modules/.bin/jest"
+    ]
+  },
+  "supermacro/neverthrow": {
+    "dir": "neverthrow",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run (package.json test first half)",
+    "install": "npm",
+    "notes": ""
+  },
+  "gvergnaud/ts-pattern": {
+    "dir": "ts-pattern",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--ci"
+    ],
+    "testLabel": "jest (package.json test)",
+    "install": "npm",
+    "notes": ""
+  },
+  "jeffijoe/awilix": {
+    "dir": "awilix",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "run",
+      "test:source"
+    ],
+    "testLabel": "node --test (package.json test:source)",
+    "install": "npm",
+    "notes": ""
+  },
+  "node-cron/node-cron": {
+    "dir": "node-cron",
+    "license": "ISC",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run (package.json test)",
+    "install": "npm",
+    "notes": ""
+  },
+  "typestack/routing-controllers": {
+    "dir": "routing-controllers",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--runInBand",
+      "--ci"
+    ],
+    "testLabel": "jest --runInBand (package.json test)",
+    "install": "npm",
+    "notes": ""
+  },
+  "casbin/node-casbin": {
+    "dir": "node-casbin",
+    "license": "Apache-2.0",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--ci"
+    ],
+    "testLabel": "jest (package.json test)",
+    "install": "npm",
+    "notes": ""
+  },
+  "typestack/class-validator": {
+    "dir": "class-validator",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--runInBand",
+      "--ci"
+    ],
+    "testLabel": "jest --runInBand (package.json test:ci without coverage)",
+    "install": "npm",
+    "notes": ""
+  },
+  "typestack/class-transformer": {
+    "dir": "class-transformer",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--runInBand",
+      "--ci"
+    ],
+    "testLabel": "jest --runInBand (package.json test:ci without coverage)",
+    "install": "npm",
+    "notes": ""
+  },
+  "gcanti/fp-ts": {
+    "dir": "fp-ts",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run (package.json vitest)",
+    "install": "npm",
+    "notes": ""
+  },
+  "gcanti/io-ts": {
+    "dir": "io-ts",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/vitest",
+      "run"
+    ],
+    "testLabel": "vitest run (package.json vitest)",
+    "install": "npm",
+    "notes": ""
+  },
+  "express-validator/express-validator": {
+    "dir": "express-validator",
+    "license": "MIT",
+    "test": [
+      "./node_modules/.bin/jest",
+      "--runInBand",
+      "--ci"
+    ],
+    "testLabel": "jest --runInBand (package.json test)",
+    "install": "npm",
+    "notes": ""
+  },
+  "ajv-validator/ajv": {
+    "dir": "ajv",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "node-saml/node-saml": {
+    "dir": "node-saml",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "ianstormtaylor/superstruct": {
+    "dir": "superstruct",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "MichalLytek/type-graphql": {
+    "dir": "type-graphql",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "typestack/typedi": {
+    "dir": "typedi",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "panva/openid-client": {
+    "dir": "openid-client",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "stephenh/ts-proto": {
+    "dir": "ts-proto",
+    "license": "Apache-2.0",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "vega/ts-json-schema-generator": {
+    "dir": "ts-json-schema-generator",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "YousefED/typescript-json-schema": {
+    "dir": "typescript-json-schema",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "firebase/firebase-admin-node": {
+    "dir": "firebase-admin",
+    "license": "Apache-2.0",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "ReactiveX/rxjs": {
+    "dir": "rxjs",
+    "license": "Apache-2.0",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "date-fns/date-fns": {
+    "dir": "date-fns",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "react-hook-form/react-hook-form": {
+    "dir": "react-hook-form",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "colinhacks/zod": {
+    "dir": "zod",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "unjs/h3": {
+    "dir": "h3",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "unjs/ofetch": {
+    "dir": "ofetch",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "sindresorhus/globby": {
+    "dir": "globby",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "testing-library/jest-dom": {
+    "dir": "jest-dom",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  },
+  "microsoft/tsyringe": {
+    "dir": "tsyringe",
+    "license": "MIT",
+    "test": [
+      "npm",
+      "test"
+    ],
+    "testLabel": "",
+    "install": "npm",
+    "notes": ""
+  }
+}
