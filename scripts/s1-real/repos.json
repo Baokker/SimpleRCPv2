@@ -289,9 +289,12 @@
       "npm",
       "test"
     ],
-    "testLabel": "",
+    "testLabel": "jest (unit tests only; package.json test also runs a badge step)",
     "install": "npm",
-    "notes": ""
+    "notes": "",
+    "testCommand": [
+      "./node_modules/.bin/jest"
+    ]
   },
   "unjs/h3": {
     "dir": "h3",

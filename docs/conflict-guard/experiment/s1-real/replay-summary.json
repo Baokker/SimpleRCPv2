@@ -1,0 +1,1055 @@
+{
+ "dataset": "s1-safe-v1",
+ "seed": 20261130,
+ "policies": {
+  "P0": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0,
+    "low": 0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSeconds": 0,
+   "localDecisionRatio": null,
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 0,
+    "successful": 0,
+    "httpCalls": 0
+   }
+  },
+  "P1": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0.43478260869565216,
+    "low": 0.25634368332198654,
+    "high": 0.6318895069498304
+   },
+   "frozenPersonSeconds": 7061.859999999999,
+   "localDecisionRatio": null,
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 0,
+    "successful": 0,
+    "httpCalls": 0
+   }
+  },
+  "P2": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0.391304347826087,
+    "low": 0.22157377982382145,
+    "high": 0.5921482039625402
+   },
+   "frozenPersonSeconds": 5962.307,
+   "localDecisionRatio": null,
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 0,
+    "successful": 0,
+    "httpCalls": 0
+   }
+  },
+  "P3": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0.21739130434782608,
+    "low": 0.09663835601719065,
+    "high": 0.4190388018273492
+   },
+   "frozenPersonSeconds": 632,
+   "localDecisionRatio": {
+    "value": 0.5102040816326531,
+    "low": 0.37467331533409215,
+    "high": 0.6442511684059913
+   },
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 0,
+    "successful": 0,
+    "httpCalls": 0
+   }
+  },
+  "P4": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0.21739130434782608,
+    "low": 0.09663835601719065,
+    "high": 0.4190388018273492
+   },
+   "frozenPersonSeconds": 632,
+   "localDecisionRatio": {
+    "value": 0.6530612244897959,
+    "low": 0.5131093521943979,
+    "high": 0.7707579039068555
+   },
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 44,
+    "successful": 42,
+    "httpCalls": 0
+   }
+  },
+  "P*": {
+   "samples": 23,
+   "falseBlockRatio": {
+    "value": 0,
+    "low": 0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSeconds": 0,
+   "localDecisionRatio": null,
+   "model": {
+    "cacheMisses": 0,
+    "tasks": 0,
+    "successful": 0,
+    "httpCalls": 0
+   }
+  }
+ },
+ "samples": {
+  "s1-0001": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 109.941,
+     "freezeCount": 2
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 29.822,
+     "freezeCount": 1
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0002": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 679.081,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 529.48,
+     "freezeCount": 4
+    },
+    "P3": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0003": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 72.742,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 72.742,
+     "freezeCount": 6
+    },
+    "P3": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0004": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 412.414,
+     "freezeCount": 5
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 209.213,
+     "freezeCount": 7
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0005": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 99.475,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 69.966,
+     "freezeCount": 2
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0006": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 441.259,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 203.548,
+     "freezeCount": 6
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0007": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 309.912,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 142.726,
+     "freezeCount": 5
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0008": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 60.783,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 60.783,
+     "freezeCount": 4
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0009": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 97.215,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 97.215,
+     "freezeCount": 6
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0010": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 196.63,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 189.932,
+     "freezeCount": 9
+    },
+    "P3": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0011": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 40.159,
+     "freezeCount": 2
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 34.894,
+     "freezeCount": 2
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0012": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 54.168,
+     "freezeCount": 1
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 5.443,
+     "freezeCount": 1
+    },
+    "P3": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 7.836,
+     "freezeCount": 1
+    },
+    "P4": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 7.836,
+     "freezeCount": 1
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0013": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 516.425,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 125.31,
+     "freezeCount": 3
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0014": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 258.822,
+     "freezeCount": 2
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 135.249,
+     "freezeCount": 1
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0015": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 283.237,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 171.464,
+     "freezeCount": 1
+    },
+    "P3": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "warn",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0016": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 119.765,
+     "freezeCount": 2
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 83.857,
+     "freezeCount": 2
+    },
+    "P3": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 77.066,
+     "freezeCount": 4
+    },
+    "P4": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 77.066,
+     "freezeCount": 4
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0017": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 311.759,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 163.454,
+     "freezeCount": 8
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0018": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 335.664,
+     "freezeCount": 3
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 169.678,
+     "freezeCount": 8
+    },
+    "P3": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 303.578,
+     "freezeCount": 14
+    },
+    "P4": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 303.578,
+     "freezeCount": 26
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0019": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 167.83,
+     "freezeCount": 2
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 167.83,
+     "freezeCount": 8
+    },
+    "P3": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 232.598,
+     "freezeCount": 15
+    },
+    "P4": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 232.598,
+     "freezeCount": 28
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0020": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 913.199,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 1705.396,
+     "freezeCount": 16
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0021": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 740.141,
+     "freezeCount": 4
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 758.711,
+     "freezeCount": 15
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0022": {
+   "pairForming": false,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 786.507,
+     "freezeCount": 5
+    },
+    "P2": {
+     "decision": "allow",
+     "blocked": true,
+     "frozenPersonSeconds": 780.862,
+     "freezeCount": 6
+    },
+    "P3": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P4": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  },
+  "s1-0023": {
+   "pairForming": true,
+   "policies": {
+    "P0": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    },
+    "P1": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 54.732,
+     "freezeCount": 1
+    },
+    "P2": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 54.732,
+     "freezeCount": 1
+    },
+    "P3": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 10.922,
+     "freezeCount": 1
+    },
+    "P4": {
+     "decision": "lock",
+     "blocked": true,
+     "frozenPersonSeconds": 10.922,
+     "freezeCount": 1
+    },
+    "P*": {
+     "decision": "allow",
+     "blocked": false,
+     "frozenPersonSeconds": 0,
+     "freezeCount": 0
+    }
+   }
+  }
+ }
+}

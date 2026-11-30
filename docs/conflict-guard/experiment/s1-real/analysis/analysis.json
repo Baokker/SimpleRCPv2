@@ -1,0 +1,2553 @@
+{
+ "policies": {
+  "P0": {
+   "samples": 23,
+   "blocked": 0,
+   "blockedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSecondsSum": 0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 0,
+   "freezesPerHour": 0.0,
+   "warningsPerHour": 0.0,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": null,
+   "modelCalls": 0,
+   "modelTasks": 0,
+   "cacheMisses": 0,
+   "costUsd": 0
+  },
+  "P1": {
+   "samples": 23,
+   "blocked": 23,
+   "blockedRate": {
+    "value": 1.0,
+    "low": 0.8568788745827374,
+    "high": 1.0
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSecondsSum": 7061.859999999999,
+   "frozenPersonSecondsMedian": 258.822,
+   "freezeCount": 72,
+   "freezesPerHour": 58.17368300684326,
+   "warningsPerHour": 215.72740781704377,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": null,
+   "modelCalls": 0,
+   "modelTasks": 0,
+   "cacheMisses": 0,
+   "costUsd": 0
+  },
+  "P2": {
+   "samples": 23,
+   "blocked": 23,
+   "blockedRate": {
+    "value": 1.0,
+    "low": 0.8568788745827374,
+    "high": 1.0
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSecondsSum": 5962.307,
+   "frozenPersonSecondsMedian": 142.726,
+   "freezeCount": 122,
+   "freezesPerHour": 98.57207398381776,
+   "warningsPerHour": 222.1911503733597,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": null,
+   "modelCalls": 0,
+   "modelTasks": 0,
+   "cacheMisses": 0,
+   "costUsd": 0
+  },
+  "P3": {
+   "samples": 23,
+   "blocked": 5,
+   "blockedRate": {
+    "value": 0.21739130434782608,
+    "low": 0.09663835601719065,
+    "high": 0.4190388018273492
+   },
+   "warned": 7,
+   "warnedRate": {
+    "value": 0.30434782608695654,
+    "low": 0.15603828020972454,
+    "high": 0.5086612906057261
+   },
+   "frozenPersonSecondsSum": 632.0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 35,
+   "freezesPerHour": 28.278873683882143,
+   "warningsPerHour": 227.8469251101361,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": 0.5102040816326531,
+   "modelCalls": 0,
+   "modelTasks": 0,
+   "cacheMisses": 0,
+   "costUsd": 0
+  },
+  "P4": {
+   "samples": 23,
+   "blocked": 5,
+   "blockedRate": {
+    "value": 0.21739130434782608,
+    "low": 0.09663835601719065,
+    "high": 0.4190388018273492
+   },
+   "warned": 6,
+   "warnedRate": {
+    "value": 0.2608695652173913,
+    "low": 0.1254844588924897,
+    "high": 0.4647039054375056
+   },
+   "frozenPersonSecondsSum": 632.0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 60,
+   "freezesPerHour": 48.47806917236939,
+   "warningsPerHour": 151.89795007342408,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": 0.6530612244897959,
+   "modelCalls": 0,
+   "modelTasks": 44,
+   "cacheMisses": 0,
+   "costUsd": 0
+  },
+  "P*": {
+   "samples": 23,
+   "blocked": 0,
+   "blockedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.14312112541726274
+   },
+   "frozenPersonSecondsSum": 0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 0,
+   "freezesPerHour": 0.0,
+   "warningsPerHour": 0.0,
+   "virtualHours": 1.2376730555555555,
+   "localDecisionRatio": null,
+   "modelCalls": 0,
+   "modelTasks": 0,
+   "cacheMisses": 0,
+   "costUsd": 0
+  }
+ },
+ "pairPolicies": {
+  "P0": {
+   "samples": 7,
+   "blocked": 0,
+   "blockedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "frozenPersonSecondsSum": 0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 0,
+   "freezesPerHour": 0.0,
+   "warningsPerHour": 0.0,
+   "virtualHours": 0.27599527777777777
+  },
+  "P1": {
+   "samples": 7,
+   "blocked": 7,
+   "blockedRate": {
+    "value": 1.0,
+    "low": 0.6456611570247934,
+    "high": 1.0
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "frozenPersonSecondsSum": 1602.539,
+   "frozenPersonSecondsMedian": 167.83,
+   "freezeCount": 19,
+   "freezesPerHour": 68.8417575582513,
+   "warningsPerHour": 405.80404455390243,
+   "virtualHours": 0.27599527777777777
+  },
+  "P2": {
+   "samples": 7,
+   "blocked": 7,
+   "blockedRate": {
+    "value": 1.0,
+    "low": 0.6456611570247934,
+    "high": 1.0
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "frozenPersonSecondsSum": 1262.0269999999998,
+   "frozenPersonSecondsMedian": 163.454,
+   "freezeCount": 38,
+   "freezesPerHour": 137.6835151165026,
+   "warningsPerHour": 525.3713076813915,
+   "virtualHours": 0.27599527777777777
+  },
+  "P3": {
+   "samples": 7,
+   "blocked": 3,
+   "blockedRate": {
+    "value": 0.42857142857142855,
+    "low": 0.15821692226262685,
+    "high": 0.7495457695909742
+   },
+   "warned": 5,
+   "warnedRate": {
+    "value": 0.7142857142857143,
+    "low": 0.35892909014821267,
+    "high": 0.9177828342909844
+   },
+   "frozenPersonSecondsSum": 320.586,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 20,
+   "freezesPerHour": 72.465007956054,
+   "warningsPerHour": 550.7340604660104,
+   "virtualHours": 0.27599527777777777
+  },
+  "P4": {
+   "samples": 7,
+   "blocked": 3,
+   "blockedRate": {
+    "value": 0.42857142857142855,
+    "low": 0.15821692226262685,
+    "high": 0.7495457695909742
+   },
+   "warned": 4,
+   "warnedRate": {
+    "value": 0.5714285714285714,
+    "low": 0.2504542304090258,
+    "high": 0.8417830777373732
+   },
+   "frozenPersonSecondsSum": 320.586,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 33,
+   "freezesPerHour": 119.5672631274891,
+   "warningsPerHour": 365.9482901780727,
+   "virtualHours": 0.27599527777777777
+  },
+  "P*": {
+   "samples": 7,
+   "blocked": 0,
+   "blockedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "warned": 0,
+   "warnedRate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.35433884297520657
+   },
+   "frozenPersonSecondsSum": 0,
+   "frozenPersonSecondsMedian": 0,
+   "freezeCount": 0,
+   "freezesPerHour": 0.0,
+   "warningsPerHour": 0.0,
+   "virtualHours": 0.27599527777777777
+  }
+ },
+ "mcnemar": {
+  "P1:P4": {
+   "policyOnly": 18,
+   "comparisonOnly": 0,
+   "p": 7.62939453125e-06,
+   "discordant": 18
+  },
+  "P2:P4": {
+   "policyOnly": 18,
+   "comparisonOnly": 0,
+   "p": 7.62939453125e-06,
+   "discordant": 18
+  },
+  "P3:P4": {
+   "policyOnly": 0,
+   "comparisonOnly": 0,
+   "p": 1.0,
+   "discordant": 0
+  }
+ },
+ "bootstrap": {
+  "P1:P4": {
+   "estimate": 0.782608695652174,
+   "low": 0.5357142857142857,
+   "high": 1.0,
+   "repositories": 10,
+   "repetitions": 10000,
+   "seed": 20261130
+  },
+  "P2:P4": {
+   "estimate": 0.782608695652174,
+   "low": 0.5357142857142857,
+   "high": 1.0,
+   "repositories": 10,
+   "repetitions": 10000,
+   "seed": 20261130
+  },
+  "P3:P4": {
+   "estimate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "repositories": 10,
+   "repetitions": 10000,
+   "seed": 20261130
+  }
+ },
+ "p4Reasons": [
+  {
+   "id": "s1-0002",
+   "project": "colinhacks/zod",
+   "blocked": false,
+   "warned": true,
+   "decision": "warn",
+   "reasons": [
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "deno/lib/types.ts#mergeValues",
+      "right": "deno/lib/types.ts#processCreateParams"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#mergeValues",
+      "right": "src/types.ts#processCreateParams"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 processCreateParams：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 processCreateParams：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0003",
+   "project": "colinhacks/zod",
+   "blocked": false,
+   "warned": true,
+   "decision": "warn",
+   "reasons": [
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "deno/lib/types.ts#ZodObject._parse",
+      "right": "deno/lib/helpers/parseUtil.ts#ParseContext.common"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#ZodObject._parse",
+      "right": "src/types.ts#ZodType.safeParseAsync"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#ZodObject._parse",
+      "right": "src/types.ts#ZodType.safeParse"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common.typeCache：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ParseContext.common：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0012",
+   "project": "jquense/yup",
+   "blocked": true,
+   "warned": false,
+   "decision": "lock",
+   "reasons": [
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/schema.ts#BaseSchema",
+      "right": "src/schema.ts#BaseSchema.meta@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/schema.ts#BaseSchema",
+      "right": "src/schema.ts#BaseSchema.meta@2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s1-0015",
+   "project": "pmndrs/zustand",
+   "blocked": false,
+   "warned": true,
+   "decision": "warn",
+   "reasons": [
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#redux"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#redux"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#redux"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#redux"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#redux"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/vanilla.ts#StateCreator",
+      "right": "src/middleware.ts#devtools"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 redux：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 redux：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0016",
+   "project": "react-hook-form/react-hook-form",
+   "blocked": true,
+   "warned": true,
+   "decision": "lock",
+   "reasons": [
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/types.ts#FormContextValues"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/types.ts#FormProps"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormProps"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormContextValues"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormProps"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormContextValues"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormProps"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#FormContextValues"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormProps：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormContextValues：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormProps：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormContextValues：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormProps：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 FormContextValues：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0018",
+   "project": "react-hook-form/react-hook-form",
+   "blocked": true,
+   "warned": true,
+   "decision": "lock",
+   "reasons": [
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.registefunction"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.unregister@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0019",
+   "project": "react-hook-form/react-hook-form",
+   "blocked": true,
+   "warned": true,
+   "decision": "lock",
+   "reasons": [
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-unavailable",
+     "summary": "研判失败，已降级为警告。",
+     "zone": "grey",
+     "adjudication": "研判失败，已降级为警告。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.unregister@2",
+      "right": "src/useForm.ts#useForm.unregister@2"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "interface-required-member-incompatible",
+     "summary": "一侧增加了接口必需成员，另一侧仍使用旧对象结构。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/types.ts#NameProp"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "merge-only-type-error",
+     "summary": "合并双方修改后才出现类型错误。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/types.ts#NameProp"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "syntax-incomplete-final",
+     "summary": "修改结束时声明仍不完整，请双方检查代码。",
+     "zone": "grey",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "merge-only-type-error",
+     "summary": "合并双方修改后才出现类型错误。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/types.ts#ElementLike"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm.register@5",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "referenced-symbol-removed",
+     "summary": "一侧删除了另一侧仍然引用的符号。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/types.ts#ElementLike.name"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@4"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@3"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-fast",
+     "summary": "模型建议双方检查关联修改的影响。",
+     "zone": "grey",
+     "adjudication": "模型建议双方检查关联修改的影响。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方修改了同一声明的不同部分。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/useForm.ts#useForm",
+      "right": "src/useForm.ts#useForm.register@5"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "model-unavailable",
+     "summary": "研判失败，已降级为警告。",
+     "zone": "grey",
+     "adjudication": "研判失败，已降级为警告。",
+     "pair": {
+      "left": "src/types.ts#OnSubmit",
+      "right": "src/useForm.ts#useForm.register"
+     }
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm.register：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 NameProp：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ElementLike：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 ElementLike.name：外部接口已改变。"
+    },
+    {
+     "decision": "warn",
+     "ruleId": "t0-warning",
+     "summary": "正在修改你依赖的 useForm.register：外部接口已改变。"
+    }
+   ]
+  },
+  {
+   "id": "s1-0023",
+   "project": "typestack/routing-controllers",
+   "blocked": true,
+   "warned": false,
+   "decision": "lock",
+   "reasons": [
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/ActionParameterHandler.ts#ActionParameterHandler.validateValue",
+      "right": "src/ActionParameterHandler.ts#ActionParameterHandler.validateValue"
+     }
+    },
+    {
+     "decision": "lock",
+     "ruleId": "same-symbol-concurrent-write",
+     "summary": "双方正在同时修改同一个声明。",
+     "zone": "black",
+     "adjudication": null,
+     "pair": {
+      "left": "src/ActionParameterHandler.ts#ActionParameterHandler.validateValue",
+      "right": "src/ActionParameterHandler.ts#ActionParameterHandler.validateValue"
+     }
+    }
+   ]
+  }
+ ]
+}

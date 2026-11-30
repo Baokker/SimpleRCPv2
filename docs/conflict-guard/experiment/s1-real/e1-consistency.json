@@ -1,0 +1,123 @@
+{
+ "source": ".test-workspaces/v3-c2/e1-main/results.json.gz",
+ "policies": {
+  "P0": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 42,
+    "locked": 0,
+    "falseBlock": 0,
+    "safeWarn": 0,
+    "balancedAccuracy": 0.5,
+    "localDecisionRatio": null,
+    "frozenPersonSeconds": 0,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P1": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 23,
+    "locked": 19,
+    "falseBlock": 29,
+    "safeWarn": 0,
+    "balancedAccuracy": 0.5719351570415401,
+    "localDecisionRatio": null,
+    "frozenPersonSeconds": 8380.766,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P2": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 1,
+    "locked": 40,
+    "falseBlock": 34,
+    "safeWarn": 0,
+    "balancedAccuracy": 0.795339412360689,
+    "localDecisionRatio": null,
+    "frozenPersonSeconds": 7075.847999999997,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P3": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 2,
+    "locked": 17,
+    "falseBlock": 1,
+    "safeWarn": 29,
+    "balancedAccuracy": 0.6970618034447822,
+    "localDecisionRatio": 0.15950920245398773,
+    "frozenPersonSeconds": 1403.2329999999997,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P4": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 2,
+    "locked": 28,
+    "falseBlock": 8,
+    "safeWarn": 13,
+    "balancedAccuracy": 0.7907801418439716,
+    "localDecisionRatio": 0.294478527607362,
+    "frozenPersonSeconds": 1969.735576459999,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P*": {
+   "status": "identical",
+   "metrics": {
+    "samples": 136,
+    "conflicts": 42,
+    "safe": 94,
+    "escaped": 2,
+    "locked": 40,
+    "falseBlock": 0,
+    "safeWarn": 0,
+    "balancedAccuracy": 0.9761904761904762,
+    "localDecisionRatio": null,
+    "frozenPersonSeconds": 2178.375,
+    "cacheMisses": 0
+   },
+   "metricMismatch": {},
+   "perSampleMismatch": [],
+   "relationGroupMismatch": []
+  },
+  "P4-no-four-state-typecheck": {
+   "status": "notReplayed"
+  }
+ },
+ "allMatch": true
+}

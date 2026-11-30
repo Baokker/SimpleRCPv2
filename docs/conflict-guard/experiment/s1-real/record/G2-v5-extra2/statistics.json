@@ -1,0 +1,61 @@
+{
+  "seed": 20261007,
+  "samplingUnit": "relationGroupId",
+  "pairedCorrectness": "all-variants-correct",
+  "multiplicity": "Holm-all-policy-pairs-within-experiment",
+  "mcnemar": "exact-two-sided",
+  "bootstrapRepetitions": 2000,
+  "intervals": {
+    "G2-v5": {
+      "agreement": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "groups": 2,
+        "repetitions": 2000,
+        "seed": 20261007
+      },
+      "missed": {
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "groups": 0,
+        "repetitions": 2000,
+        "seed": 20261007
+      },
+      "falseBlocking": {
+        "estimate": 0.5,
+        "low": 0.5,
+        "high": 0.5,
+        "groups": 2,
+        "repetitions": 2000,
+        "seed": 20261007
+      },
+      "escape": {
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "groups": 0,
+        "repetitions": 2000,
+        "seed": 20261007
+      },
+      "p50Ms": {
+        "estimate": 540.9311670000025,
+        "low": 540.9311670000025,
+        "high": 540.9311670000025,
+        "groups": 1,
+        "repetitions": 2000,
+        "seed": 20261007
+      },
+      "p95Ms": {
+        "estimate": 1233.1322499999987,
+        "low": 1233.1322499999987,
+        "high": 1233.1322499999987,
+        "groups": 1,
+        "repetitions": 2000,
+        "seed": 20261007
+      }
+    }
+  },
+  "comparisons": []
+}
