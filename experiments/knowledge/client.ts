@@ -25,7 +25,7 @@ export class PlatformClient {
       await writeJson(path.join(path.dirname(saved), "interrupted-run.json"), settled);
     }));
     const failures = results.filter(result => result.status === "rejected");
-    if (failures.length) throw new AggregateError(failures.map(result => (result as PromiseRejectedResult).reason), "Cancellation failed");
+    if (failures.length) console.error(JSON.stringify({cancellationFailures: failures.map(result => String((result as PromiseRejectedResult).reason))}));
   }
   private async track(project: ProjectRecord, member: string, run: AgentRun, saved: string) {
     this.active.set(run.id, {project, member, saved});

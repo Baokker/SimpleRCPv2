@@ -3,6 +3,7 @@ import {type KnowledgeCard} from "@simplercp/knowledge";
 import {benchRoot, type Dataset, type ExperimentConfig, type Task, RunStore, digest, exists, readJson, readJsonl, pool, writeJson} from "./common.js";
 import {AgentTimeoutError, PlatformClient, judge} from "./client.js";
 import {attemptDirectory} from "./interruption.js";
+import {isQuotaFailure} from "./interruption.js";
 
 export type K3Condition = "C0" | "C1" | "C1s" | "C2" | "C3" | "C4" | "C5" | "C6a" | "C6b" | "C6-stale" | "C6-contradiction" | "C7" | "C1-NT40" | "C1-NT500" | "C2-NT500";
 export const allK3Conditions: K3Condition[] = ["C0", "C1", "C1s", "C2", "C5", "C6a", "C6b", "C7", "C1-NT40", "C1-NT500", "C2-NT500"];
@@ -192,6 +193,7 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
     if (store.done(key)) return;
     client.checkScheduling();
     const raw = store.raw(key);
+    try {
     await attemptDirectory(raw, "started-run.json");
     const {project, members} = await client.create(task, raw, key);
     const member = members[0];
@@ -243,6 +245,13 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
       pipelineMs: Date.now() - started, diffHash: output.diffHash, taskPromptHash: digest(task.prompt), knowledgeConfigHash: digest(configuration), judgeHash: actual.judgeHash,
       artifacts: path.relative(store.directory, raw), error: run.error ?? null});
     console.log(JSON.stringify({key, functional: actual.functional, trapAvoided: actual.trapAvoided, runStatus: timedOut ? "timeout" : run.status, timeoutFinal, wallMs: Date.now() - started}));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (isQuotaFailure(message)) throw error;
+      await writeJson(path.join(raw, "failure.json"), {at: new Date().toISOString(), key, message});
+      await store.append({key, completed: true, failed: true, runStatus: "failed", task: task.id, repository: task.repository, taskKind: task.kind, condition, repetition, error: message, functional: false, trapAvoided: false, jointSuccess: false, pipelineMs: 0});
+      console.log(JSON.stringify({key, failed: true, message: message.slice(0, 200)}));
+    }
   }, error => client.stop(error));
 }
 export async function calibration(store: RunStore) {
