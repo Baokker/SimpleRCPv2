@@ -7,10 +7,11 @@ import { replayLibraries } from "./replay-libs.ts";
 import { createModelRuntime, loadModelEnvironment } from "./model-runtime.ts";
 import { developmentSamples } from "./model-dataset.ts";
 import { createExperimentBudget } from "./experiment-budget.ts";
+import { createJournalBudget } from "./journal-budget.ts";
 import { escapeDifference, paretoPoints } from "../dist/replay/reporting.js";
 import type { ModelProviderConfiguration } from "./model-providers.ts";
 
-const { values } = parseArgs({ args: process.argv.slice(2).filter((item) => item !== "--"), options: { dataset: { type: "string", default: "bench/datasets/d1-v1" }, out: { type: "string", default: "../../docs/conflict-guard/evidence/stage-5-dev-report" }, split: { type: "string", default: "dev" }, policy: { type: "string", default: "G0,P3,G1,G2,G3" }, repeat: { type: "string", default: "1" }, "provider-mode": { type: "string", default: "replay" }, "paired-fast": { type: "boolean", default: false }, threshold: { type: "string" }, deep: { type: "string" }, config: { type: "string" }, models: { type: "string" }, providers: { type: "string" }, cache: { type: "string" }, subscriptions: { type: "string" }, experiment: { type: "string" }, ablation: { type: "string" }, k: { type: "string", default: "2" }, "grey-only": { type: "boolean", default: false }, plan: { type: "boolean", default: false } } });
+const { values } = parseArgs({ args: process.argv.slice(2).filter((item) => item !== "--"), options: { dataset: { type: "string", default: "bench/datasets/d1-v1" }, out: { type: "string", default: "../../docs/conflict-guard/evidence/stage-5-dev-report" }, split: { type: "string", default: "dev" }, policy: { type: "string", default: "G0,P3,G1,G2,G3" }, repeat: { type: "string", default: "1" }, "provider-mode": { type: "string", default: "replay" }, "paired-fast": { type: "boolean", default: false }, threshold: { type: "string" }, deep: { type: "string" }, config: { type: "string" }, models: { type: "string" }, providers: { type: "string" }, cache: { type: "string" }, subscriptions: { type: "string" }, experiment: { type: "string" }, "budget-scope": { type: "string" }, ablation: { type: "string" }, k: { type: "string", default: "2" }, "grey-only": { type: "boolean", default: false }, plan: { type: "boolean", default: false } } });
 if (!["dev", "holdout"].includes(values.split!)) throw new Error("split 必须为 dev 或 holdout");
 if (!["live", "record", "replay"].includes(values["provider-mode"]!)) throw new Error("provider-mode 无效");
 const ids = values.policy!.split(",");
@@ -29,8 +30,9 @@ const selectedSamples = values["grey-only"] ? samples.filter((sample) => {
   const local = replayTrace(sample.trace, { policy: "P3", k: Number(values.k), seed: sample.group.seed, initialFiles: sample.variant.baseline });
   return local.judgements.some((judgement) => judgement.verdict.zone === "grey");
 }) : samples;
-if (values.split === "holdout" && !values.experiment) throw new Error("保留集评价必须指定实验编号并获得冻结确认");
-const budget = values.experiment ? await createExperimentBudget(values.experiment) : undefined;
+if (values["budget-scope"] && values.experiment) throw new Error("期刊补充实验不能同时指定冻结实验编号");
+if (values.split === "holdout" && !values.experiment && !values["budget-scope"]) throw new Error("保留集评价必须指定实验编号并获得冻结确认");
+const budget = values["budget-scope"] ? await createJournalBudget(values["budget-scope"]) : values.experiment ? await createExperimentBudget(values.experiment) : undefined;
 const libs = await replayLibraries();
 const suppliedConfig: AdjudicationConfig = values.config ? JSON.parse(await fs.readFile(path.resolve(values.config), "utf8")) : defaultAdjudicationConfig;
 const config = validateAdjudicationConfig({ ...suppliedConfig, ...(values.deep ? { deep: values.deep } : {}), ...(values.ablation === "no-invariants" ? { invariants: false } : {}), ...(values.threshold !== undefined ? { threshold: Number(values.threshold) } : {}) });
@@ -113,7 +115,7 @@ for (const id of ids) {
 }
 const output = path.resolve(values.out!); await fs.mkdir(output, { recursive: true });
 const statistics = compareEvaluations(comparisonRows, 20261007);
-const report = { dataset: manifest.version, split: values.split, seed: manifest.seed, config, providerMode: values["provider-mode"], repetitions, experiment: values.experiment, ablation: values.ablation, replayOptions, policies: reports, statistics };
+const report = { dataset: manifest.version, split: values.split, seed: manifest.seed, config, providerMode: values["provider-mode"], repetitions, experiment: values.experiment ?? values["budget-scope"], budgetScope: values["budget-scope"], ablation: values.ablation, replayOptions, policies: reports, statistics };
 await fs.writeFile(path.join(output, "results.json.gz"), gzipSync(JSON.stringify(report, null, 2) + "\n"));
 summary.push("", "## 配对显著性", "", "关系组全部有效变体正确时记为正确。同一实验内全部策略两两比较使用 Holm 校正。", "", "| 策略比较 | 关系组 | exact McNemar p | Holm p |", "|---|---:|---:|---:|");
 for (const row of statistics.comparisons) summary.push(`| ${row.left} / ${row.right} | ${row.groups} | ${row.p.toPrecision(6)} | ${row.adjustedP.toPrecision(6)} |`);

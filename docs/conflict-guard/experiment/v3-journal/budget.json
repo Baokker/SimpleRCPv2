@@ -1,0 +1,16 @@
+{
+ "version": "conflict-guard-v3-journal-budget",
+ "date": "2026-11-30",
+ "note": "期刊补充实验的调用预算。每项实验使用独立的 scope，上限在本文件登记后才允许运行；脚本只读取本文件，不读取 v2 的冻结预算。新增实验时先登记 scope 再执行。",
+ "scopes": {
+  "v3-c2": {
+   "description": "RQ1 主实验的重复运行；全部使用已录制的 E2 缓存回放，不调用模型",
+   "fast": 0,
+   "deep": 0,
+   "agentBaseRuns": 0,
+   "agentExecutionsIncludingFollowups": 0,
+   "agentHttpRequests": 0,
+   "usd": 0
+  }
+ }
+}
