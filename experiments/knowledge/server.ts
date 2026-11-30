@@ -69,7 +69,13 @@ app.post("/experiments/model/v1/chat/completions", async (request, response, nex
       return;
     }
     if (!forwarded.body) throw new Error("Model response body is unavailable");
-    Readable.fromWeb(forwarded.body as any).pipe(response);
+    const stream = Readable.fromWeb(forwarded.body as any);
+    stream.on("error", (error) => {
+      if (!response.headersSent) response.status(502).json({error: "Model stream interrupted", message: error instanceof Error ? error.message : String(error)});
+      else response.end();
+    });
+    response.on("close", () => stream.destroy());
+    stream.pipe(response);
   } catch (error) {next(error);}
 });
 registerExperimentRoutes(app, {enabled: true, provider, model, speed, configuration});
