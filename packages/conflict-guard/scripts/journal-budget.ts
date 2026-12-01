@@ -25,13 +25,21 @@ export async function createJournalBudget(scope: string) {
     consume(category: ExperimentBudgetCategory, amount = 1) {
       if (!Number.isFinite(amount) || amount < 0 || category !== "usd" && !Number.isInteger(amount)) throw new Error("预算增量无效");
       pending = pending.then(async () => {
-        const state = await read();
-        const limit = limits[category] ?? 0;
-        if (!Number.isFinite(limit) || limit < 0) throw new Error(`期刊补充实验预算缺少 ${category}`);
-        if (state.totals[category] + amount > limit) throw new Error(`期刊补充实验 ${category} 预算即将超过上限，实验已经停止`);
-        state.totals[category] += amount;
-        state.events.push({ category, amount, time: new Date().toISOString() });
-        await fs.writeFile(file, JSON.stringify(state, null, 2) + "\n");
+        let lock;
+        for (let attempt = 0; attempt < 100; attempt += 1) {
+          try { lock = await fs.open(`${file}.lock`, "wx"); break; }
+          catch (error) { if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error; await new Promise((resolve) => setTimeout(resolve, 20)); }
+        }
+        if (!lock) throw new Error("期刊补充实验预算文件正在使用，请检查其他实验进程");
+        try {
+          const state = await read();
+          const limit = limits[category] ?? 0;
+          if (!Number.isFinite(limit) || limit < 0) throw new Error(`期刊补充实验预算缺少 ${category}`);
+          if (state.totals[category] + amount > limit) throw new Error(`期刊补充实验 ${category} 预算即将超过上限，实验已经停止`);
+          state.totals[category] += amount;
+          state.events.push({ category, amount, time: new Date().toISOString() });
+          await fs.writeFile(file, JSON.stringify(state, null, 2) + "\n");
+        } finally { await lock.close(); await fs.unlink(`${file}.lock`); }
       });
       return pending;
     },
