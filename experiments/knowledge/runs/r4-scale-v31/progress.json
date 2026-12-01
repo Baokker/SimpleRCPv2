@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:47:38.136Z",
+  "updatedAt": "2026-12-01T09:12:56.386Z",
   "stages": {
     "stage-a": {
       "completed": 294,
@@ -9,7 +9,7 @@
       ]
     },
     "stage-b": {
-      "completed": 0,
+      "completed": 36,
       "resultsFile": "formal/stage-b/results.jsonl",
       "infraAborted": []
     },
@@ -97,36 +97,36 @@
       "condition": "C1",
       "scale": 40,
       "kind": "trap",
-      "completed": 0,
+      "completed": 9,
       "planned": 48,
-      "remaining": 48
+      "remaining": 39
     },
     "C2@40": {
       "stage": "stage-b",
       "condition": "C2",
       "scale": 40,
       "kind": "trap",
-      "completed": 0,
+      "completed": 9,
       "planned": 48,
-      "remaining": 48
+      "remaining": 39
     },
     "C1s@40": {
       "stage": "stage-b",
       "condition": "C1s",
       "scale": 40,
       "kind": "trap",
-      "completed": 0,
+      "completed": 9,
       "planned": 48,
-      "remaining": 48
+      "remaining": 39
     },
     "C1-NT@40": {
       "stage": "stage-b",
       "condition": "C1-NT40",
       "scale": 40,
       "kind": "trap",
-      "completed": 0,
+      "completed": 9,
       "planned": 48,
-      "remaining": 48
+      "remaining": 39
     },
     "C1@40-control": {
       "stage": "stage-b",
@@ -175,7 +175,7 @@
     }
   },
   "totals": {
-    "completed": 294,
+    "completed": 330,
     "planned": 636
   },
   "quotaAborted": [
@@ -188,6 +188,16 @@
       "key": "R2-T01-C1s-1",
       "at": "2026-11-29T19:10:14.948Z",
       "message": "Model quota interruption: {\"at\":\"2026-11-29T19:07:58.981Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"075bab0ee090c364cb968f40892993c2\\\"}\\n\"}"
+    },
+    {
+      "key": "R1-T04-C1-1",
+      "at": "2026-12-01T09:12:49.865Z",
+      "message": "Model quota interruption: {\"at\":\"2026-12-01T09:12:48.457Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"075dc29045bfeeff569aa7d44d4a0f4d\\\"}\\n\"}"
+    },
+    {
+      "key": "R1-T04-C2-1",
+      "at": "2026-12-01T09:12:49.865Z",
+      "message": "Model quota interruption: {\"at\":\"2026-12-01T09:12:48.457Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"075dc29045bfeeff569aa7d44d4a0f4d\\\"}\\n\"}"
     }
   ]
 }
