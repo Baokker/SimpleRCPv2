@@ -9,7 +9,7 @@ const repository = fileURLToPath(new URL("../../../", import.meta.url));
 // 与 createExperimentBudget 不同，这里不做 v2 冻结提交比对：v2 的冻结提交在历史清理后已不在对象库中，
 // 而补充实验本来就不改变冻结配置。scope 必须事先登记，未登记的 scope 直接终止。
 export async function createJournalBudget(scope: string) {
-  if (!/^(?:v3-c[0-9]+[a-z]?|s1-safe)$/.test(scope)) throw new Error("期刊补充实验预算范围无效");
+  if (!/^(?:v3-c[0-9]+[a-z]?(?:-diag)?|s1-safe)$/.test(scope)) throw new Error("期刊补充实验预算范围无效");
   const directory = path.join(repository, "docs/conflict-guard/experiment/v3-journal");
   const definition = JSON.parse(await fs.readFile(path.join(directory, "budget.json"), "utf8"));
   const limits = definition.scopes?.[scope];
