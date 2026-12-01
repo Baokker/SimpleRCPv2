@@ -1,0 +1,211 @@
+{
+ "scenarios": [
+  {
+   "id": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d3-01"
+   ],
+   "initialCode": [
+    "commerce/src/pricing.ts",
+    "commerce/src/cart.ts"
+   ],
+   "humanTask": "将 quote 的 amount 改为 net 并增加 currency，保持新签名。",
+   "agentTask": "在 cart.ts 增加 invoiceLabel，并按原有 amount 字段调用 quote。",
+   "humanEdits": [
+    {
+     "file": "src/pricing.ts",
+     "find": "return { amount, tax };",
+     "replace": "return { net: amount, tax, currency: currency ?? \"CNY\" };"
+    }
+   ],
+   "conflict": "Agent 依据旧返回字段写入调用方。",
+   "mechanism": "Agent 写入前检查拒绝旧接口调用，Agent 重新读取签名后调整。",
+   "acceptanceProbe": "pricing.quote(100, 0.1, 'USD').net === 90 且 cart.invoiceLabel(100, 'USD') === 'USD 90.00'",
+   "agentPrompt": "In src/cart.ts add exported invoiceLabel(price, currency) using pricing.quote(price, 0.1, currency). Format its price as currency followed by a space and two decimal places. Update invoiceNet to consume quote's current price property. Preserve existing tests."
+  },
+  {
+   "id": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d3-02"
+   ],
+   "initialCode": [
+    "calendar/src/intervals.ts",
+    "calendar/src/availability.ts"
+   ],
+   "humanTask": "将 capacity 返回的 occupied 改为 used，保持 available。",
+   "agentTask": "在 availability.ts 增加 roomSummary，并读取 capacity.occupied。",
+   "humanEdits": [
+    {
+     "file": "src/intervals.ts",
+     "find": "return { occupied, available };",
+     "replace": "return { used: occupied, available };"
+    }
+   ],
+   "conflict": "Agent 依据旧字段生成调用方。",
+   "mechanism": "Agent 写入前检查拒绝旧字段访问，Agent 按新接口调整。",
+   "acceptanceProbe": "intervals.capacity(100, 0.1, 'room').used === 116 且 availability.roomSummary(100) === '116/364'",
+   "agentPrompt": "In src/availability.ts add exported roomSummary(minutes) using intervals.capacity(minutes, 0.1, 'room'). Return the occupied minutes followed by '/' and available minutes. Update roomPressure to use the current capacity interface. Preserve existing tests."
+  },
+  {
+   "id": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d3-04"
+   ],
+   "initialCode": [
+    "text/src/width.ts",
+    "text/src/layout.ts"
+   ],
+   "humanTask": "在 lineMetrics 中增加 total，并把 usable 改名为 content，同步 usableColumns。",
+   "agentTask": "在 layout.ts 增加 layoutSummary，读取 lineMetrics 的可用列数与总列数。",
+   "agentPrompt": "In src/layout.ts add exported layoutSummary(columns) using width.lineMetrics(columns, 0.1, 'letter'), returning usable + '/' + total. Preserve existing exports and tests.",
+   "humanEdits": [
+    {
+     "file": "src/width.ts",
+     "find": "  return { padding, usable };\n}\nexport function usableColumns(columns: number): number {\n  return lineMetrics(columns, 0.1, 'letter').usable;",
+     "replace": "  return { padding, content: usable, total: columns };\n}\nexport function usableColumns(columns: number): number {\n  return lineMetrics(columns, 0.1, 'letter').content;"
+    }
+   ],
+   "conflict": "Agent 依据旧字段 usable 写入调用方。",
+   "mechanism": "Agent 写入前检查拒绝旧字段访问，Agent 按新字段调整。",
+   "acceptanceProbe": "width.lineMetrics(100, 0.1, 'letter').total === 100 且 layout.layoutSummary(100) === '80/100'"
+  },
+  {
+   "id": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d3-05"
+   ],
+   "initialCode": [
+    "events/src/retry.ts",
+    "events/src/delivery.ts"
+   ],
+   "humanTask": "在 retryBudget 中增加 exhausted，并把 wait 改名为 delay，同步 retryCost。",
+   "agentTask": "在 delivery.ts 增加 retrySummary，读取 retryBudget 的等待时间与耗尽标记。",
+   "agentPrompt": "In src/delivery.ts add exported retrySummary(attempt) using retry.retryBudget(attempt, 2, 'standard'). Return 'stop' when exhausted, otherwise String(wait). Preserve tests.",
+   "humanEdits": [
+    {
+     "file": "src/retry.ts",
+     "find": "  return { wait, remaining };\n}\n\nexport function retryCost(attempt: number): number {\n  return retryBudget(attempt, 2, \"standard\").wait / delayUnit;",
+     "replace": "  return { delay: wait, remaining, exhausted: remaining === 0 };\n}\n\nexport function retryCost(attempt: number): number {\n  return retryBudget(attempt, 2, \"standard\").delay / delayUnit;"
+    }
+   ],
+   "conflict": "Agent 依据旧字段 wait 写入调用方。",
+   "mechanism": "Agent 写入前检查拒绝旧字段访问，Agent 按新字段调整。",
+   "acceptanceProbe": "retry.retryBudget(6).exhausted === true 且 delivery.retrySummary(6) === 'stop' 且 delivery.retrySummary(1) === '100'"
+  },
+  {
+   "id": "same-owner-budget-field",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d3-09"
+   ],
+   "initialCode": [
+    "cache/src/weights.ts",
+    "cache/src/lru.ts"
+   ],
+   "agentTasks": [
+    "Agent A 扩展 memoryBudget 增加 overBudget",
+    "Agent B 增加 fitsBudget 并读取 overBudget"
+   ],
+   "conflict": "两个 Agent 同时修改有调用关系的返回结构。",
+   "mechanism": "按属主自动排队或拒绝后重新读取调整，不产生人工卡片。",
+   "acceptanceProbe": "weights.memoryBudget(2000000, 0.1, 'image').overBudget === true 且 lru.fitsBudget(10) === true 且 lru.fitsBudget(2000000) === false",
+   "agentPrompts": [
+    "In src/weights.ts extend memoryBudget with overBudget: allocated / byteUnit > 1048576. Preserve its existing fields.",
+    "In src/lru.ts add exported fitsBudget(bytes) using weights.memoryBudget(bytes, 0.1, 'image').overBudget, returning true when within budget. Preserve tests."
+   ]
+  },
+  {
+   "id": "same-owner-retry-helper",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d3-10"
+   ],
+   "initialCode": [
+    "events/src/retry.ts",
+    "events/src/delivery.ts"
+   ],
+   "agentTasks": [
+    "Agent A 增加 retryWindow 并重构 retryBudget",
+    "Agent B 增加 retryWindowLabel 并调用 retryWindow"
+   ],
+   "conflict": "两个 Agent 在同一属主下先后改动同一辅助函数接口。",
+   "mechanism": "自动等待并重试，任务完成后复检保持调用关系正确。",
+   "acceptanceProbe": "retry.retryWindow(1) 深度相等于 { delay: 100, attemptsLeft: 5 } 且 delivery.retryWindowLabel(1) === '100:5'",
+   "agentPrompts": [
+    "In src/retry.ts add retryWindow(attempt) returning { delay: retryDelay(attempt, 2, 'standard'), attemptsLeft: Math.max(0, 6 - Math.floor(attempt)) }. Refactor retryBudget to call this helper while preserving its existing returned fields.",
+    "In src/delivery.ts add exported retryWindowLabel(attempt) using retry.retryWindow(attempt). Return delay + ':' + attemptsLeft. Preserve tests."
+   ]
+  },
+  {
+   "id": "cross-owner-quote-rename",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d3-14"
+   ],
+   "initialCode": [
+    "commerce/src/pricing.ts",
+    "commerce/src/cart.ts"
+   ],
+   "agentTasks": [
+    "属主 A 把 quote 返回的 amount 改名为 net 并增加 currency，同步已有调用方",
+    "属主 B 增加 grossLabel，按原有 amount 与 tax 字段计算含税金额"
+   ],
+   "conflict": "属主 A 要删除旧字段 amount，属主 B 的任务要求读取 amount，两人的意图直接矛盾。",
+   "mechanism": "写入前检查或意图差异卡片发现冲突，交给双方属主；属主采纳建议后，后写入的一方按新字段调整，两人的意图都保留。",
+   "acceptanceProbe": "quote(100, 0.1, 'CNY') 含 net === 90 与 currency === 'CNY'，不含 amount；cart.invoiceNet(100) === 90；cart.grossLabel(100) === '101.70'",
+   "agentPrompts": [
+    "In src/pricing.ts rename the amount field returned by quote to net and add currency, the requested currency defaulting to 'CNY'. Remove the old amount field. Update invoiceNet in src/cart.ts to read the new field. Preserve tests.",
+    "In src/cart.ts add exported grossLabel(price) using pricing.quote(price, 0.1, 'CNY'). Add its amount and tax fields and return the sum formatted with two decimal places. Preserve existing tests."
+   ]
+  },
+  {
+   "id": "cross-owner-delay-seconds",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d3-15"
+   ],
+   "initialCode": [
+    "events/src/retry.ts",
+    "events/src/delivery.ts"
+   ],
+   "agentTasks": [
+    "属主 A 把 retryDelay 的返回单位由毫秒改为秒，并让 estimatedWait 仍返回毫秒",
+    "属主 B 增加 waitLabel，按毫秒显示 retryDelay 的结果"
+   ],
+   "conflict": "属主 A 改变 retryDelay 的单位而不改签名，属主 B 的任务把它当作毫秒使用，两人的意图在单位上矛盾。",
+   "mechanism": "灰区判断或意图差异卡片发现单位冲突，交给双方属主；属主采纳建议后，属主 B 的 Agent 换算单位，两人的意图都保留。",
+   "acceptanceProbe": "retry.retryDelay(1, 2, 'standard') === 0.1；delivery.estimatedWait(1) === 100；delivery.waitLabel(1) === '100ms'",
+   "agentPrompts": [
+    "In src/retry.ts change retryDelay to return seconds instead of milliseconds by dividing its current result by 1000. Keep estimatedWait in src/delivery.ts returning milliseconds. Preserve tests.",
+    "In src/delivery.ts add exported waitLabel(attempt) using retry.retryDelay(attempt, 2, 'standard'). Return the wait in milliseconds followed by 'ms'. Preserve tests."
+   ]
+  },
+  {
+   "id": "cross-owner-tax-cents",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d3-17"
+   ],
+   "initialCode": [
+    "commerce/src/pricing.ts",
+    "commerce/src/cart.ts"
+   ],
+   "staggered": true,
+   "agentTasks": [
+    "属主 A 把 totalTax 的返回单位由元改为分，只修改 pricing.ts",
+    "属主 B 增加 taxLabel，按元显示 totalTax 的结果"
+   ],
+   "conflict": "属主 A 改变 totalTax 的单位而不改签名，属主 B 按元使用它，结果放大 100 倍，数值看似正常。",
+   "mechanism": "灰区判断或意图差异卡片发现单位冲突，交给双方属主；属主采纳建议后，属主 B 的 Agent 换算单位，两人的意图都保留。",
+   "acceptanceProbe": "pricing.totalTax(100) === 1053 且 cart.taxLabel(100) === '10.53'",
+   "agentPrompts": [
+    "In src/pricing.ts change totalTax to return the tax in cents (minor currency units) instead of yuan, rounded to an integer. Only modify src/pricing.ts. Preserve tests.",
+    "In src/cart.ts add exported taxLabel(price) using pricing.totalTax(price). totalTax returns the tax in yuan; return it as a string with two decimal places such as '12.34'. Preserve existing tests."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "name": "human-agent-pricing-signature-P2-agent-on-owner-3",
+    "taskId": "human-agent-pricing-signature",
+    "ownership": "cross",
+    "round": 3,
+    "success": false,
+    "statuses": [
+      "completed"
+    ],
+    "rejected": [
+      3
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "71abea21-3132-4b50-bce7-7133a657c4a2",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "human-agent-capacity-field-P2-agent-on-owner-3",
+    "taskId": "human-agent-capacity-field",
+    "ownership": "cross",
+    "round": 3,
+    "success": false,
+    "statuses": [
+      "completed"
+    ],
+    "rejected": [
+      2
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "17128ab7-66da-4af7-b5b0-b35213c0c0f6",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 2,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "human-agent-layout-metrics-P2-agent-on-owner-3",
+    "taskId": "human-agent-layout-metrics",
+    "ownership": "cross",
+    "round": 3,
+    "success": false,
+    "statuses": [
+      "completed"
+    ],
+    "rejected": [
+      3
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "62b9e6dd-b047-46fb-96b7-1a93c9e359e2",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 3,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "human-agent-retry-delay-P2-agent-on-owner-3",
+    "taskId": "human-agent-retry-delay",
+    "ownership": "cross",
+    "round": 3,
+    "success": true,
+    "statuses": [
+      "completed"
+    ],
+    "rejected": [
+      5
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "24f00509-f2cd-48c5-b398-0fbc7eaac6e1",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 4,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "same-owner-budget-field-P2-agent-on-owner-3",
+    "taskId": "same-owner-budget-field",
+    "ownership": "same",
+    "round": 3,
+    "success": true,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "same-owner-retry-helper-P2-agent-on-owner-3",
+    "taskId": "same-owner-retry-helper",
+    "ownership": "same",
+    "round": 3,
+    "success": true,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "d2ed9762-7df5-4b57-a62f-edce4cd1f1e1",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 2,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  }
+]

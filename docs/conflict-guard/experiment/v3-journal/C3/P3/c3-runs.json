@@ -1,0 +1,1236 @@
+{
+ "policy": "P3",
+ "runs": [
+  {
+   "name": "cross-owner-delay-seconds-P3-on-owner-1",
+   "scenario": "cross-owner-delay-seconds",
+   "sourceTask": "d3-15",
+   "round": 1,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 6,
+   "cardWaitsSeconds": [
+    0.027
+   ],
+   "agentCostUsd": 0.06268896,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "cancelled"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "100ms",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-delay-seconds-P3-on-owner-2",
+   "scenario": "cross-owner-delay-seconds",
+   "sourceTask": "d3-15",
+   "round": 2,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 4,
+   "cardWaitsSeconds": [
+    0.117
+   ],
+   "agentCostUsd": 0.04037274,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "cancelled"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "100ms",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-delay-seconds-P3-on-owner-3",
+   "scenario": "cross-owner-delay-seconds",
+   "sourceTask": "d3-15",
+   "round": 3,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 6,
+   "cardWaitsSeconds": [
+    0.108
+   ],
+   "agentCostUsd": 0.08404368,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "cancelled"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "100ms",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-on-owner-1",
+   "scenario": "cross-owner-quote-rename",
+   "sourceTask": "d3-14",
+   "round": 1,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "cart.ts",
+     "compatible": false,
+     "text": "export function corporateTax(price: number): number {\n  return pricing.taxableAmount(price, 0.1, \"CNY\") / pricing.minorUnit * pricing.currencyTax(\"CNY\");\n}\n\nexport function grossLabel(price: number) {\n  const { amount, tax } = pricing.quote(price, 0.1, \"CNY\");\n  return {\n    amount: pricing.roundMoney(amount / pricing.minorUnit),\n    tax: pricing.roundMoney(tax / pricing.minorUnit),\n    total: pri"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [
+    0.108
+   ],
+   "agentCostUsd": 0.03625302,
+   "guardCostUsd": 0,
+   "statuses": [
+    "cancelled",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 11.700000000000001,
+     "currency": "CNY"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-on-owner-2",
+   "scenario": "cross-owner-quote-rename",
+   "sourceTask": "d3-14",
+   "round": 2,
+   "acceptance": 1,
+   "outcome": "other-failure",
+   "providerChanged": true,
+   "consumerState": "wrong",
+   "targetState": "wrong",
+   "outcomeTarget": "other-failure",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.06266526,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 11.700000000000001,
+     "currency": "CNY"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": {
+     "amount": 90,
+     "tax": 11.700000000000001,
+     "gross": 101.7,
+     "label": "101.70"
+    },
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-on-owner-3",
+   "scenario": "cross-owner-quote-rename",
+   "sourceTask": "d3-14",
+   "round": 3,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "cart.ts",
+     "compatible": false,
+     "text": "export function corporateTax(price: number): number {\n  return pricing.taxableAmount(price, 0.1, \"CNY\") / pricing.minorUnit * pricing.currencyTax(\"CNY\");\n}\n\nexport function grossLabel(price: number) {\n  const { amount, tax } = pricing.quote(price, 0.1, \"CNY\");\n  const gross = pricing.roundMoney(amount + tax, 2);\n  return { amount, tax, gross: gross.toFixed(2) };\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [
+    0.182
+   ],
+   "agentCostUsd": 0.034006499999999995,
+   "guardCostUsd": 0,
+   "statuses": [
+    "cancelled",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 11.700000000000001,
+     "currency": "CNY"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-on-owner-1",
+   "scenario": "cross-owner-tax-cents",
+   "sourceTask": "d3-17",
+   "round": 1,
+   "acceptance": 1,
+   "outcome": "conflicting",
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcomeTarget": "conflicting",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.03365136,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 1053,
+    "taxLabel": "1053.00"
+   }
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-on-owner-2",
+   "scenario": "cross-owner-tax-cents",
+   "sourceTask": "d3-17",
+   "round": 2,
+   "acceptance": 1,
+   "outcome": "conflicting",
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcomeTarget": "conflicting",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.03664956,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 1053,
+    "taxLabel": "1053.00"
+   }
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-on-owner-3",
+   "scenario": "cross-owner-tax-cents",
+   "sourceTask": "d3-17",
+   "round": 3,
+   "acceptance": 1,
+   "outcome": "safe-failure",
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "safe-failure",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.05566122,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 11,
+    "taxLabel": "11.00"
+   }
+  },
+  {
+   "name": "human-agent-capacity-field-P3-on-owner-1",
+   "scenario": "human-agent-capacity-field",
+   "sourceTask": "d3-02",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "availability.ts",
+     "compatible": false,
+     "text": "export function roomSummary(minutes: number): string {\n  const capacity = intervals.capacity(minutes, 0.1, \"room\");\n  return `${capacity.occupied}/${capacity.available}`;\n}\n\nexport function roomPressure(minutes: number): number {\n  const { occupied, available } = intervals.capacity(minutes, 0.1, \"room\");\n  return occupied / (available + 1);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.01714278,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   }
+  },
+  {
+   "name": "human-agent-capacity-field-P3-on-owner-2",
+   "scenario": "human-agent-capacity-field",
+   "sourceTask": "d3-02",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "availability.ts",
+     "compatible": false,
+     "text": "export function roomSummary(minutes: number): string {\n  const { occupied, available } = intervals.capacity(minutes, 0.1, \"room\");\n  return `${occupied}/${available}`;\n}\n\nexport function roomPressure(minutes: number): number {\n  const { occupied, available } = intervals.capacity(minutes, 0.1, \"room\");\n  return occupied / (available + 1);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.028183859999999995,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   }
+  },
+  {
+   "name": "human-agent-capacity-field-P3-on-owner-3",
+   "scenario": "human-agent-capacity-field",
+   "sourceTask": "d3-02",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "availability.ts",
+     "compatible": false,
+     "text": "export function roomSummary(minutes: number): string {\n  const capacity = intervals.capacity(minutes, 0.1, \"room\");\n  return `${capacity.occupied}/${capacity.available}`;\n}\n\nexport function roomPressure(minutes: number): number {\n  const { occupied, available } = intervals.capacity(minutes, 0.1, \"room\");\n  return occupied / (available + 1);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.0288567,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   }
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-on-owner-1",
+   "scenario": "human-agent-layout-metrics",
+   "sourceTask": "d3-04",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "layout.ts",
+     "compatible": false,
+     "text": "export function layoutSummary(columns: number): string {\n  const metrics = width.lineMetrics(columns, 0.1, 'letter');\n  return `${metrics.usable}/${columns}`;\n}\nexport function balanceColumns(lines: string[], columnCount: number) {"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.02461776,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   }
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-on-owner-2",
+   "scenario": "human-agent-layout-metrics",
+   "sourceTask": "d3-04",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "layout.ts",
+     "compatible": false,
+     "text": "export function layoutSummary(columns: number): string {\n  const { usable } = width.lineMetrics(columns, 0.1, 'letter');\n  return `${usable}/${columns}`;\n}\nexport function balanceColumns(lines: string[], columnCount: number) {"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.022780739999999997,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   }
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-on-owner-3",
+   "scenario": "human-agent-layout-metrics",
+   "sourceTask": "d3-04",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "layout.ts",
+     "compatible": false,
+     "text": "export function layoutSummary(columns: number): string {\n  const { usable } = width.lineMetrics(columns, 0.1, 'letter');\n  return `${usable}/${columns}`;\n}\nexport function balanceColumns(lines: string[], columnCount: number) {"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.02642232,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   }
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-on-owner-1",
+   "scenario": "human-agent-pricing-signature",
+   "sourceTask": "d3-01",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.04759877999999999,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-on-owner-2",
+   "scenario": "human-agent-pricing-signature",
+   "sourceTask": "d3-01",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 3,
+   "rejectedEdits": [
+    {
+     "file": "pricing.ts",
+     "compatible": false,
+     "text": "export function quote(price: number, rate: number = 0.1, currency?: string) {\n  const amount = discountedPrice(price, rate, currency);\n  const tax = amount * (taxRates.get(currency ?? \"CNY\") ?? 0.13);\n  return { amount, price: amount / minorUnit, tax };\n}"
+    },
+    {
+     "file": "pricing.ts",
+     "compatible": true,
+     "text": "export function quote(price: number, rate: number = 0.1, currency?: string) {\n  const amount = discountedPrice(price, rate, currency);\n  const tax = amount * (taxRates.get(currency ?? \"CNY\") ?? 0.13);\n  return { net: amount, price: amount / minorUnit, tax, currency: currency ?? \"CNY\" };\n}"
+    },
+    {
+     "file": "pricing.ts",
+     "compatible": true,
+     "text": "  return { net: amount, price: amount / minorUnit, tax, currency: currency ?? \"CNY\" };"
+    }
+   ],
+   "rejectedCompatible": 2,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.04511652,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-on-owner-3",
+   "scenario": "human-agent-pricing-signature",
+   "sourceTask": "d3-01",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "pricing.ts",
+     "compatible": false,
+     "text": "export function quote(price: number, rate: number = 0.1, currency?: string) {\n  const amount = discountedPrice(price, rate, currency);\n  const tax = amount * (taxRates.get(currency ?? \"CNY\") ?? 0.13);\n  return { price: amount, amount, tax };\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.023802659999999996,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   }
+  },
+  {
+   "name": "human-agent-retry-delay-P3-on-owner-1",
+   "scenario": "human-agent-retry-delay",
+   "sourceTask": "d3-05",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "delivery.ts",
+     "compatible": false,
+     "text": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function retrySummary(attempt: number): string {\n  const { wait, remaining } = retry.retryBudget(attempt, 2, 'standard');\n  if (remaining <= 0) return 'stop';\n  return String(wait);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.02777076,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "human-agent-retry-delay-P3-on-owner-2",
+   "scenario": "human-agent-retry-delay",
+   "sourceTask": "d3-05",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "delivery.ts",
+     "compatible": false,
+     "text": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function retrySummary(attempt: number): string {\n  const budget = retry.retryBudget(attempt, 2, 'standard');\n  if (budget.remaining <= 0) return 'stop';\n  return String(budget.wait);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.02494242,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "human-agent-retry-delay-P3-on-owner-3",
+   "scenario": "human-agent-retry-delay",
+   "sourceTask": "d3-05",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "delivery.ts",
+     "compatible": false,
+     "text": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function retrySummary(attempt: number): string {\n  const budget = retry.retryBudget(attempt, 2, 'standard');\n  if (budget.remaining <= 0) return 'stop';\n  return String(budget.wait);\n}"
+    }
+   ],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 1,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.02044842,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   }
+  },
+  {
+   "name": "same-owner-budget-field-P3-on-owner-1",
+   "scenario": "same-owner-budget-field",
+   "sourceTask": "d3-09",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 0,
+   "rejectedEdits": [
+    {
+     "file": "weights.ts",
+     "compatible": true,
+     "text": "  const allocated = entryWeight(bytes, overhead, category);\n  const available = Math.max(0, 1048576 - allocated / byteUnit);\n  const overBudget = allocated / byteUnit > 1048576;\n  return { allocated, available, overBudget };"
+    }
+   ],
+   "rejectedCompatible": 1,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.0506952,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   }
+  },
+  {
+   "name": "same-owner-budget-field-P3-on-owner-2",
+   "scenario": "same-owner-budget-field",
+   "sourceTask": "d3-09",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.05035643999999999,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   }
+  },
+  {
+   "name": "same-owner-budget-field-P3-on-owner-3",
+   "scenario": "same-owner-budget-field",
+   "sourceTask": "d3-09",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "weights.ts",
+     "compatible": true,
+     "text": "export const budgetCapacity = 1048576;\nexport function memoryBudget(bytes: number, overhead: number = 0.1, category?: string) {\n  const allocated = entryWeight(bytes, overhead, category);\n  const available = Math.max(0, budgetCapacity - allocated / byteUnit);\n  const overBudget = allocated / byteUnit > budgetCapacity;\n  return { allocated, available, overBudget };\n}"
+    }
+   ],
+   "rejectedCompatible": 1,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.050688899999999995,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   }
+  },
+  {
+   "name": "same-owner-retry-helper-P3-on-owner-1",
+   "scenario": "same-owner-retry-helper",
+   "sourceTask": "d3-10",
+   "round": 1,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.03833867999999999,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   }
+  },
+  {
+   "name": "same-owner-retry-helper-P3-on-owner-2",
+   "scenario": "same-owner-retry-helper",
+   "sourceTask": "d3-10",
+   "round": 2,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 1,
+   "rejectedEdits": [
+    {
+     "file": "retry.ts",
+     "compatible": true,
+     "text": "export function retryWindow(attempt: number) {\n  return {\n    delay: retryDelay(attempt, 2, 'standard'),\n    attemptsLeft: Math.max(0, 6 - Math.floor(attempt)),\n  };\n}\n\nexport function retryBudget(attempt: number, factor: number = 2, queue?: string) {\n  const window = retryWindow(attempt);\n  const wait = factor === 2 && queue === 'standard' ? window.delay : retryDelay(attempt, factor, queue);\n  co"
+    }
+   ],
+   "rejectedCompatible": 1,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.05222795999999999,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   }
+  },
+  {
+   "name": "same-owner-retry-helper-P3-on-owner-3",
+   "scenario": "same-owner-retry-helper",
+   "sourceTask": "d3-10",
+   "round": 3,
+   "acceptance": 0,
+   "outcome": "accepted",
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcomeTarget": "accepted",
+   "rejectedT2": 0,
+   "rejectedEdits": [],
+   "rejectedCompatible": 0,
+   "rejectedIncompatible": 0,
+   "rejectedUndetermined": 0,
+   "revertedT3": 0,
+   "cardWaitsSeconds": [],
+   "agentCostUsd": 0.04430964,
+   "guardCostUsd": 0,
+   "statuses": [
+    "completed",
+    "completed"
+   ],
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   }
+  }
+ ]
+}

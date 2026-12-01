@@ -1,0 +1,39 @@
+{
+ "primary": {
+  "file": "E3-agent/scenarios.json",
+  "sha256": "0a2b67edce577e86107de52b3a490943dd32d32a0f03912b2c4e1a64df7012a5",
+  "kept": [
+   "human-agent-pricing-signature",
+   "human-agent-capacity-field",
+   "human-agent-layout-metrics",
+   "human-agent-retry-delay",
+   "same-owner-budget-field",
+   "same-owner-retry-helper"
+  ],
+  "excluded": [
+   "cross-owner-pricing-gross",
+   "cross-owner-calendar-full"
+  ]
+ },
+ "cross": {
+  "file": "E3-agent-b3/scenarios-cross.json",
+  "sha256": "86625d5562b0d813a117e6454b30c6dfc1bcc5a0be1c6daefc9ea75bae15aaab",
+  "kept": [
+   "cross-owner-quote-rename",
+   "cross-owner-delay-seconds"
+  ]
+ },
+ "taxcents": {
+  "file": "E3-agent-b3/scenarios-taxcents.json",
+  "sha256": "b18683163d990b97308c0053c1b282f19ca613356166d0b8ac064299c640477b",
+  "kept": [
+   "cross-owner-tax-cents"
+  ]
+ },
+ "total": 9,
+ "categories": {
+  "人与 Agent": 4,
+  "同属主的两个 Agent": 2,
+  "跨属主的两个 Agent": 3
+ }
+}
