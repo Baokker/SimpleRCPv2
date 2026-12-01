@@ -21,10 +21,11 @@ import { createAgentBenchmarkProxy } from "./agent-benchmark-proxy.ts";
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 dotenv.config({ path: path.join(repository, ".env") });
-const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" }, "budget-scope": { type: "string" } } });
+const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" }, "budget-scope": { type: "string" }, "start-round": { type: "string", default: "1" } } });
 if (!["P0", "P2-agent", "P3", "P5"].includes(values.policy!) || !["E3", "X5", "X6"].includes(values.experiment!) || !["owner", "all-human", "all-auto"].includes(values.arbitration!)) throw new Error("实验策略、编号或仲裁模式无效");
 if (!["on", "off"].includes(values.injection!) || !["accept", "yield"].includes(values["card-action"]!)) throw new Error("Invalid benchmark configuration");
 const repeat = Number(values.repeat); if (!Number.isInteger(repeat) || repeat < 1) throw new Error("repeat must be a positive integer");
+const startRound = Number(values["start-round"]); if (!Number.isInteger(startRound) || startRound < 1 || startRound > repeat) throw new Error("start-round must be between 1 and repeat");
 const dataset = values.dataset === "d3" ? path.join(repository, "packages/conflict-guard/bench/datasets/d3-v0") : path.resolve(values.dataset!);
 interface TaskPair { id: string; project: string; ownership: "same" | "cross"; files: string[]; tasks: [string, string]; humanSide?: boolean; humanEdits?: Array<{ file: string; find: string; replace: string }>; acceptanceTask?: string; staggered?: boolean }
 const manifest = JSON.parse(await fs.readFile(path.join(dataset, "manifest.json"), "utf8")) as { version: string; seedRoot: string; acceptance: string; tasks: TaskPair[] };
@@ -181,7 +182,7 @@ async function loadScenarioTasks(file: string, sourceTasks: TaskPair[]): Promise
 }
 await fs.writeFile(path.join(evidence, "command.txt"), `pnpm --filter @simplercp/server bench:agents ${process.argv.slice(2).join(" ")}\n`);
 await fs.writeFile(path.join(evidence, "config.json"), JSON.stringify({ dataset: manifest.version, policy: values.policy, injection: values.injection, arbitration: values.arbitration, repetitions: repeat, runtimeConfig, provider: config.agent.provider, model: config.agent.model }, null, 2) + "\n");
-try { for (let round = 1; round <= repeat; round += 1) for (const task of selected) await execute(task, round); }
+try { for (let round = startRound; round <= repeat; round += 1) for (const task of selected) await execute(task, round); }
 finally {
   await app.locals.agentRuns.dispose(); await app.locals.agentRuntime.dispose(); realtime.dispose(); await app.locals.runtimeManager.dispose();
   await new Promise<void>((resolve) => server.close(() => resolve()));
