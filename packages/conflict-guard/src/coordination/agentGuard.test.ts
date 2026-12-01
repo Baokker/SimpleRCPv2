@@ -58,6 +58,37 @@ it("静态依赖判定把所有候选对判为拦截，默认关闭", async () =
   expect(locked.records[0]!.verdict).toMatchObject({ zone: "black", decision: "lock", ruleId: "p2-static-dal" });
 });
 
+it("localOnlyJudgement 的灰区决定与 rules 模式一致，且不调用判定模型", async () => {
+  const before = "export function price(value: number) { return value; }\nexport function discount(value: number) { return price(value); }\n";
+  const after = before.replace("return value;", "return value * 2;");
+  const consumer = 'import { discount } from "./pricing";\nexport function total() { return discount(10); }\n';
+  const libs = await replayLibraries();
+  const build = (extra: { localOnlyJudgement?: boolean; adjudicate?: () => Promise<never> }) => evaluateAgentChanges({
+    actor: { kind: "agent", runId: "run-local-only", ownerId: "bob" },
+    proposals: [{ file: "cart.ts", before: consumer, after: consumer.replace("discount(10)", "discount(20)") }],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before, after }, 1)]]) }],
+    files: new MemoryFileProvider({ "pricing.ts": after, "cart.ts": consumer }, libs),
+    now: () => 2, signal: new AbortController().signal, ...extra
+  });
+  // rules 模式：不传 adjudicate，灰区修改对保留本地决定（警告）。
+  const rules = await build({});
+  expect(rules.decision).toBe("warn");
+  expect(rules.records[0]!.verdict).toMatchObject({ zone: "grey", decision: "warn" });
+  let calls = 0;
+  const localOnly = await build({ localOnlyJudgement: true, adjudicate: async () => { calls += 1; throw new Error("判定模型不应被调用"); } });
+  expect(calls).toBe(0);
+  expect(localOnly.decision).toBe(rules.decision);
+  expect(localOnly.records.map((record) => record.verdict)).toEqual(rules.records.map((record) => record.verdict));
+});
+
+it("staticDal 与 localOnlyJudgement 不能同时打开", async () => {
+  await expect(evaluateAgentChanges({
+    actor: { kind: "agent", runId: "run-both", ownerId: "bob" },
+    proposals: [], active: [], files: new MemoryFileProvider({}),
+    now: () => 2, signal: new AbortController().signal, staticDal: true, localOnlyJudgement: true
+  })).rejects.toThrow("不能同时打开");
+});
+
 for (const signatureChanged of [false, true]) it(`符号簇保留全部灰区输入，任一签名不兼容控制整簇：${signatureChanged}`, async () => {
   const before = "export function price(value: number) { return value; }\nexport function discount(value: number) { return price(value); }\n";
   const after = before.replace("return value;", "return value * 2;").replace("return price(value);", "return price(value) - 1;").replace("discount(value: number)", signatureChanged ? "discount(value: number, currency: string)" : "discount(value: number)");

@@ -33,6 +33,7 @@ describe("server config", () => {
       conflictGuard: {
         mode: "off",
         staticDal: false,
+        localOnlyJudgement: false,
         arbitration: "owner",
         intentInjection: true,
         idleMs: 1_500,
@@ -83,6 +84,7 @@ describe("server config", () => {
       conflictGuard: {
         mode: "off",
         staticDal: false,
+        localOnlyJudgement: false,
         arbitration: "owner",
         intentInjection: true,
         idleMs: 1_500,
@@ -123,6 +125,13 @@ describe("server config", () => {
     expect(loadConfig({}).conflictGuard?.staticDal).toBe(false);
     expect(loadConfig({ CONFLICT_GUARD: "full", CONFLICT_GUARD_STATIC_DAL: "true" }).conflictGuard?.staticDal).toBe(true);
     expect(() => loadConfig({ CONFLICT_GUARD_STATIC_DAL: "yes" })).toThrow("CONFLICT_GUARD_STATIC_DAL must be true or false");
+  });
+
+  it("只用本地规则的判定默认关闭，且与静态依赖判定互斥", () => {
+    expect(loadConfig({}).conflictGuard?.localOnlyJudgement).toBe(false);
+    expect(loadConfig({ CONFLICT_GUARD: "full", CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT: "true" }).conflictGuard?.localOnlyJudgement).toBe(true);
+    expect(() => loadConfig({ CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT: "yes" })).toThrow("CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT must be true or false");
+    expect(() => loadConfig({ CONFLICT_GUARD_STATIC_DAL: "true", CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT: "true" })).toThrow("不能同时打开");
   });
 
   it("读取相邻行参数并拒绝无效数值", () => {

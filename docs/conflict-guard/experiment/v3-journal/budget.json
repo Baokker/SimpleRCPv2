@@ -29,6 +29,15 @@
    "agentExecutionsIncludingFollowups": 150,
    "agentHttpRequests": 30000,
    "usd": 8
+  },
+  "v3-c3b": {
+   "description": "C3b：P0、P3-full、P5 三条件各 3 轮、9 个场景，按场景交错执行；Agent 为 MiniMax-M3，P3-full 的判定只用本地规则",
+   "fast": 60,
+   "deep": 190,
+   "agentBaseRuns": 140,
+   "agentExecutionsIncludingFollowups": 140,
+   "agentHttpRequests": 28000,
+   "usd": 10
   }
  }
 }

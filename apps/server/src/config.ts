@@ -98,6 +98,9 @@ export function loadConfig(
   const workspacesDir = env.SIMPLERCP_WORKSPACES_DIR?.trim() || path.join(dataDir, "workspaces");
   if (!path.isAbsolute(workspacesDir)) throw new Error("SIMPLERCP_WORKSPACES_DIR must be an absolute path");
   const conflictGuardStrategy = (env.CONFLICT_GUARD_STRATEGY ?? "G3") as typeof defaultAdjudicationConfig.strategy;
+  const conflictGuardStaticDal = readBoolean(env.CONFLICT_GUARD_STATIC_DAL, "CONFLICT_GUARD_STATIC_DAL", false);
+  const conflictGuardLocalOnly = readBoolean(env.CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT, "CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT", false);
+  if (conflictGuardStaticDal && conflictGuardLocalOnly) throw new Error("CONFLICT_GUARD_STATIC_DAL 与 CONFLICT_GUARD_LOCAL_ONLY_JUDGEMENT 不能同时打开");
 
   const config: ServerConfig = {
     port,
@@ -112,7 +115,8 @@ export function loadConfig(
     sensitiveValues: Object.entries(env).filter(([name, value]) => /(?:KEY|TOKEN|SECRET)(?:_|$)/i.test(name) && value).map(([, value]) => value!),
     conflictGuard: {
       mode: conflictGuardMode as ProjectConflictGuardConfig["mode"],
-      staticDal: readBoolean(env.CONFLICT_GUARD_STATIC_DAL, "CONFLICT_GUARD_STATIC_DAL", false),
+      staticDal: conflictGuardStaticDal,
+      localOnlyJudgement: conflictGuardLocalOnly,
       idleMs: 1_500,
       cursorLeaveLines: 3,
       maxBatchDurationMs: 5_000,

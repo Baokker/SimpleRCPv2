@@ -74,6 +74,7 @@ export async function evaluateAgentChanges(options: {
   files: SemanticFileProvider;
   mergeShared?: boolean;
   staticDal?: boolean;
+  localOnlyJudgement?: boolean;
   bodyUnrelatedMaxAdjacentLines?: number;
   currentView?: boolean;
   changedSymbols?: ReadonlyMap<string, ReadonlySet<string>>;
@@ -85,6 +86,7 @@ export async function evaluateAgentChanges(options: {
   onEvent?(event: PairEvent & { symbols: Array<{ key: string; beforeHash: string; afterHash: string }> }): void;
   onError?(error: unknown): void;
 }) {
+  if (options.staticDal && options.localOnlyJudgement) throw new Error("staticDal 与 localOnlyJudgement 不能同时打开");
   const proposals = options.proposals.map((proposal) => options.mergeShared ? mergeAgentProposal(proposal, options.files.readFile(proposal.file)) : proposal);
   const overlay = new Map(proposals.filter((proposal) => isSemanticFile(proposal.file)).map((proposal) => [proposal.file, proposal.before]));
   const files: SemanticFileProvider = { readLib: options.files.readLib?.bind(options.files), listFiles: () => [...new Set([...options.files.listFiles(), ...overlay.keys()])], readFile: (file) => overlay.get(file) ?? options.files.readFile(file), version: (file) => overlay.has(file) ? `proposal:${hash(overlay.get(file)!)}` : options.files.version(file) };
@@ -122,7 +124,7 @@ export async function evaluateAgentChanges(options: {
       if (options.staticDal) return staticDalVerdict();
       try { return classify(inputFor(candidate)); }
       catch (error) { options.onError?.(error); return unavailable; }
-    }, ...(options.adjudicate && !options.staticDal ? { adjudicate(selected, local, signal, complete) {
+    }, ...(options.adjudicate && !options.staticDal && !options.localOnlyJudgement ? { adjudicate(selected, local, signal, complete) {
       input = inputFor(selected);
       const combined = AbortSignal.any([signal, options.signal]);
       const abort = () => complete(unavailable);
