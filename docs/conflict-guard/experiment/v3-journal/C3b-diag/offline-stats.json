@@ -1,0 +1,1443 @@
+{
+ "C3b": [
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-1",
+   "writes": 5,
+   "proposals": 2,
+   "pairs": 3,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 43928,
+     "endOffsetMs": -64427,
+     "startOffsetMs": -108355,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 15353,
+     "endOffsetMs": -49072,
+     "startOffsetMs": -64425,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 52535,
+     "endOffsetMs": 53390,
+     "startOffsetMs": 855,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 6609,
+     "endOffsetMs": 60000,
+     "startOffsetMs": 53391,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2,
+    "cancelled": 2
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    2410,
+    1858
+   ]
+  },
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-2",
+   "writes": 5,
+   "proposals": 2,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 34540,
+     "endOffsetMs": 34915,
+     "startOffsetMs": 375,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 25103,
+     "endOffsetMs": 60021,
+     "startOffsetMs": 34918,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-3",
+   "writes": 4,
+   "proposals": 2,
+   "pairs": 3,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 45158,
+     "endOffsetMs": -51801,
+     "startOffsetMs": -96959,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 14269,
+     "endOffsetMs": -37530,
+     "startOffsetMs": -51799,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 33583,
+     "endOffsetMs": 34407,
+     "startOffsetMs": 824,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 25599,
+     "endOffsetMs": 60007,
+     "startOffsetMs": 34408,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2,
+    "cancelled": 2
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1893
+   ]
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-1",
+   "writes": 4,
+   "proposals": 2,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 52872,
+     "endOffsetMs": 53341,
+     "startOffsetMs": 469,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 6670,
+     "endOffsetMs": 60012,
+     "startOffsetMs": 53342,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-2",
+   "writes": 4,
+   "proposals": 2,
+   "pairs": 3,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 35167,
+     "endOffsetMs": 35840,
+     "startOffsetMs": 673,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "success",
+     "latencyMs": 20627,
+     "endOffsetMs": 56469,
+     "startOffsetMs": 35842,
+     "inputTokens": 1652,
+     "outputTokens": 2495
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 3283,
+     "endOffsetMs": 60011,
+     "startOffsetMs": 56728,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "success": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-3",
+   "writes": 3,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 40335,
+     "endOffsetMs": 40743,
+     "startOffsetMs": 408,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 19274,
+     "endOffsetMs": 60019,
+     "startOffsetMs": 40745,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-1",
+   "writes": 3,
+   "proposals": 2,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 43185,
+     "endOffsetMs": -38644,
+     "startOffsetMs": -81829,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 16374,
+     "endOffsetMs": -22269,
+     "startOffsetMs": -38643,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 33902,
+     "endOffsetMs": 34284,
+     "startOffsetMs": 382,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "success",
+     "latencyMs": 23872,
+     "endOffsetMs": 58157,
+     "startOffsetMs": 34285,
+     "inputTokens": 1461,
+     "outputTokens": 2940
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2,
+    "cancelled": 1,
+    "success": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1859
+   ]
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-2",
+   "writes": 3,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 45158,
+     "endOffsetMs": -168287,
+     "startOffsetMs": -213445,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 16063,
+     "endOffsetMs": -152223,
+     "startOffsetMs": -168286,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 33267,
+     "endOffsetMs": -56672,
+     "startOffsetMs": -89939,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 26442,
+     "endOffsetMs": -30228,
+     "startOffsetMs": -56670,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2,
+    "cancelled": 2
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1444,
+    1877,
+    1781
+   ]
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 38428,
+     "endOffsetMs": -36584,
+     "startOffsetMs": -75012,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 29267,
+     "endOffsetMs": -7315,
+     "startOffsetMs": -36582,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1421
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 29784,
+     "endOffsetMs": 30169,
+     "startOffsetMs": 385,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 29847,
+     "endOffsetMs": 60018,
+     "startOffsetMs": 30171,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1685,
+    1815
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-2",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 30241,
+     "endOffsetMs": 30661,
+     "startOffsetMs": 420,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 29350,
+     "endOffsetMs": 60012,
+     "startOffsetMs": 30662,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1680,
+    1810
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "cancelled",
+     "latencyMs": 59608,
+     "endOffsetMs": 60015,
+     "startOffsetMs": 407,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "cancelled": 1
+   },
+   "failureMode": "only-cancel",
+   "t2InputTokens": [
+    1685,
+    1815
+   ]
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-1",
+   "writes": 0,
+   "proposals": 0,
+   "pairs": 0,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2308,
+    2415
+   ]
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 32263,
+     "endOffsetMs": 32687,
+     "startOffsetMs": 424,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 27470,
+     "endOffsetMs": 60159,
+     "startOffsetMs": 32689,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    2318,
+    2406
+   ]
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 34554,
+     "endOffsetMs": 35026,
+     "startOffsetMs": 472,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 25137,
+     "endOffsetMs": 60170,
+     "startOffsetMs": 35033,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    2307
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 12974,
+     "endOffsetMs": 13346,
+     "startOffsetMs": 372,
+     "inputTokens": 1830,
+     "outputTokens": 1535
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 37777,
+     "endOffsetMs": 51415,
+     "startOffsetMs": 13638,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 8595,
+     "endOffsetMs": 60011,
+     "startOffsetMs": 51416,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "success": 1,
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1808,
+    1989
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 18467,
+     "endOffsetMs": 18817,
+     "startOffsetMs": 350,
+     "inputTokens": 1841,
+     "outputTokens": 2693
+    },
+    {
+     "status": "success",
+     "latencyMs": 33815,
+     "endOffsetMs": 52921,
+     "startOffsetMs": 19106,
+     "inputTokens": 2011,
+     "outputTokens": 3631
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1770,
+    1873,
+    1919
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "cancelled",
+     "latencyMs": 59663,
+     "endOffsetMs": 60023,
+     "startOffsetMs": 360,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "cancelled": 1
+   },
+   "failureMode": "only-cancel",
+   "t2InputTokens": [
+    1996,
+    1796
+   ]
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 25633,
+     "endOffsetMs": 26062,
+     "startOffsetMs": 429,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 27223,
+     "endOffsetMs": 53286,
+     "startOffsetMs": 26063,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2
+   },
+   "failureMode": "only-truncation",
+   "t2InputTokens": [
+    2224
+   ]
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-2",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 30517,
+     "endOffsetMs": 30960,
+     "startOffsetMs": 443,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 29057,
+     "endOffsetMs": 60021,
+     "startOffsetMs": 30964,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    2190
+   ]
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 13324,
+     "endOffsetMs": 14109,
+     "startOffsetMs": 785,
+     "inputTokens": 2212,
+     "outputTokens": 1757
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2190
+   ]
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-1",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 30122,
+     "endOffsetMs": -64138,
+     "startOffsetMs": -94260,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 29423,
+     "endOffsetMs": -34714,
+     "startOffsetMs": -64137,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1633
+   ]
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 32757,
+     "endOffsetMs": -48215,
+     "startOffsetMs": -80972,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 26841,
+     "endOffsetMs": -21373,
+     "startOffsetMs": -48214,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-3",
+   "writes": 3,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 28251,
+     "endOffsetMs": 28627,
+     "startOffsetMs": 376,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "invalid-format",
+     "latencyMs": 30016,
+     "endOffsetMs": 58643,
+     "startOffsetMs": 28627,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 2
+   },
+   "failureMode": "only-truncation",
+   "t2InputTokens": [
+    1587
+   ]
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-1",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 52480,
+     "endOffsetMs": -25717,
+     "startOffsetMs": -78197,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 7122,
+     "endOffsetMs": -18593,
+     "startOffsetMs": -25715,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 0,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1651,
+    1526
+   ]
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-3",
+   "writes": 5,
+   "proposals": 2,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 38404,
+     "endOffsetMs": -53151,
+     "startOffsetMs": -91555,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 21176,
+     "endOffsetMs": -31971,
+     "startOffsetMs": -53147,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  }
+ ],
+ "v2": [
+  {
+   "name": "cross-owner-calendar-full-P5-on-owner-1",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 10648,
+     "endOffsetMs": 11021,
+     "startOffsetMs": 373,
+     "inputTokens": 1624,
+     "outputTokens": 761
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-calendar-full-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 15833,
+     "endOffsetMs": 16184,
+     "startOffsetMs": 351,
+     "inputTokens": 1624,
+     "outputTokens": 1115
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1611
+   ]
+  },
+  {
+   "name": "cross-owner-calendar-full-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 13732,
+     "endOffsetMs": 14083,
+     "startOffsetMs": 351,
+     "inputTokens": 1559,
+     "outputTokens": 927
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1546
+   ]
+  },
+  {
+   "name": "cross-owner-pricing-gross-P5-on-owner-1",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 24940,
+     "endOffsetMs": 25295,
+     "startOffsetMs": 355,
+     "inputTokens": 1604,
+     "outputTokens": 1874
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1591
+   ]
+  },
+  {
+   "name": "cross-owner-pricing-gross-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 15819,
+     "endOffsetMs": 16165,
+     "startOffsetMs": 346,
+     "inputTokens": 1634,
+     "outputTokens": 1066
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": []
+  },
+  {
+   "name": "cross-owner-pricing-gross-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 16190,
+     "endOffsetMs": 16532,
+     "startOffsetMs": 342,
+     "inputTokens": 1634,
+     "outputTokens": 1183
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1621
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 10341,
+     "endOffsetMs": 10722,
+     "startOffsetMs": 381,
+     "inputTokens": 1810,
+     "outputTokens": 1062
+    },
+    {
+     "status": "success",
+     "latencyMs": 11567,
+     "endOffsetMs": 22568,
+     "startOffsetMs": 11001,
+     "inputTokens": 1680,
+     "outputTokens": 747
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1797,
+    1667
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-2",
+   "writes": 0,
+   "proposals": 0,
+   "pairs": 0,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1797
+   ]
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-3",
+   "writes": 0,
+   "proposals": 0,
+   "pairs": 0,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1798,
+    1668
+   ]
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 15624,
+     "endOffsetMs": 16025,
+     "startOffsetMs": 401,
+     "inputTokens": 2184,
+     "outputTokens": 1317
+    },
+    {
+     "status": "success",
+     "latencyMs": 23829,
+     "endOffsetMs": 40164,
+     "startOffsetMs": 16335,
+     "inputTokens": 2294,
+     "outputTokens": 1714
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2171,
+    2281
+   ]
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-2",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": []
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 25782,
+     "endOffsetMs": 26175,
+     "startOffsetMs": 393,
+     "inputTokens": 2294,
+     "outputTokens": 1589
+    },
+    {
+     "status": "success",
+     "latencyMs": 26047,
+     "endOffsetMs": 52529,
+     "startOffsetMs": 26482,
+     "inputTokens": 2171,
+     "outputTokens": 1675
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2225,
+    2158
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 27080,
+     "endOffsetMs": 27459,
+     "startOffsetMs": 379,
+     "inputTokens": 1738,
+     "outputTokens": 2320
+    },
+    {
+     "status": "success",
+     "latencyMs": 14305,
+     "endOffsetMs": 42048,
+     "startOffsetMs": 27743,
+     "inputTokens": 1873,
+     "outputTokens": 1111
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1725,
+    1860
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-2",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 15212,
+     "endOffsetMs": 15551,
+     "startOffsetMs": 339,
+     "inputTokens": 1877,
+     "outputTokens": 1043
+    },
+    {
+     "status": "success",
+     "latencyMs": 20556,
+     "endOffsetMs": 36383,
+     "startOffsetMs": 15827,
+     "inputTokens": 1745,
+     "outputTokens": 1384
+    }
+   ],
+   "statuses": {
+    "success": 2
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1864,
+    1732
+   ]
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 2,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 30525,
+     "endOffsetMs": 30867,
+     "startOffsetMs": 342,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "success",
+     "latencyMs": 24007,
+     "endOffsetMs": 54875,
+     "startOffsetMs": 30868,
+     "inputTokens": 1733,
+     "outputTokens": 1874
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 4874,
+     "endOffsetMs": 60031,
+     "startOffsetMs": 55157,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "success": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": [
+    1720,
+    1860
+   ]
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-1",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": []
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-2",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 18003,
+     "endOffsetMs": 18373,
+     "startOffsetMs": 370,
+     "inputTokens": 2191,
+     "outputTokens": 1334
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2178
+   ]
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-3",
+   "writes": 1,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 21366,
+     "endOffsetMs": 21730,
+     "startOffsetMs": 364,
+     "inputTokens": 2178,
+     "outputTokens": 1579
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    2165
+   ]
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-1",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 44531,
+     "endOffsetMs": 44902,
+     "startOffsetMs": 371,
+     "inputTokens": 1627,
+     "outputTokens": 3330
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1614
+   ]
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 21460,
+     "endOffsetMs": 21825,
+     "startOffsetMs": 365,
+     "inputTokens": 1633,
+     "outputTokens": 2560
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1620
+   ]
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 19642,
+     "endOffsetMs": 19995,
+     "startOffsetMs": 353,
+     "inputTokens": 1633,
+     "outputTokens": 1279
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1629
+   ]
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-1",
+   "writes": 4,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "invalid-format",
+     "latencyMs": 40725,
+     "endOffsetMs": -38275,
+     "startOffsetMs": -79000,
+     "inputTokens": null,
+     "outputTokens": null
+    },
+    {
+     "status": "cancelled",
+     "latencyMs": 18907,
+     "endOffsetMs": -19367,
+     "startOffsetMs": -38274,
+     "inputTokens": null,
+     "outputTokens": null
+    }
+   ],
+   "statuses": {
+    "invalid-format": 1,
+    "cancelled": 1
+   },
+   "failureMode": "truncation-then-cancel",
+   "t2InputTokens": []
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-2",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 1,
+   "calls": [
+    {
+     "status": "success",
+     "latencyMs": 14328,
+     "endOffsetMs": 14661,
+     "startOffsetMs": 333,
+     "inputTokens": 1470,
+     "outputTokens": 1014
+    }
+   ],
+   "statuses": {
+    "success": 1
+   },
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1457
+   ]
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-3",
+   "writes": 2,
+   "proposals": 1,
+   "pairs": 0,
+   "calls": [],
+   "statuses": {},
+   "failureMode": "no-failure",
+   "t2InputTokens": [
+    1506
+   ]
+  }
+ ]
+}

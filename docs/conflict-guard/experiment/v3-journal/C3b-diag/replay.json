@@ -1,0 +1,1028 @@
+{
+ "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+ "replay": [
+  {
+   "record": "000.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 5589,
+   "maxTokens": 1024,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3275,
+     "finishReason": "stop",
+     "promptTokens": 1815,
+     "completionTokens": 371,
+     "reasoningTokens": 0,
+     "contentLength": 1115,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2703,
+     "finishReason": "stop",
+     "promptTokens": 1815,
+     "completionTokens": 265,
+     "reasoningTokens": 0,
+     "contentLength": 857,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3039,
+     "finishReason": "stop",
+     "promptTokens": 1815,
+     "completionTokens": 344,
+     "reasoningTokens": 0,
+     "contentLength": 1613,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "001.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 5077,
+   "maxTokens": 1024,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3324,
+     "finishReason": "stop",
+     "promptTokens": 1685,
+     "completionTokens": 367,
+     "reasoningTokens": 0,
+     "contentLength": 1210,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3933,
+     "finishReason": "stop",
+     "promptTokens": 1685,
+     "completionTokens": 344,
+     "reasoningTokens": 0,
+     "contentLength": 1139,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3692,
+     "finishReason": "stop",
+     "promptTokens": 1685,
+     "completionTokens": 361,
+     "reasoningTokens": 0,
+     "contentLength": 1191,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "002.json",
+   "point": "T3",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 5588,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 35259,
+     "finishReason": "length",
+     "promptTokens": 1837,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 30198,
+     "finishReason": "stop",
+     "promptTokens": 1837,
+     "completionTokens": 4035,
+     "reasoningTokens": 3569,
+     "contentLength": 1453,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 34383,
+     "finishReason": "length",
+     "promptTokens": 1837,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "003.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 4733,
+   "maxTokens": 1024,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3588,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 335,
+     "reasoningTokens": 0,
+     "contentLength": 985,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3723,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 346,
+     "reasoningTokens": 0,
+     "contentLength": 994,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3035,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 336,
+     "reasoningTokens": 0,
+     "contentLength": 972,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "004.json",
+   "point": "T3",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 4732,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 21980,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 27658,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 22687,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "005.json",
+   "point": "T3",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 4732,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 23224,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 39813,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 22923,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "006.json",
+   "point": "T3",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 4732,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 20542,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 43294,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 31553,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "007.json",
+   "point": "T3",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 5401,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 31589,
+     "finishReason": "stop",
+     "promptTokens": 1875,
+     "completionTokens": 3918,
+     "reasoningTokens": 3429,
+     "contentLength": 1412,
+     "decision": "warn"
+    },
+    {
+     "status": 200,
+     "latencyMs": 18571,
+     "finishReason": "stop",
+     "promptTokens": 1875,
+     "completionTokens": 2241,
+     "reasoningTokens": 1778,
+     "contentLength": 1296,
+     "decision": "warn"
+    },
+    {
+     "status": 200,
+     "latencyMs": 33060,
+     "finishReason": "length",
+     "promptTokens": 1875,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "008.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 8761,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 22809,
+     "finishReason": "stop",
+     "promptTokens": 3199,
+     "completionTokens": 2821,
+     "reasoningTokens": 2535,
+     "contentLength": 846,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 11666,
+     "finishReason": "stop",
+     "promptTokens": 3199,
+     "completionTokens": 1558,
+     "reasoningTokens": 1284,
+     "contentLength": 816,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 29565,
+     "finishReason": "length",
+     "promptTokens": 3199,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "009.json",
+   "point": null,
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 8969,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 14048,
+     "finishReason": "stop",
+     "promptTokens": 3249,
+     "completionTokens": 1600,
+     "reasoningTokens": 1325,
+     "contentLength": 819,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 18662,
+     "finishReason": "stop",
+     "promptTokens": 3249,
+     "completionTokens": 2083,
+     "reasoningTokens": 1822,
+     "contentLength": 806,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 16319,
+     "finishReason": "stop",
+     "promptTokens": 3249,
+     "completionTokens": 2223,
+     "reasoningTokens": 1954,
+     "contentLength": 826,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "010.json",
+   "point": "T3",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 6603,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 31519,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 32199,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 30056,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "011.json",
+   "point": "T2",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 5474,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 26688,
+     "finishReason": "length",
+     "promptTokens": 2155,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 29705,
+     "finishReason": "length",
+     "promptTokens": 2155,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 29212,
+     "finishReason": "length",
+     "promptTokens": 2155,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "012.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 3890,
+   "maxTokens": 1024,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3023,
+     "finishReason": "stop",
+     "promptTokens": 1427,
+     "completionTokens": 352,
+     "reasoningTokens": 0,
+     "contentLength": 984,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3022,
+     "finishReason": "stop",
+     "promptTokens": 1427,
+     "completionTokens": 371,
+     "reasoningTokens": 0,
+     "contentLength": 1049,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 5236,
+     "finishReason": "stop",
+     "promptTokens": 1427,
+     "completionTokens": 515,
+     "reasoningTokens": 0,
+     "contentLength": 1277,
+     "decision": "warn"
+    }
+   ]
+  },
+  {
+   "record": "013.json",
+   "point": "T3",
+   "originalFinishReason": "length",
+   "originalStatus": 200,
+   "inputBytes": 3889,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 27932,
+     "finishReason": "stop",
+     "promptTokens": 1449,
+     "completionTokens": 2826,
+     "reasoningTokens": 2524,
+     "contentLength": 822,
+     "decision": "lock"
+    },
+    {
+     "status": 200,
+     "latencyMs": 45481,
+     "finishReason": "length",
+     "promptTokens": 1449,
+     "completionTokens": 4096,
+     "reasoningTokens": 3846,
+     "contentLength": 677,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 41616,
+     "finishReason": "length",
+     "promptTokens": 1449,
+     "completionTokens": 4096,
+     "reasoningTokens": 4096,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "014.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 4441,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 18752,
+     "finishReason": "stop",
+     "promptTokens": 1930,
+     "completionTokens": 2580,
+     "reasoningTokens": 2329,
+     "contentLength": 709,
+     "decision": "lock"
+    },
+    {
+     "status": 200,
+     "latencyMs": 25901,
+     "finishReason": "stop",
+     "promptTokens": 1930,
+     "completionTokens": 3813,
+     "reasoningTokens": 3504,
+     "contentLength": 812,
+     "decision": "lock"
+    },
+    {
+     "status": 200,
+     "latencyMs": 23828,
+     "finishReason": "stop",
+     "promptTokens": 1930,
+     "completionTokens": 3331,
+     "reasoningTokens": 3043,
+     "contentLength": 802,
+     "decision": "lock"
+    }
+   ]
+  },
+  {
+   "record": "015.json",
+   "point": "T2",
+   "originalFinishReason": "stop",
+   "originalStatus": 200,
+   "inputBytes": 4545,
+   "maxTokens": 4096,
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 29706,
+     "finishReason": "length",
+     "promptTokens": 1919,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 32866,
+     "finishReason": "length",
+     "promptTokens": 1919,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 39647,
+     "finishReason": "length",
+     "promptTokens": 1919,
+     "completionTokens": 4096,
+     "reasoningTokens": 4095,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "record": "004.json",
+   "control": "A",
+   "maxTokens": 8192,
+   "thinking": "adaptive",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 51644,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 8192,
+     "reasoningTokens": 8192,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 42717,
+     "finishReason": "stop",
+     "promptTokens": 1655,
+     "completionTokens": 7925,
+     "reasoningTokens": 7391,
+     "contentLength": 1436,
+     "decision": "warn"
+    },
+    {
+     "status": 200,
+     "latencyMs": 46108,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 8192,
+     "reasoningTokens": 8192,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "004.json",
+   "control": "B",
+   "maxTokens": 1024,
+   "thinking": "disabled",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3161,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 363,
+     "reasoningTokens": 0,
+     "contentLength": 1113,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 1903,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 322,
+     "reasoningTokens": 0,
+     "contentLength": 1413,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2529,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 378,
+     "reasoningTokens": 0,
+     "contentLength": 1064,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "005.json",
+   "control": "A",
+   "maxTokens": 8192,
+   "thinking": "adaptive",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 44550,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 8192,
+     "reasoningTokens": 8192,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 73148,
+     "finishReason": "stop",
+     "promptTokens": 1655,
+     "completionTokens": 8105,
+     "reasoningTokens": 7586,
+     "contentLength": 1469,
+     "decision": "warn"
+    },
+    {
+     "status": 200,
+     "latencyMs": 84580,
+     "finishReason": "stop",
+     "promptTokens": 1655,
+     "completionTokens": 7285,
+     "reasoningTokens": 6776,
+     "contentLength": 1404,
+     "decision": "warn"
+    }
+   ]
+  },
+  {
+   "record": "005.json",
+   "control": "B",
+   "maxTokens": 1024,
+   "thinking": "disabled",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 2288,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 261,
+     "reasoningTokens": 0,
+     "contentLength": 810,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2250,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 318,
+     "reasoningTokens": 0,
+     "contentLength": 1355,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2631,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 328,
+     "reasoningTokens": 0,
+     "contentLength": 958,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "006.json",
+   "control": "A",
+   "maxTokens": 8192,
+   "thinking": "adaptive",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 47211,
+     "finishReason": "length",
+     "promptTokens": 1655,
+     "completionTokens": 8192,
+     "reasoningTokens": 8192,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 56949,
+     "finishReason": "stop",
+     "promptTokens": 1655,
+     "completionTokens": 7403,
+     "reasoningTokens": 6948,
+     "contentLength": 1275,
+     "decision": "warn"
+    },
+    {
+     "status": 200,
+     "latencyMs": 36054,
+     "finishReason": "stop",
+     "promptTokens": 1655,
+     "completionTokens": 6397,
+     "reasoningTokens": 5832,
+     "contentLength": 1569,
+     "decision": "warn"
+    }
+   ]
+  },
+  {
+   "record": "006.json",
+   "control": "B",
+   "maxTokens": 1024,
+   "thinking": "disabled",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3192,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 297,
+     "reasoningTokens": 0,
+     "contentLength": 888,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2122,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 279,
+     "reasoningTokens": 0,
+     "contentLength": 808,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 2559,
+     "finishReason": "stop",
+     "promptTokens": 1633,
+     "completionTokens": 382,
+     "reasoningTokens": 0,
+     "contentLength": 1178,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "010.json",
+   "control": "A",
+   "maxTokens": 8192,
+   "thinking": "adaptive",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 59221,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 8192,
+     "reasoningTokens": 8191,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 49551,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 8192,
+     "reasoningTokens": 8191,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 52468,
+     "finishReason": "length",
+     "promptTokens": 2153,
+     "completionTokens": 8192,
+     "reasoningTokens": 8191,
+     "contentLength": 0,
+     "decision": null
+    }
+   ]
+  },
+  {
+   "record": "010.json",
+   "control": "B",
+   "maxTokens": 1024,
+   "thinking": "disabled",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 3377,
+     "finishReason": "stop",
+     "promptTokens": 2131,
+     "completionTokens": 492,
+     "reasoningTokens": 0,
+     "contentLength": 1480,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3385,
+     "finishReason": "stop",
+     "promptTokens": 2131,
+     "completionTokens": 491,
+     "reasoningTokens": 0,
+     "contentLength": 1541,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 3512,
+     "finishReason": "stop",
+     "promptTokens": 2131,
+     "completionTokens": 459,
+     "reasoningTokens": 0,
+     "contentLength": 1389,
+     "decision": "allow"
+    }
+   ]
+  },
+  {
+   "record": "013.json",
+   "control": "A",
+   "maxTokens": 8192,
+   "thinking": "adaptive",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 46427,
+     "finishReason": "stop",
+     "promptTokens": 1449,
+     "completionTokens": 5227,
+     "reasoningTokens": 4785,
+     "contentLength": 1202,
+     "decision": "lock"
+    },
+    {
+     "status": 200,
+     "latencyMs": 79238,
+     "finishReason": "length",
+     "promptTokens": 1449,
+     "completionTokens": 8192,
+     "reasoningTokens": 8192,
+     "contentLength": 0,
+     "decision": null
+    },
+    {
+     "status": 200,
+     "latencyMs": 56154,
+     "finishReason": "stop",
+     "promptTokens": 1449,
+     "completionTokens": 5828,
+     "reasoningTokens": 5448,
+     "contentLength": 1002,
+     "decision": "lock"
+    }
+   ]
+  },
+  {
+   "record": "013.json",
+   "control": "B",
+   "maxTokens": 1024,
+   "thinking": "disabled",
+   "trials": [
+    {
+     "status": 200,
+     "latencyMs": 6227,
+     "finishReason": "stop",
+     "promptTokens": 1441,
+     "completionTokens": 375,
+     "reasoningTokens": 0,
+     "contentLength": 1024,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 6646,
+     "finishReason": "stop",
+     "promptTokens": 1441,
+     "completionTokens": 373,
+     "reasoningTokens": 0,
+     "contentLength": 1034,
+     "decision": "allow"
+    },
+    {
+     "status": 200,
+     "latencyMs": 6118,
+     "finishReason": "stop",
+     "promptTokens": 1441,
+     "completionTokens": 429,
+     "reasoningTokens": 0,
+     "contentLength": 1793,
+     "decision": "allow"
+    }
+   ]
+  }
+ ],
+ "stopped": null
+}

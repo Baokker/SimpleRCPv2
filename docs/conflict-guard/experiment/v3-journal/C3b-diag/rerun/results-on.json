@@ -1,0 +1,239 @@
+[
+  {
+    "name": "human-agent-capacity-field-P5-on-owner-1",
+    "taskId": "human-agent-capacity-field",
+    "ownership": "cross",
+    "round": 1,
+    "success": false,
+    "statuses": [
+      "completed"
+    ],
+    "rejected": [
+      1
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "f6cd077c-db8a-4816-9b53-38e8b20e339d",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 2,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "same-owner-budget-field-P5-on-owner-1",
+    "taskId": "same-owner-budget-field",
+    "ownership": "same",
+    "round": 1,
+    "success": true,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "0f480652-7156-4ab3-9f5b-6350afecaf53",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 2,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  },
+  {
+    "name": "cross-owner-quote-rename-P5-on-owner-1",
+    "taskId": "cross-owner-quote-rename",
+    "ownership": "cross",
+    "round": 1,
+    "success": false,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "4c52a568-19ba-46eb-89a9-4539533cd1a3",
+          "interruptions": 2,
+          "perHour": 2,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 2,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "b8e32133-bd57-4ae4-a856-73d4a1aac650",
+          "interruptions": 2,
+          "perHour": 2,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 2,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 2,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 28696
+    }
+  },
+  {
+    "name": "cross-owner-delay-seconds-P5-on-owner-1",
+    "taskId": "cross-owner-delay-seconds",
+    "ownership": "cross",
+    "round": 1,
+    "success": false,
+    "statuses": [
+      "completed",
+      "cancelled"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "77e69674-645b-4793-87ae-fa1a095731b1",
+          "interruptions": 2,
+          "perHour": 2,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 2,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "b4d81cde-23e5-4678-a3fb-bfcd082f8aa5",
+          "interruptions": 2,
+          "perHour": 2,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 2,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 1,
+        "yielded": 1,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 29708
+    }
+  },
+  {
+    "name": "cross-owner-tax-cents-P5-on-owner-1",
+    "taskId": "cross-owner-tax-cents",
+    "ownership": "cross",
+    "round": 1,
+    "success": false,
+    "statuses": [
+      "cancelled",
+      "completed"
+    ],
+    "rejected": [
+      3,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "0b255488-3872-452d-ac13-7c6ad90ec308",
+          "interruptions": 5,
+          "perHour": 5,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 5,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "fa6092b9-0e10-4e8d-bd02-bbeced88b07f",
+          "interruptions": 5,
+          "perHour": 5,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 5,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 5,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 42280
+    }
+  }
+]
