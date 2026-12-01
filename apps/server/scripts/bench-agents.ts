@@ -16,12 +16,13 @@ import { attachRealtimeServer } from "../src/realtime.js";
 import { redactSensitive } from "../src/agent/traceStore.js";
 import type { AgentRun } from "@simplercp/shared";
 import { createExperimentBudget, createRehearsalBudget } from "../../../packages/conflict-guard/scripts/experiment-budget.ts";
+import { createJournalBudget } from "../../../packages/conflict-guard/scripts/journal-budget.ts";
 import { createAgentBenchmarkProxy } from "./agent-benchmark-proxy.ts";
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 dotenv.config({ path: path.join(repository, ".env") });
-const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" } } });
-if (!["P0", "P3", "P5"].includes(values.policy!) || !["E3", "X5", "X6"].includes(values.experiment!) || !["owner", "all-human", "all-auto"].includes(values.arbitration!)) throw new Error("实验策略、编号或仲裁模式无效");
+const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" }, "budget-scope": { type: "string" } } });
+if (!["P0", "P2-agent", "P3", "P5"].includes(values.policy!) || !["E3", "X5", "X6"].includes(values.experiment!) || !["owner", "all-human", "all-auto"].includes(values.arbitration!)) throw new Error("实验策略、编号或仲裁模式无效");
 if (!["on", "off"].includes(values.injection!) || !["accept", "yield"].includes(values["card-action"]!)) throw new Error("Invalid benchmark configuration");
 const repeat = Number(values.repeat); if (!Number.isInteger(repeat) || repeat < 1) throw new Error("repeat must be a positive integer");
 const dataset = values.dataset === "d3" ? path.join(repository, "packages/conflict-guard/bench/datasets/d3-v0") : path.resolve(values.dataset!);
@@ -33,7 +34,7 @@ if (!selected.length) throw new Error("No tasks selected");
 if (values.tasks && selected.length !== new Set(values.tasks.split(",")).size) throw new Error("部分任务编号不存在");
 const agentRunsPerRound = selected.reduce((sum, task) => sum + (task.humanSide ? 1 : 2), 0);
 if (values.plan) { console.log(JSON.stringify({ experiment: values.experiment, policy: values.policy, injection: values.injection, arbitration: values.arbitration, tasks: selected.length, repeat, agentBaseRuns: agentRunsPerRound * repeat, executed: false })); process.exit(0); }
-const budget = values.rehearsal ? await createRehearsalBudget(values.rehearsal) : await createExperimentBudget(values.experiment!);
+const budget = values.rehearsal ? await createRehearsalBudget(values.rehearsal) : values["budget-scope"] ? await createJournalBudget(values["budget-scope"]) : await createExperimentBudget(values.experiment!);
 const evidence = values.out ? path.resolve(values.out) : path.join(repository, `docs/conflict-guard/experiment/${values.experiment}/${values.policy}/${values.injection}`);
 await fs.mkdir(evidence, { recursive: true });
 const temporaryRoot = path.join(repository, ".test-workspaces"); await fs.mkdir(temporaryRoot, { recursive: true });
@@ -45,7 +46,7 @@ const portAddress = portServer.address();
 if (!portAddress || typeof portAddress === "string") throw new Error("OpenCode 端口分配失败");
 const openCodePort = portAddress.port;
 await new Promise<void>((resolve) => portServer.close(() => resolve()));
-const config = loadConfig({ ...process.env, SIMPLERCP_AGENT_PROVIDER: "minimax", CONFLICT_GUARD: ({ P0: "off", P3: "rules", P5: "full" } as Record<string, string>)[values.policy!]!, CONFLICT_GUARD_ARBITRATION: values.arbitration!, CONFLICT_GUARD_INTENT_INJECTION: values.injection!, SIMPLERCP_DATA_DIR: root, SIMPLERCP_TERMINAL_ENABLED: "false", SIMPLERCP_OPENCODE_PORT: String(openCodePort), SIMPLERCP_AGENT_RUN_TIMEOUT_MS: "240000", SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS: "3" }, repository);
+const config = loadConfig({ ...process.env, SIMPLERCP_AGENT_PROVIDER: "minimax", CONFLICT_GUARD: ({ P0: "off", "P2-agent": "full", P3: "rules", P5: "full" } as Record<string, string>)[values.policy!]!, CONFLICT_GUARD_STATIC_DAL: values.policy === "P2-agent" ? "true" : "false", CONFLICT_GUARD_ARBITRATION: values.arbitration!, CONFLICT_GUARD_INTENT_INJECTION: values.injection!, SIMPLERCP_DATA_DIR: root, SIMPLERCP_TERMINAL_ENABLED: "false", SIMPLERCP_OPENCODE_PORT: String(openCodePort), SIMPLERCP_AGENT_RUN_TIMEOUT_MS: "240000", SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS: "3" }, repository);
 const runtimeConfig = JSON.parse(await fs.readFile(values.config ? path.resolve(values.config) : path.join(repository, "docs/conflict-guard/experiment/runtime-config.json"), "utf8"));
 for (const field of ["idleMs", "cursorLeaveLines", "maxBatchDurationMs", "activeIdleMs", "cursorDebounceMs", "bodyUnrelatedMaxAdjacentLines", "judgementFrameMs", "maxJudgementsPerFrame"] as const) if (runtimeConfig[field] !== undefined) config.conflictGuard![field] = runtimeConfig[field];
 if (config.conflictGuard?.adjudication) {
@@ -129,7 +130,10 @@ async function execute(task: TaskPair, round: number) {
       handled.add(card.id);
     }
     latest = await Promise.all(runs.map((run) => app.locals.agentRuns.getRun(project.id, run.id)));
-    if (latest.every((run) => ["completed", "failed", "cancelled"].includes(run.status)) && await Promise.race([humanInjection.then(() => true), new Promise(() => false)])) break;
+    // Agent 运行状态先变为 completed，T3 结束复审随后才打开属主卡片；只按状态退出会让卡片
+    // 一直等到 300 秒超时。这里要求 T3 已经执行完（成功或报错）再退出，期间继续处理卡片。
+    const settled = (run: AgentRun) => ["completed", "failed", "cancelled"].includes(run.status) && (run.status !== "completed" || !run.conflictGuard || run.conflictGuard.t3Executed === true || run.conflictGuard.t3Error !== undefined);
+    if (latest.every(settled) && await Promise.race([humanInjection.then(() => true), new Promise(() => false)])) break;
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
   for (const run of latest.filter((run) => ["queued", "running"].includes(run.status))) await app.locals.agentRuns.cancelRun(project.id, run.id, run.memberId);
