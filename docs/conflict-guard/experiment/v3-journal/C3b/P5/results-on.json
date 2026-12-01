@@ -1,0 +1,55 @@
+[
+  {
+    "name": "cross-owner-tax-cents-P5-on-owner-3",
+    "taskId": "cross-owner-tax-cents",
+    "ownership": "cross",
+    "round": 3,
+    "success": false,
+    "statuses": [
+      "cancelled",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "6fe2e8b6-3279-47a9-ae5b-f014bd0c6517",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "952e61d9-77ed-4c8d-9aa7-2f37905a73cc",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 1,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 15342
+    }
+  }
+]

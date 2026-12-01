@@ -196,3 +196,9 @@ pnpm --filter @simplercp/server test           # 55 个文件通过、2 个跳�
 - `60364d00 fix(conflict-guard): serialise journal budget writes across processes`
 - `e4124cb9 chore(server): allow resuming a benchmark from a later round`
 - 结果与报告：本目录的提交
+
+## 后续：C3b 的重跑
+
+C3 的五个条件来自不同批次，且 P0、P5 用的是修正驱动之前的 v2 运行；C3 结束时又删除了 P2-agent、P3 的工作区，无法用同一规则复核 P5 的冲突来源。后续实验 [C3b](../C3b/REPORT.md) 在修正后的驱动上重跑了 P0 与 P5（各 9 场景 × 3 轮），并新增 P3-full（本地规则判定 + 完整干预），用同一个判定脚本给出五个条件的两种口径与冲突来源。
+
+要点：P3-full 22/27 通过、0 次不一致，P5 9/27、8 次不一致，P2-agent 7/27、10 次不一致；P5 的 8 次不一致全部是 Agent 已写出新契约、又被拒绝或 T3 撤回后恢复的旧写法，P0 的 8 次里 7 次是 Agent 直接按旧契约写。本次 P5 的判定调用退化明显（86 次里 51 次非成功），P5 的绝对数字不宜与本文的 v2 结果直接比较；引用跨条件比较时请使用 C3b 的表。

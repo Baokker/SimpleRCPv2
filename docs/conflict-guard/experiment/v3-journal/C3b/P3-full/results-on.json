@@ -1,0 +1,161 @@
+[
+  {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-1",
+    "taskId": "cross-owner-tax-cents",
+    "ownership": "cross",
+    "round": 1,
+    "success": true,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "d78ab6d1-3362-461f-a1a5-db0de0335df6",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 0,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "ef167249-9a34-41eb-a718-26d976bc4c18",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 1,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 177
+    }
+  },
+  {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-2",
+    "taskId": "cross-owner-tax-cents",
+    "ownership": "cross",
+    "round": 2,
+    "success": false,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "0a2f137f-d0cc-48d8-81c0-913c0670afd7",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 2,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "a46ab169-e5b8-4aab-bcff-0b6ea3d57773",
+          "interruptions": 1,
+          "perHour": 1,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 1,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 1,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 92
+    }
+  },
+  {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-3",
+    "taskId": "cross-owner-tax-cents",
+    "ownership": "cross",
+    "round": 3,
+    "success": false,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "rejected": [
+      0,
+      0
+    ],
+    "interruptions": {
+      "members": [
+        {
+          "memberId": "0252670d-5193-47df-aa5e-f426a4413ca5",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 2,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        },
+        {
+          "memberId": "a17d4b5b-19c6-41e6-ab27-30cabb4786cb",
+          "interruptions": 0,
+          "perHour": 0,
+          "light": 1,
+          "byKind": {
+            "human-human": 0,
+            "human-agent": 0,
+            "agent-agent-same-owner": 0,
+            "agent-agent-cross-owner": 0,
+            "agent-system": 0
+          }
+        }
+      ],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    }
+  }
+]

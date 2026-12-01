@@ -1,0 +1,1 @@
+pnpm --filter @simplercp/server bench:agents --experiment E3 --policy P5 --injection on --repeat 3 --start-round 3 --arbitration owner --budget-scope v3-c3b --config ../../docs/conflict-guard/experiment/v2/E3-agent/runtime-config.json --scenarios ../../.test-workspaces/v3-c3b/scenario-cross-owner-tax-cents.json --out ../../docs/conflict-guard/experiment/v3-journal/C3b/P5
