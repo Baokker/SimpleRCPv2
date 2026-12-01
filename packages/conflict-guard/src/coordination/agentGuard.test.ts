@@ -37,6 +37,27 @@ it("uses the product signature rule and state machine for an Agent proposal agai
   expect(result.records).toMatchObject([{ status: "judged", verdict: { ruleId: "call-signature-incompatible", decision: "lock" } }]);
 });
 
+it("静态依赖判定把所有候选对判为拦截，默认关闭", async () => {
+  const before = "export function price(value: number) { return value; }\n";
+  const after = "export function price(value: number) { return value * 2; }\n";
+  const consumer = 'import { price } from "./pricing";\nexport function total() { return price(10); }\n';
+  const libs = await replayLibraries();
+  const evaluate = (staticDal: boolean) => evaluateAgentChanges({
+    actor: { kind: "agent", runId: "run-static", ownerId: "bob" },
+    proposals: [{ file: "cart.ts", before: consumer, after: consumer.replace("price(10)", "price(20)") }],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before, after }, 1)]]) }],
+    files: new MemoryFileProvider({ "pricing.ts": after, "cart.ts": consumer }, libs),
+    now: () => 2, signal: new AbortController().signal, staticDal
+  });
+  const local = await evaluate(false);
+  expect(local.decision).not.toBe("lock");
+  expect(local.records[0]!.verdict?.ruleId).not.toBe("p2-static-dal");
+  const locked = await evaluate(true);
+  expect(locked.decision).toBe("lock");
+  expect(locked.records).toHaveLength(1);
+  expect(locked.records[0]!.verdict).toMatchObject({ zone: "black", decision: "lock", ruleId: "p2-static-dal" });
+});
+
 for (const signatureChanged of [false, true]) it(`符号簇保留全部灰区输入，任一签名不兼容控制整簇：${signatureChanged}`, async () => {
   const before = "export function price(value: number) { return value; }\nexport function discount(value: number) { return price(value); }\n";
   const after = before.replace("return value;", "return value * 2;").replace("return price(value);", "return price(value) - 1;").replace("discount(value: number)", signatureChanged ? "discount(value: number, currency: string)" : "discount(value: number)");

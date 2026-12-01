@@ -16,6 +16,10 @@ import { createPairCoordinator, type PairEvent, type PairRecord } from "./pairSt
 
 export interface AgentTextProposal { file: string; before: string; after: string; deleted?: boolean; existedBefore?: boolean }
 
+// 实验条件 P2-agent：只看候选对是否存在，不看修改内容，等价于依赖锁定式判定（P2）。
+// 只在实验配置显式打开时使用，默认关闭。
+export const staticDalVerdict = (): ZoneVerdict => ({ zone: "black", decision: "lock", ruleId: "p2-static-dal", summary: guardText("依赖关系位于两跳范围内。", "The dependency lies within two hops."), evidence: [], contractChanged: { left: false, right: false } });
+
 export function agentInputRevision(proposals: AgentTextProposal[], active: ActiveChangeSet[], current: (file: string) => string) {
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   const actorKey = (actor: ActorRef) => actor.kind === "human" ? `human:${actor.memberId}` : actor.kind === "agent" ? `agent:${actor.runId}` : actor.kind;
@@ -69,6 +73,7 @@ export async function evaluateAgentChanges(options: {
   active: ActiveChangeSet[];
   files: SemanticFileProvider;
   mergeShared?: boolean;
+  staticDal?: boolean;
   bodyUnrelatedMaxAdjacentLines?: number;
   currentView?: boolean;
   changedSymbols?: ReadonlyMap<string, ReadonlySet<string>>;
@@ -114,9 +119,10 @@ export async function evaluateAgentChanges(options: {
     let finish!: () => void;
     const done = new Promise<void>((resolve) => { finish = resolve; });
     const coordinator = createPairCoordinator({ now: options.now, resultCache: options.resultCache, classify: (candidate) => {
+      if (options.staticDal) return staticDalVerdict();
       try { return classify(inputFor(candidate)); }
       catch (error) { options.onError?.(error); return unavailable; }
-    }, ...(options.adjudicate ? { adjudicate(selected, local, signal, complete) {
+    }, ...(options.adjudicate && !options.staticDal ? { adjudicate(selected, local, signal, complete) {
       input = inputFor(selected);
       const combined = AbortSignal.any([signal, options.signal]);
       const abort = () => complete(unavailable);

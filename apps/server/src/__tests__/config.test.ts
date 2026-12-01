@@ -32,6 +32,7 @@ describe("server config", () => {
       sensitiveValues: [],
       conflictGuard: {
         mode: "off",
+        staticDal: false,
         arbitration: "owner",
         intentInjection: true,
         idleMs: 1_500,
@@ -81,6 +82,7 @@ describe("server config", () => {
       sensitiveValues: ["configured-key"],
       conflictGuard: {
         mode: "off",
+        staticDal: false,
         arbitration: "owner",
         intentInjection: true,
         idleMs: 1_500,
@@ -115,6 +117,12 @@ describe("server config", () => {
     expect(() => loadConfig({ CONFLICT_GUARD: "invalid" })).toThrow(
       "CONFLICT_GUARD must be off, observe, rules, or full"
     );
+  });
+
+  it("静态依赖判定默认关闭，只由实验配置显式打开", () => {
+    expect(loadConfig({}).conflictGuard?.staticDal).toBe(false);
+    expect(loadConfig({ CONFLICT_GUARD: "full", CONFLICT_GUARD_STATIC_DAL: "true" }).conflictGuard?.staticDal).toBe(true);
+    expect(() => loadConfig({ CONFLICT_GUARD_STATIC_DAL: "yes" })).toThrow("CONFLICT_GUARD_STATIC_DAL must be true or false");
   });
 
   it("读取相邻行参数并拒绝无效数值", () => {

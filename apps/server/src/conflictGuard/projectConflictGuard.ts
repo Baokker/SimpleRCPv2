@@ -45,6 +45,7 @@ const YRuntime = require("yjs") as typeof import("yjs");
 
 export interface ProjectConflictGuardConfig {
   mode: "off" | "observe" | "rules" | "full";
+  staticDal?: boolean;
   idleMs: number;
   cursorLeaveLines: number;
   maxBatchDurationMs: number;
@@ -222,7 +223,7 @@ export function createProjectConflictGuard(options: {
 
   const agentAdjudication = options.config.mode === "full" && options.config.adjudication ? Object.fromEntries((["T2", "T3"] as const).map((point) => [point, createServerAdjudication({ ...options.config.adjudication!, settings: { ...adjudicationSettings, strategy: "G4", point, reasoning: point === "T2" ? adjudicationSettings.t2Reasoning ?? false : adjudicationSettings.t3Reasoning ?? false, hardDeadlineMs: point === "T2" ? 30000 : 60000 } }, clock, options.sensitiveValues ?? [], (call) => { void appendTrace({ type: "provider_call", ...call }); }, (subscription) => { void appendTrace({ type: "provider_subscription", ...subscription }); })])) as Record<"T2" | "T3", ReturnType<typeof createServerAdjudication>> : undefined;
   const agentGuard = createProjectAgentGuard({
-    mode: options.config.mode, tracker, clock, files: semanticFiles, bodyUnrelatedMaxAdjacentLines: options.config.bodyUnrelatedMaxAdjacentLines,
+    mode: options.config.mode, staticDal: options.config.staticDal, tracker, clock, files: semanticFiles, bodyUnrelatedMaxAdjacentLines: options.config.bodyUnrelatedMaxAdjacentLines,
     beforePair(signal) {
       signal.throwIfAborted();
       return new Promise<void>((resolve, reject) => {

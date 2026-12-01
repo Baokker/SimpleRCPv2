@@ -112,6 +112,7 @@ export function loadConfig(
     sensitiveValues: Object.entries(env).filter(([name, value]) => /(?:KEY|TOKEN|SECRET)(?:_|$)/i.test(name) && value).map(([, value]) => value!),
     conflictGuard: {
       mode: conflictGuardMode as ProjectConflictGuardConfig["mode"],
+      staticDal: readBoolean(env.CONFLICT_GUARD_STATIC_DAL, "CONFLICT_GUARD_STATIC_DAL", false),
       idleMs: 1_500,
       cursorLeaveLines: 3,
       maxBatchDurationMs: 5_000,

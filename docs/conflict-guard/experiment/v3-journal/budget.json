@@ -20,6 +20,15 @@
    "agentExecutionsIncludingFollowups": 0,
    "agentHttpRequests": 0,
    "usd": 20
+  },
+  "v3-c3": {
+   "description": "Agent 场景判定方式消融：P2-agent 与 P3 各 3 轮，9 个场景；Agent 为 MiniMax-M3，P2-agent 的判定不调用模型",
+   "fast": 60,
+   "deep": 200,
+   "agentBaseRuns": 150,
+   "agentExecutionsIncludingFollowups": 150,
+   "agentHttpRequests": 30000,
+   "usd": 8
   }
  }
 }
