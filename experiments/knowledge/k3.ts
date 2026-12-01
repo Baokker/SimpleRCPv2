@@ -248,9 +248,11 @@ export async function runK3(data: Dataset, config: ExperimentConfig, store: RunS
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (isQuotaFailure(message)) throw error;
-      await writeJson(path.join(raw, "failure.json"), {at: new Date().toISOString(), key, message});
-      await store.append({key, completed: true, failed: true, runStatus: "failed", task: task.id, repository: task.repository, taskKind: task.kind, condition, repetition, error: message, functional: false, trapAvoided: false, jointSuccess: false, pipelineMs: 0});
-      console.log(JSON.stringify({key, failed: true, message: message.slice(0, 200)}));
+      const infra = /fetch failed|ECONNRESET|socket hang up|network/i.test(message);
+      const timedOut = /timeout|aborted due to timeout/i.test(message);
+      await writeJson(path.join(raw, "failure.json"), {at: new Date().toISOString(), key, message, infra, timedOut});
+      await store.append({key, completed: !infra, infraAborted: infra, failed: !infra && !timedOut, runStatus: infra ? "infra-aborted" : timedOut ? "timeout" : "failed", timeout: timedOut, timeoutFinal: false, task: task.id, repository: task.repository, taskKind: task.kind, condition, repetition, error: message, functional: false, trapAvoided: false, jointSuccess: false, pipelineMs: 0});
+      console.log(JSON.stringify({key, infraAborted: infra, timeout: timedOut, failed: !infra && !timedOut, message: message.slice(0, 200)}));
     }
   }, error => client.stop(error));
 }

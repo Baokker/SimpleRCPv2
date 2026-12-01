@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-30T08:35:09.579Z",
+  "updatedAt": "2026-12-01T04:10:50.068Z",
   "stages": {
     "stage-a": {
-      "completed": 178,
+      "completed": 284,
       "resultsFile": "formal/stage-a/results.jsonl",
       "infraAborted": [
-        "R2-T04-C1-NT500-3",
-        "R2-T04-C2-NT500-3"
+        "R2-T08-C2-2",
+        "R2-T08-C1-2"
       ]
     },
     "stage-b": {
@@ -26,72 +26,72 @@
       "condition": "C1",
       "scale": 500,
       "kind": "trap",
-      "completed": 36,
+      "completed": 46,
       "planned": 48,
-      "remaining": 12
+      "remaining": 2
     },
     "C2@500": {
       "stage": "stage-a",
       "condition": "C2",
       "scale": 500,
       "kind": "trap",
-      "completed": 36,
+      "completed": 46,
       "planned": 48,
-      "remaining": 12
+      "remaining": 2
     },
     "C1s@500": {
       "stage": "stage-a",
       "condition": "C1s",
       "scale": 500,
       "kind": "trap",
-      "completed": 36,
+      "completed": 46,
       "planned": 48,
-      "remaining": 12
+      "remaining": 2
     },
     "C1-NT@500": {
       "stage": "stage-a",
       "condition": "C1-NT500",
       "scale": 500,
       "kind": "trap",
-      "completed": 35,
+      "completed": 46,
       "planned": 48,
-      "remaining": 13
+      "remaining": 2
     },
     "C2-NT@500": {
       "stage": "stage-a",
       "condition": "C2-NT500",
       "scale": 500,
       "kind": "trap",
-      "completed": 35,
+      "completed": 46,
       "planned": 48,
-      "remaining": 13
+      "remaining": 2
     },
     "C1@500-control": {
       "stage": "stage-a",
       "condition": "C1",
       "scale": 500,
       "kind": "control",
-      "completed": 0,
+      "completed": 18,
       "planned": 18,
-      "remaining": 18
+      "remaining": 0
     },
     "C2@500-control": {
       "stage": "stage-a",
       "condition": "C2",
       "scale": 500,
       "kind": "control",
-      "completed": 0,
+      "completed": 18,
       "planned": 18,
-      "remaining": 18
+      "remaining": 0
     },
     "C1s@500-control": {
       "stage": "stage-a",
       "condition": "C1s",
       "scale": 500,
       "kind": "control",
-      "completed": 0,
+      "completed": 18,
       "planned": 18,
-      "remaining": 18
+      "remaining": 0
     },
     "C1@40": {
       "stage": "stage-b",
@@ -176,7 +176,7 @@
     }
   },
   "totals": {
-    "completed": 178,
+    "completed": 284,
     "planned": 636
   },
   "quotaAborted": [
