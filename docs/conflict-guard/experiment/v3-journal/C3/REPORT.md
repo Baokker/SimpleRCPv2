@@ -156,7 +156,7 @@ P3 使用 `rules` 模式，不创建灰区研判运行时；意图复核只在 `
 
 `v3-c3` 用量（含两次试跑）：fast 0、deep 21、agentBaseRuns 100、agentExecutionsIncludingFollowups 111、agentHttpRequests 1220、USD 3.26；上限 60/200/150/150/30000/8。
 
-磁盘：worktree 内 `node_modules` 606 MB；结果目录 `v3-journal/C3` 36 MB（逐次运行 JSON 与守卫轨迹，与 v2 的 E3-agent 15 MB、E3-agent-b3 24 MB 同类）；`.test-workspaces/v3-c3` 1.1 MB；7 个 `stage8-agents-*` 临时工作区在分析完成后删除。运行前可用空间 21 GB，结束时 17 GB。
+磁盘：worktree 内 `node_modules` 606 MB（`pnpm install --frozen-lockfile` 安装，未复用其他 worktree）；结果目录 `v3-journal/C3` 36 MB（逐次运行 JSON 与守卫轨迹，与 v2 的 E3-agent 15 MB、E3-agent-b3 24 MB 同类）；临时工作区 42 MB（7 个 `stage8-agents-*` 与试跑目录）在分析完成后删除，`.test-workspaces` 剩余 212 KB。整个 worktree 约 1 GB。
 
 ## 产物与复算
 
