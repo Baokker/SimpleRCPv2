@@ -5,7 +5,10 @@
 | 编号 | 内容 | 状态 |
 |---|---|---|
 | C2 | RQ1 主实验的重复运行（三轮缓存回放，不调用模型） | 完成，见 [C2/REPORT.md](C2/REPORT.md) |
-| C3 | Agent 场景中判定方式的消融 | 未开始 |
+| C3 | Agent 场景中判定方式的消融（P2-agent、P3） | 完成，见 [C3/REPORT.md](C3/REPORT.md) |
+| C3b | 五条件同驱动对照（重跑 P0、P5，新增 P3-full） | 完成，见 [C3b/REPORT.md](C3b/REPORT.md) |
+| C3b-diag | P5 深判在 T3 截断与取消的成因诊断 | 完成，见 [C3b-diag/REPORT.md](C3b-diag/REPORT.md) |
+| C3c | 修正 T3 兜底后重跑 P5 | 完成，见 [C3c/REPORT.md](C3c/REPORT.md) |
 | C4 | 替换 fast judge 重做 RQ2 | 未开始 |
 | C5 | 语义型的人与 Agent 场景 | 未开始 |
 
