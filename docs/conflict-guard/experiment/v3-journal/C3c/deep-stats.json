@@ -1,0 +1,40 @@
+{
+ "calls": {
+  "T2/invalid-format": 2,
+  "T2/success": 33,
+  "T2/timeout": 1,
+  "T3/cancelled": 28,
+  "T3/invalid-format": 25,
+  "T3/success": 4
+ },
+ "fallbacks": {
+  "T3/warn": 69
+ },
+ "reasons": {
+  "budget-expired": 39,
+  "cancelled": 28,
+  "degraded": 2
+ },
+ "t3Windows": {
+  "2": 18,
+  "1": 4,
+  "4": 2,
+  "3": 3
+ },
+ "t3FirstStatus": {
+  "invalid-format": 21,
+  "cancelled": 4,
+  "success": 2
+ },
+ "t3FirstTruncatedThenCancelled": 20,
+ "records": {
+  "adaptive/4096/length": 25,
+  "adaptive/4096/stop": 6,
+  "disabled/1024/stop": 33
+ },
+ "recordCompletionMedian": {
+  "disabled/1024/stop": 359,
+  "adaptive/4096/length": 4096,
+  "adaptive/4096/stop": 2979.5
+ }
+}

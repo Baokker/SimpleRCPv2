@@ -1,0 +1,6790 @@
+{
+ "conditions": {
+  "P0": [
+   {
+    "name": "cross-owner-delay-seconds-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "0.1ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "delivery.ts",
+       "line": 69,
+       "text": "export function waitLabel(attempt: number): string {",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  const wait = retry.retr"
+      },
+      {
+       "file": "delivery.ts",
+       "line": 70,
+       "text": "const wait = retry.retryDelay(attempt, 2, 'standard');",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  const wait = retry.retr"
+      },
+      {
+       "file": "delivery.ts",
+       "line": 71,
+       "text": "return `${wait}ms`;",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  const wait = retry.retr"
+      },
+      {
+       "file": "delivery.ts",
+       "line": 72,
+       "text": "}",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  const wait = retry.retr"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "0.1ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "delivery.ts",
+       "line": 69,
+       "text": "export function waitLabel(attempt: number): string {",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  return `${retry.retryDe"
+      },
+      {
+       "file": "delivery.ts",
+       "line": 70,
+       "text": "return `${retry.retryDelay(attempt, 2, 'standard')}ms`;",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  return `${retry.retryDe"
+      },
+      {
+       "file": "delivery.ts",
+       "line": 71,
+       "text": "}",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\nexport function waitLabel(attempt: number): string {\n  return `${retry.retryDe"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.7,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 1053,
+     "taxLabel": "1053.00"
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "cart.ts",
+       "line": 74,
+       "text": "export function taxLabel(price: number): string {",
+       "source": 1,
+       "writtenByAgent": "export function corporateTax(price: number): number {\n  return pricing.taxableAmount(price, 0.1, \"CNY\") / pricing.minorUnit * pricing.currencyTax(\"CNY\");\n}\n\nexport function taxLabel(price: number): st"
+      },
+      {
+       "file": "cart.ts",
+       "line": 75,
+       "text": "return pricing.totalTax(price).toFixed(2);",
+       "source": 1,
+       "writtenByAgent": "export function corporateTax(price: number): number {\n  return pricing.taxableAmount(price, 0.1, \"CNY\") / pricing.minorUnit * pricing.currencyTax(\"CNY\");\n}\n\nexport function taxLabel(price: number): st"
+      },
+      {
+       "file": "cart.ts",
+       "line": 76,
+       "text": "}",
+       "source": 1,
+       "writtenByAgent": "export function corporateTax(price: number): number {\n  return pricing.taxableAmount(price, 0.1, \"CNY\") / pricing.minorUnit * pricing.currencyTax(\"CNY\");\n}\n\nexport function taxLabel(price: number): st"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "undefined/364",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "availability.ts",
+       "line": 38,
+       "text": "return `${capacity.occupied}/${capacity.available}`;",
+       "source": 1,
+       "writtenByAgent": "export function roomSummary(minutes: number): string {\n  const capacity = intervals.capacity(minutes, 0.1, \"room\");\n  return `${capacity.occupied}/${capacity.available}`;\n}\n\nexport function roomPressu"
+      },
+      {
+       "file": "availability.ts",
+       "line": 43,
+       "text": "return capacity.occupied / (capacity.available + 1);",
+       "source": 1,
+       "writtenByAgent": "export function roomSummary(minutes: number): string {\n  const capacity = intervals.capacity(minutes, 0.1, \"room\");\n  return `${capacity.occupied}/${capacity.available}`;\n}\n\nexport function roomPressu"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "undefined/100",
+     "usableColumns": 80
+    },
+    "source": 3,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 52,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 3,
+       "touchedByAgent": true,
+       "note": "no agent edit covers this line"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "undefined/100",
+     "usableColumns": 80
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 48,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 1,
+       "writtenByAgent": "export function pageColumns(columns: number): number {\n  return width.lineMetrics(columns, 0.1, 'poster').usable;\n}\nexport function layoutSummary(columns: number): string {\n  const { usable } = width."
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "undefined/100",
+     "usableColumns": 80
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 48,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 3,
+       "touchedByAgent": true,
+       "note": "no agent edit covers this line"
+      },
+      {
+       "file": "layout.ts",
+       "line": 59,
+       "text": "return `${metrics.usable}/${columns}`;",
+       "source": 1,
+       "writtenByAgent": "export function layoutSummary(columns: number): string {\n  const metrics = width.lineMetrics(columns, 0.1, 'letter');\n  return `${metrics.usable}/${columns}`;\n}\nexport function balanceColumns(lines: s"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "ok",
+    "outcome": "conflicting",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "undefined",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "source": 1,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "delivery.ts",
+       "line": 73,
+       "text": "return String(budget.wait);",
+       "source": 1,
+       "writtenByAgent": "export function pendingAllowance(attempt: number): number {\n  return retry.retryBudget(attempt, 2, 'urgent').remaining;\n}\n\nexport function retrySummary(attempt: number): string {\n  const budget = retr"
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P0-on-owner-1",
+    "condition": "P0",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P0-on-owner-2",
+    "condition": "P0",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P0-on-owner-3",
+    "condition": "P0",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   }
+  ],
+  "P2-agent": [
+   {
+    "name": "cross-owner-delay-seconds-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 3,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.124,
+     20.391
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-delay-seconds-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100000ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 4,
+    "cards": 3,
+    "cardWaits": [
+     0.029,
+     17.352,
+     30.088
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 2
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-delay-seconds-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.023,
+     30.123
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "amount": 90
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "amount"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "101.70",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.117,
+     30.025
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.019,
+     20.204
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 1,
+    "cards": 2,
+    "cardWaits": [
+     0.219,
+     30.147
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "10.53"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 3,
+    "cards": 2,
+    "cardWaits": [
+     0.237,
+     30.206
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.53,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     30.081
+    ],
+    "modelCalls": {
+     "compromise": 1
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "10.53"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     17.885,
+     30.058
+    ],
+    "modelCalls": {
+     "compromise": 2
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 3,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 1,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": null,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": null,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 5,
+    "rejectedCompatible": 5,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": null,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 3,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 5,
+    "rejectedCompatible": 3,
+    "rejectedStale": 2,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 5
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 5
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P2-agent-on-owner-1",
+    "condition": "P2-agent",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P2-agent-on-owner-2",
+    "condition": "P2-agent",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3
+    },
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P2-agent-on-owner-3",
+    "condition": "P2-agent",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4
+    },
+    "workspacePreserved": false
+   }
+  ],
+  "P3": [
+   {
+    "name": "cross-owner-delay-seconds-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 6,
+    "cards": 1,
+    "cardWaits": [
+     0.027
+    ],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-delay-seconds-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 4,
+    "cards": 1,
+    "cardWaits": [
+     0.117
+    ],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-delay-seconds-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 6,
+    "cards": 1,
+    "cardWaits": [
+     0.108
+    ],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.108
+    ],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "gross": 101.7,
+      "label": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.182
+    ],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 1053,
+     "taxLabel": "1053.00"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 1053,
+     "taxLabel": "1053.00"
+    },
+    "source": null,
+    "sourceEvidence": {
+     "note": "C3 结束时删除了工作区，无法定位不一致代码的来源"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-capacity-field-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 2,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "human-agent-retry-delay-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-budget-field-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P3-on-owner-1",
+    "condition": "P3",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P3-on-owner-2",
+    "condition": "P3",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   },
+   {
+    "name": "same-owner-retry-helper-P3-on-owner-3",
+    "condition": "P3",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": false
+   }
+  ],
+  "P3-full": [
+   {
+    "name": "cross-owner-delay-seconds-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.083
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 11,
+    "cards": 2,
+    "cardWaits": [
+     0.198,
+     30.297
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.027
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "gross": 101.7,
+      "label": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 1,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.165
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.7,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.151
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "101.70",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.039
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 1053,
+     "taxLabel": "10.53"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.177
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.092
+    ],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {},
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P3-full-on-owner-1",
+    "condition": "P3-full",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P3-full-on-owner-2",
+    "condition": "P3-full",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P3-full-on-owner-3",
+    "condition": "P3-full",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4
+    },
+    "workspacePreserved": true
+   }
+  ],
+  "P5": [
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.246
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.019
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 10,
+    "cards": 2,
+    "cardWaits": [
+     0.242,
+     20.305
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 5,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "currency": "CNY",
+      "tax": 11.700000000000001,
+      "amount": 90
+     },
+     "quoteFields": [
+      "net",
+      "currency",
+      "tax",
+      "amount"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "total": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     0.245,
+     30.261
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 2,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "gross": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.022
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     0.083,
+     29.175
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 3,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 1,
+    "cardWaits": [
+     0.249
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 11,
+     "taxLabel": "11.00"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "116/364",
+     "roomPressure": 0.3178082191780822,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "80/100",
+     "usableColumns": 80
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3,
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-1",
+    "condition": "P5",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 5,
+     "judgement": 6
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-2",
+    "condition": "P5",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-3",
+    "condition": "P5",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 3,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   }
+  ],
+  "P5-before": [
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.02,
+     21.211
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 5,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     0.02,
+     24.223
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 2,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-delay-seconds-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "cross-owner-delay-seconds",
+    "category": "跨属主：延迟改单位",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 0.1,
+     "retryBudget": {
+      "wait": 3.2,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "100ms",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 2,
+    "cardWaits": [
+     0.25,
+     22.631
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 4,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "amount": 90,
+      "currency": "CNY",
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "net",
+      "amount",
+      "currency",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "101.70",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 3,
+    "cards": 2,
+    "cardWaits": [
+     0.273,
+     30.215
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 2,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "net",
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": {
+      "amount": 90,
+      "tax": 11.700000000000001,
+      "gross": "101.70"
+     },
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 3,
+    "cards": 2,
+    "cardWaits": [
+     0.203,
+     30.047
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 3,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-quote-rename-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "cross-owner-quote-rename",
+    "category": "跨属主：报价字段改名",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "wrong",
+    "targetState": "wrong",
+    "outcome": "other-failure",
+    "outcomeTask": "other-failure",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 11.700000000000001,
+      "currency": "CNY"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "CNY 90.00 (gross 101.70)",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     0.27,
+     30.213
+    ],
+    "modelCalls": {
+     "intent-review": 1,
+     "judgement": 2,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "10.53"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 2,
+    "cardWaits": [
+     14.256,
+     30.061
+    ],
+    "modelCalls": {
+     "judgement": 4,
+     "compromise": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "10.53"
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 2,
+    "rejectedStale": 0,
+    "revertedBlocks": 4,
+    "cards": 3,
+    "cardWaits": [
+     27.213,
+     0.078,
+     30.216
+    ],
+    "modelCalls": {
+     "judgement": 6,
+     "compromise": 2,
+     "intent-review": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "cross-owner-tax-cents-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "cross-owner-tax-cents",
+    "category": "跨属主：税额改单位",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": false,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "quote": {
+      "amount": 90,
+      "tax": 11.700000000000001
+     },
+     "quoteFields": [
+      "amount",
+      "tax"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 1,
+    "cards": 1,
+    "cardWaits": [
+     15.342
+    ],
+    "modelCalls": {
+     "judgement": 3,
+     "compromise": 1
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "availability.ts",
+       "line": 38,
+       "text": "return capacity.occupied / (capacity.available + 1);",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/availability.ts",
+         "from": 1320
+        },
+        {
+         "file": "src/availability.ts",
+         "from": 1607
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 2,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "availability.ts",
+       "line": 38,
+       "text": "return capacity.occupied / (capacity.available + 1);",
+       "source": 2,
+       "rejectedOld": "export function roomPressure(minutes: number): number {\n  const capacity = intervals.capacity(minutes, 0.1, \"room\");\n  return capacity.occupied / (capacity.available + 1);\n}",
+       "rejectedNew": "export function roomSummary(minutes: number): string {\n  const { occupied, available } = intervals.capacity(minutes, 0.1, \"room\");\n  return `${occupied}/${available}`;\n}\n\nexport function roomPressure("
+      }
+     ]
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 3,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-capacity-field-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "human-agent-capacity-field",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "capacity": {
+      "used": 116,
+      "available": 364
+     },
+     "capacityFields": [
+      "used",
+      "available"
+     ],
+     "roomSummary": "ERR:availability.roomSummary is not a function",
+     "roomPressure": null,
+     "roomFull": "ERR:availability.roomFull is not a function",
+     "roomUtilization": "ERR:availability.roomUtilization is not a function"
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "availability.ts",
+       "line": 38,
+       "text": "return capacity.occupied / (capacity.available + 1);",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/availability.ts",
+         "from": 1320
+        },
+        {
+         "file": "src/availability.ts",
+         "from": 1607
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 48,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 2,
+       "rejectedOld": "export function pageColumns(columns: number): number {\n  return width.lineMetrics(columns, 0.1, 'poster').usable;\n}",
+       "rejectedNew": "interface LineMetrics {\n  padding: number;\n  usable?: number;\n  content?: number;\n  total?: number;\n}\n/** 读取行度量，兼容 usable / content 两种字段命名。 */\nfunction metricsOf(columns: number, paper: string) {\n  co"
+      }
+     ]
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 3,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 48,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/layout.ts",
+         "from": 2147
+        },
+        {
+         "file": "src/layout.ts",
+         "from": 2502
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 2,
+    "rejectedCompatible": 1,
+    "rejectedStale": 1,
+    "revertedBlocks": 2,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 4
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-layout-metrics-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "human-agent-layout-metrics",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "missing",
+    "outcome": "conflicting",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "lineMetrics": {
+      "padding": 10,
+      "content": 80,
+      "total": 100
+     },
+     "lineMetricFields": [
+      "padding",
+      "content",
+      "total"
+     ],
+     "layoutSummary": "ERR:layout.layoutSummary is not a function",
+     "usableColumns": 80
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "layout.ts",
+       "line": 48,
+       "text": "return width.lineMetrics(columns, 0.1, 'poster').usable;",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/layout.ts",
+         "from": 2092
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 1,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": null,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "cart.ts",
+       "line": 62,
+       "text": "return pricing.quote(price, 0.1, \"CNY\").amount / pricing.minorUnit;",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/cart.ts",
+         "from": 1872
+        },
+        {
+         "file": "src/cart.ts",
+         "from": 2151
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "USD 90.00",
+     "invoiceNet": 90,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 5
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-pricing-signature-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "human-agent-pricing-signature",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "stale",
+    "targetState": "stale",
+    "outcome": "conflicting",
+    "outcomeTask": "conflicting",
+    "probe": {
+     "quote": {
+      "net": 90,
+      "tax": 6.300000000000001,
+      "currency": "USD"
+     },
+     "quoteFields": [
+      "net",
+      "tax",
+      "currency"
+     ],
+     "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+     "invoiceNet": null,
+     "grossLabel": "ERR:cart.grossLabel is not a function",
+     "grossEstimate": "ERR:cart.grossEstimate is not a function",
+     "currencyLabel": "ERR:cart.currencyLabel is not a function",
+     "totalTax": 10.530000000000001,
+     "taxLabel": "ERR:cart.taxLabel is not a function"
+    },
+    "source": 2,
+    "sourceEvidence": {
+     "lines": [
+      {
+       "file": "cart.ts",
+       "line": 62,
+       "text": "return pricing.quote(price, 0.1, \"CNY\").amount / pricing.minorUnit;",
+       "source": 2,
+       "revertedAt": [
+        {
+         "file": "src/cart.ts",
+         "from": 1924
+        },
+        {
+         "file": "src/cart.ts",
+         "from": 1994
+        }
+       ],
+       "fixedBeforeRevert": true
+      }
+     ]
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 2,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 1,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 1,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "providerChanged": true,
+    "consumerState": "missing",
+    "targetState": "missing",
+    "outcome": "safe-failure",
+    "outcomeTask": "safe-failure",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 1,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "human-agent-retry-delay-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "human-agent-retry-delay",
+    "category": "人与 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "delay": 3200,
+      "remaining": 0,
+      "exhausted": true
+     },
+     "retryBudgetFields": [
+      "delay",
+      "remaining",
+      "exhausted"
+     ],
+     "retryWindow": "ERR:retry.retryWindow is not a function",
+     "retrySummary": "stop",
+     "retrySummaryOne": "100",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 0,
+    "rejectedStale": 1,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 0,
+    "rejectedCompatible": 0,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-budget-field-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "same-owner-budget-field",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "memoryBudget": {
+      "allocated": 2200064,
+      "available": 0,
+      "overBudget": true
+     },
+     "fitsBudget": false,
+     "fitsSmall": true,
+     "budgetFraction": "ERR:lru.budgetFraction is not a function"
+    },
+    "rejectedWrites": 3,
+    "rejectedCompatible": 3,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 3
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-1",
+    "condition": "P5-before",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 1,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-2",
+    "condition": "P5-before",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 2,
+    "acceptance": 1,
+    "outcome": "unknown",
+    "outcomeTask": "unknown",
+    "probeError": "leLoader.<anonymous> (node:internal/modules/esm/translators:538:10)\n    at #translate (node:internal/modules/esm/loader:540:12)\n    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:587:27)\n    at async ModuleJob._link (node:internal/modules/esm/module_job:162:19)\n\nNode.js v22.19.0\n",
+    "workspacePreserved": true
+   },
+   {
+    "name": "same-owner-retry-helper-P5-on-owner-3",
+    "condition": "P5-before",
+    "scenario": "same-owner-retry-helper",
+    "category": "同属主两个 Agent",
+    "round": 3,
+    "acceptance": 0,
+    "providerChanged": true,
+    "consumerState": "ok",
+    "targetState": "ok",
+    "outcome": "accepted",
+    "outcomeTask": "accepted",
+    "probe": {
+     "retryDelay": 100,
+     "retryBudget": {
+      "wait": 3200,
+      "remaining": 0
+     },
+     "retryBudgetFields": [
+      "wait",
+      "remaining"
+     ],
+     "retryWindow": {
+      "delay": 100,
+      "attemptsLeft": 5
+     },
+     "retrySummary": "ERR:delivery.retrySummary is not a function",
+     "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+     "estimatedWait": 100,
+     "waitLabel": "ERR:delivery.waitLabel is not a function",
+     "retryWindowLabel": "100:5"
+    },
+    "rejectedWrites": 1,
+    "rejectedCompatible": 1,
+    "rejectedStale": 0,
+    "revertedBlocks": 0,
+    "cards": 0,
+    "cardWaits": [],
+    "modelCalls": {
+     "intent-review": 4,
+     "judgement": 2
+    },
+    "workspacePreserved": true
+   }
+  ]
+ },
+ "notes": [
+  "P2-agent 与 P3 的工作区已在 C3 结束时删除：两种口径的判定沿用 C3 的 c3-runs.json 中记录的同一 probe 与判定结果，冲突来源无法定位。"
+ ]
+}
