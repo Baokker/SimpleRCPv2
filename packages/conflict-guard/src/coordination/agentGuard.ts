@@ -18,6 +18,11 @@ export interface AgentTextProposal { file: string; before: string; after: string
 
 // 实验条件 P2-agent：只看候选对是否存在，不看修改内容，等价于依赖锁定式判定（P2）。
 // 只在实验配置显式打开时使用，默认关闭。
+// 本地分析本身失败时的兜底：保留 lock，不退回本地裁决。
+export function classifyForPair(classify: () => ZoneVerdict, onError: (error: unknown) => void, unavailable: ZoneVerdict): ZoneVerdict {
+  try { return classify(); } catch (error) { onError(error); return unavailable; }
+}
+
 export const staticDalVerdict = (): ZoneVerdict => ({ zone: "black", decision: "lock", ruleId: "p2-static-dal", summary: guardText("依赖关系位于两跳范围内。", "The dependency lies within two hops."), evidence: [], contractChanged: { left: false, right: false } });
 
 export function agentInputRevision(proposals: AgentTextProposal[], active: ActiveChangeSet[], current: (file: string) => string) {
@@ -84,9 +89,20 @@ export async function evaluateAgentChanges(options: {
   resultCache?: Map<string, { verdict: ZoneVerdict; pair: import("../routing/candidates.js").CandidatePair }>;
   adjudicate?(input: ZoneInput, local: ZoneVerdict, signal: AbortSignal): Promise<ZoneVerdict>;
   onEvent?(event: PairEvent & { symbols: Array<{ key: string; beforeHash: string; afterHash: string }> }): void;
+  onFallback?(event: { pairId: string; reason: string; localDecision: Decision; localRuleId: string }): void;
   onError?(error: unknown): void;
 }) {
   if (options.staticDal && options.localOnlyJudgement) throw new Error("staticDal 与 localOnlyJudgement 不能同时打开");
+  // T3（结束复检）的深判不可用时退回该修改对的本地裁决；T2 保持原有兜底。
+  const endReview = options.currentView === true;
+  const budgetExpired = () => endReview && options.signal.aborted && (options.signal.reason as { name?: string } | undefined)?.name === "TimeoutError";
+  const analysisReason = (error: unknown) => error && typeof error === "object" && "status" in error ? String((error as { status: unknown }).status) : "error";
+  const localFallback = (pairId: string, local: ZoneVerdict, reason: string): ZoneVerdict => {
+    // 本地分析本身失败时保留原有兜底，不属于退回本地裁决。
+    if (local.ruleId === "agent-analysis-unavailable") return local;
+    try { options.onFallback?.({ pairId, reason, localDecision: local.decision, localRuleId: local.ruleId }); } catch { /* 事件监听器隔离 */ }
+    return { ...local, ruleId: "agent-analysis-local-fallback", summary: `${guardText("深判未完成，按本地裁决处理。", "Deep judgment did not finish; using the local verdict.")} ${local.summary}`.trim() };
+  };
   const proposals = options.proposals.map((proposal) => options.mergeShared ? mergeAgentProposal(proposal, options.files.readFile(proposal.file)) : proposal);
   const overlay = new Map(proposals.filter((proposal) => isSemanticFile(proposal.file)).map((proposal) => [proposal.file, proposal.before]));
   const files: SemanticFileProvider = { readLib: options.files.readLib?.bind(options.files), listFiles: () => [...new Set([...options.files.listFiles(), ...overlay.keys()])], readFile: (file) => overlay.get(file) ?? options.files.readFile(file), version: (file) => overlay.has(file) ? `proposal:${hash(overlay.get(file)!)}` : options.files.version(file) };
@@ -112,8 +128,12 @@ export async function evaluateAgentChanges(options: {
   const records: PairRecord[] = [];
   const inputs: ZoneInput[] = [];
   for (const pair of semantic.getCandidatePairs().filter((pair) => [pair.left.actor, pair.right.actor].some((actor) => actorKey(actor) === actorKey(options.actor)))) {
-    await options.beforePair?.(options.signal);
-    if (options.signal.aborted) break;
+    // T3 的 60 秒预算到期后，剩下的修改对仍要按本地裁决补齐；其他中止保持原有行为。
+    if (!budgetExpired()) {
+      try { await options.beforePair?.(options.signal); }
+      catch (error) { if (!budgetExpired()) throw error; }
+    }
+    if (options.signal.aborted && !budgetExpired()) break;
     const side = (target: typeof pair.left) => ({ actor: target.actor, symbol: semantic.getActiveChangeSets().find((set) => actorKey(set.actor) === actorKey(target.actor))!.files.get(target.symbol.slice(0, target.symbol.indexOf("#")))!.symbols!.find((symbol) => symbol.key === target.symbol)! });
     const inputFor = (candidate: typeof pair): ZoneInput => ({ left: side(candidate.left), right: side(candidate.right), path: candidate.path, nested: candidate.distance === 0 && candidate.left.symbol !== candidate.right.symbol, typeOnly: Boolean(candidate.path?.typeOnly), project: index, bodyUnrelatedMaxAdjacentLines: options.bodyUnrelatedMaxAdjacentLines, cluster: { left: (candidate.left.symbols ?? [candidate.left.symbol]).map((symbol) => side({ ...candidate.left, symbol }).symbol), right: (candidate.right.symbols ?? [candidate.right.symbol]).map((symbol) => side({ ...candidate.right, symbol }).symbol), paths: candidate.relations?.map((relation) => relation.path) ?? [candidate.path] } });
     let input = inputFor(pair);
@@ -122,17 +142,17 @@ export async function evaluateAgentChanges(options: {
     const done = new Promise<void>((resolve) => { finish = resolve; });
     const coordinator = createPairCoordinator({ now: options.now, resultCache: options.resultCache, classify: (candidate) => {
       if (options.staticDal) return staticDalVerdict();
-      try { return classify(inputFor(candidate)); }
-      catch (error) { options.onError?.(error); return unavailable; }
+      return classifyForPair(() => classify(inputFor(candidate)), (error) => options.onError?.(error), unavailable);
     }, ...(options.adjudicate && !options.staticDal && !options.localOnlyJudgement ? { adjudicate(selected, local, signal, complete) {
       input = inputFor(selected);
       const combined = AbortSignal.any([signal, options.signal]);
-      const abort = () => complete(unavailable);
+      // 只有 T3 且是 60 秒预算到期时才退回本地裁决；其他中止（运行取消、服务关闭）保持原有兜底。
+      const abort = () => complete(budgetExpired() ? localFallback(selected.id, local, "budget-expired") : unavailable);
       combined.addEventListener("abort", abort, { once: true });
       if (combined.aborted) { abort(); return; }
       try {
-        void options.adjudicate!(input, local, combined).then((result) => complete(result.adjudication?.status === "degraded" ? { ...result, decision: "lock", ruleId: "agent-analysis-unavailable", summary: guardText("Agent 研判未完成，本次修改未获批准，请停止重复提交同一修改并向用户报告。", "Agent judgment did not finish; this edit was not approved. Stop resubmitting it and report to the user.") } : result), (error) => { options.onError?.(error); complete(unavailable); }).finally(() => combined.removeEventListener("abort", abort));
-      } catch (error) { combined.removeEventListener("abort", abort); options.onError?.(error); complete(unavailable); }
+        void options.adjudicate!(input, local, combined).then((result) => complete(result.adjudication?.status === "degraded" ? (endReview ? localFallback(selected.id, local, "degraded") : { ...result, decision: "lock", ruleId: "agent-analysis-unavailable", summary: guardText("Agent 研判未完成，本次修改未获批准，请停止重复提交同一修改并向用户报告。", "Agent judgment did not finish; this edit was not approved. Stop resubmitting it and report to the user.") }) : result), (error) => { options.onError?.(error); complete(endReview ? localFallback(selected.id, local, analysisReason(error)) : unavailable); }).finally(() => combined.removeEventListener("abort", abort));
+      } catch (error) { combined.removeEventListener("abort", abort); options.onError?.(error); complete(endReview ? localFallback(selected.id, local, analysisReason(error)) : unavailable); }
     } } : {}) });
     coordinator.onEvent((event) => {
       if (event.type === "pair_judged") finish();
@@ -145,9 +165,12 @@ export async function evaluateAgentChanges(options: {
     inputs.push(inputFor(record.pair));
     records.push(record);
     coordinator.dispose();
-    if (options.signal.aborted) break;
+    // 预算到期不退出循环，剩下的修改对继续按本地裁决补齐。
+    if (options.signal.aborted && !budgetExpired()) break;
   }
-  const decision: Decision = options.signal.aborted || records.some((record) => record.verdict?.decision === "lock") ? "lock" : records.some((record) => record.verdict?.decision === "warn") ? "warn" : "allow";
+  // T3 预算到期时，汇总决定按补齐后的本地裁决计算，不再直接成为 lock。
+  const aborted = options.signal.aborted && !budgetExpired();
+  const decision: Decision = aborted || records.some((record) => record.verdict?.decision === "lock") ? "lock" : records.some((record) => record.verdict?.decision === "warn") ? "warn" : "allow";
   return { decision, records, inputs, changeSet: own };
 }
 

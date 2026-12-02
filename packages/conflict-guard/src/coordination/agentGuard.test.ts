@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { agentInputRevision, changedAgentDependencies, evaluateAgentChanges, selectAgentReverts, mergeAgentProposal, proposalFileChange, proposalSymbolKeys, symbolSignature } from "./agentGuard.js";
+import { agentInputRevision, changedAgentDependencies, classifyForPair, evaluateAgentChanges, selectAgentReverts, mergeAgentProposal, proposalFileChange, proposalSymbolKeys, symbolSignature } from "./agentGuard.js";
 import { VirtualClock } from "../replay/clock.js";
 import { MemoryFileProvider } from "../replay/files.js";
 import { replayLibraries } from "../../scripts/replay-libs.ts";
@@ -79,6 +79,132 @@ it("localOnlyJudgement 的灰区决定与 rules 模式一致，且不调用判�
   expect(calls).toBe(0);
   expect(localOnly.decision).toBe(rules.decision);
   expect(localOnly.records.map((record) => record.verdict)).toEqual(rules.records.map((record) => record.verdict));
+});
+
+const t3FallbackWorkspace = async () => {
+  const libs = await replayLibraries();
+  const pricingBefore = "export function price(value: number) { return value; }\n";
+  const pricingAfter = "export function price(value: number) { return value * 2; }\n";
+  const cart = 'import { price } from "./pricing";\nexport function total() { return price(10); }\n';
+  const widthBefore = "export function span(value: number) { return value; }\n";
+  const widthAfter = "export function span(value: number) { return value + 1; }\n";
+  const layout = 'import { span } from "./width";\nexport function columns() { return span(10); }\n';
+  return {
+    libs,
+    proposal: (file: string, before: string, from: string, to: string) => ({ file, before, after: before.replace(from, to) }),
+    pricing: { before: pricingBefore, after: pricingAfter, consumer: cart },
+    width: { before: widthBefore, after: widthAfter, consumer: layout },
+    // T2：写入前的磁盘内容；T3：Agent 的写入已经落地。
+    files: new MemoryFileProvider({ "pricing.ts": pricingAfter, "cart.ts": cart, "width.ts": widthAfter, "layout.ts": layout }, libs),
+    applied: new MemoryFileProvider({ "pricing.ts": pricingAfter, "cart.ts": cart.replace("price(10)", "price(20)"), "width.ts": widthAfter, "layout.ts": layout.replace("span(10)", "span(20)") }, libs)
+  };
+};
+
+it("T3 深判超时时退回灰区本地裁决：warn，不撤回", async () => {
+  const workspace = await t3FallbackWorkspace();
+  const fallbacks: Array<{ reason: string; localDecision: string }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "t3-timeout", ownerId: "bob" },
+    proposals: [workspace.proposal("cart.ts", workspace.pricing.consumer, "price(10)", "price(20)")],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before: workspace.pricing.before, after: workspace.pricing.after }, 1)]]) }],
+    files: workspace.applied, now: () => 2, signal: new AbortController().signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.decision).toBe("warn");
+  expect(result.records[0]!.verdict).toMatchObject({ decision: "warn", ruleId: "agent-analysis-local-fallback" });
+  expect(fallbacks).toEqual([expect.objectContaining({ reason: "timeout", localDecision: "warn" })]);
+});
+
+it("T3 深判截断时黑区本地裁决仍为 lock：撤回", async () => {
+  const workspace = await t3FallbackWorkspace();
+  const fallbacks: unknown[] = [];
+  let adjudications = 0;
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "t3-truncated", ownerId: "bob" },
+    proposals: [workspace.proposal("cart.ts", workspace.pricing.consumer, "price(10)", "price(20)")],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before: "export function price(value: number) { return value; }\n", after: "export function price(value: number, currency: string) { return value; }\n" }, 1)]]) }],
+    files: new MemoryFileProvider({ "pricing.ts": "export function price(value: number, currency: string) { return value; }\n", "cart.ts": workspace.pricing.consumer.replace("price(10)", "price(20)") }, workspace.libs),
+    now: () => 2, signal: new AbortController().signal, currentView: true,
+    adjudicate: async () => { adjudications += 1; throw Object.assign(new Error("truncated"), { status: "invalid-format" }); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  // 黑区本地裁决不会请求深判，截断也就无从影响它。
+  expect(adjudications).toBe(0);
+  expect(result.decision).toBe("lock");
+  expect(result.records[0]!.verdict).toMatchObject({ decision: "lock", ruleId: "call-signature-incompatible" });
+  expect(fallbacks).toEqual([]);
+});
+
+it("T3 预算到期后剩下的修改对按本地裁决补齐", async () => {
+  const workspace = await t3FallbackWorkspace();
+  const controller = new AbortController();
+  const fallbacks: Array<{ reason: string; localDecision: string }> = [];
+  let calls = 0;
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "t3-budget", ownerId: "bob" },
+    proposals: [
+      workspace.proposal("cart.ts", workspace.pricing.consumer, "price(10)", "price(20)"),
+      workspace.proposal("layout.ts", workspace.width.consumer, "span(10)", "span(20)")
+    ],
+    active: [
+      { actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before: workspace.pricing.before, after: workspace.pricing.after }, 1)]]) },
+      { actor: { kind: "human", memberId: "carol" }, status: "settled", files: new Map([["width.ts", proposalFileChange({ file: "width.ts", before: workspace.width.before, after: workspace.width.after }, 1)]]) }
+    ],
+    files: workspace.applied, now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: () => {
+      calls += 1;
+      controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+      return new Promise(() => {});
+    },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.records).toHaveLength(2);
+  expect(result.records.every((record) => record.verdict?.ruleId === "agent-analysis-local-fallback" && record.verdict.decision === "warn")).toBe(true);
+  expect(result.decision).toBe("warn");
+  expect(calls).toBe(1);
+  expect(fallbacks.length).toBe(2);
+  expect(fallbacks.map((event) => event.reason)).toEqual(["budget-expired", "budget-expired"]);
+});
+
+it("T2 深判超时仍然拒绝", async () => {
+  const workspace = await t3FallbackWorkspace();
+  const fallbacks: unknown[] = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "t2-timeout", ownerId: "bob" },
+    proposals: [workspace.proposal("cart.ts", workspace.pricing.consumer, "price(10)", "price(20)")],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before: workspace.pricing.before, after: workspace.pricing.after }, 1)]]) }],
+    files: workspace.files, now: () => 2, signal: new AbortController().signal, currentView: false,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.decision).toBe("lock");
+  expect(result.records[0]!.verdict).toMatchObject({ decision: "lock", ruleId: "agent-analysis-unavailable" });
+  expect(fallbacks).toEqual([]);
+});
+
+it("本地分析抛错时仍然使用 unavailable 的 lock", () => {
+  const unavailable = { zone: "grey" as const, decision: "lock" as const, ruleId: "agent-analysis-unavailable", summary: "冲突检查暂不可用。", evidence: [], contractChanged: { left: false, right: false } };
+  const errors: unknown[] = [];
+  expect(classifyForPair(() => { throw new Error("classify failed"); }, (error) => errors.push(error), unavailable)).toBe(unavailable);
+  expect(errors).toHaveLength(1);
+});
+
+it("运行被取消等非预算中止保持原有行为", async () => {
+  const workspace = await t3FallbackWorkspace();
+  const controller = new AbortController();
+  controller.abort(new Error("run cancelled"));
+  const fallbacks: unknown[] = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "t3-cancelled", ownerId: "bob" },
+    proposals: [workspace.proposal("cart.ts", workspace.pricing.consumer, "price(10)", "price(20)")],
+    active: [{ actor: { kind: "human", memberId: "alice" }, status: "settled", files: new Map([["pricing.ts", proposalFileChange({ file: "pricing.ts", before: workspace.pricing.before, after: workspace.pricing.after }, 1)]]) }],
+    files: workspace.applied, now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { throw new Error("should not run"); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.decision).toBe("lock");
+  expect(fallbacks).toEqual([]);
 });
 
 it("staticDal 与 localOnlyJudgement 不能同时打开", async () => {
