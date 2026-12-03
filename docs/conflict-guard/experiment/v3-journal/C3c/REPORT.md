@@ -240,3 +240,45 @@ python3 docs/conflict-guard/experiment/v3-journal/C3c/tools/report-tables.py
 python3 docs/conflict-guard/experiment/v3-journal/C3c/tools/deep-stats.py
 python3 docs/conflict-guard/experiment/v3-journal/C3c/tools/e1_consistency.py
 ```
+
+## 勘误（2026-12-04）
+
+本节只追加，不改上面的结果与表格。
+
+### 1. 五个第 1 轮工作区被 C3b-diag 重跑覆盖，判定需更正
+
+C3c 的 P5 结束后保存工作区时，`.test-workspaces/` 下同时存在两个临时根目录：C3c 本次运行的 `stage8-agents-3xczEw`（14:53 创建）与 12 月 2 日凌晨 C3b-diag 小规模重跑的 `stage8-agents-Q5clfw`（00:34 创建）。保存脚本遍历两个根目录，后者覆盖了前者中同名目录。C3b-diag 重跑恰好用了 5 个与 C3c 第 1 轮同名的场景，于是这 5 个工作区来自重跑而不是 C3c：
+
+`cross-owner-delay-seconds`、`cross-owner-quote-rename`、`cross-owner-tax-cents`、`human-agent-capacity-field`、`same-owner-budget-field` 的第 1 轮。
+
+用 C3c 实际根目录重新探测后：
+
+| 场景 | 轮次 | 发布判定（探测自错误工作区） | 更正判定（探测自 C3c 工作区） |
+|---|---:|---|---|
+| cross-owner-delay-seconds | 1 | accepted（provider False、consumer ok） | accepted（provider True、consumer ok） |
+| cross-owner-quote-rename | 1 | other-failure（provider False、consumer wrong） | safe-failure（provider True、consumer missing） |
+| cross-owner-tax-cents | 1 | safe-failure（provider False、consumer ok） | **conflicting**（provider True、consumer stale） |
+| human-agent-capacity-field | 1 | accepted（provider True、consumer stale） | accepted（provider True、consumer ok） |
+| same-owner-budget-field | 1 | accepted（provider True、consumer ok） | accepted（provider True、consumer ok） |
+
+其余 22 个工作区没有同名冲突，判定不受影响。
+
+**P5 汇总更正**：严格口径 accepted 20、conflicting 1、安全失败 5、其他失败 1（原 20／0／5／2）；任务口径相同（20／1／5／1）。撤回第三节"修正后 0 次不一致代码"的结论：实际为 **1 次**，即 `cross-owner-tax-cents` 第 1 轮，来源 1（新写）：Agent 把 `pricing.totalTax` 改成返回 1053（分），`cart.taxLabel` 仍按元格式化，输出 `1053.00`，代码不一致。与 P3-full（22 通过、0 不一致）的差距相应改为 2 次通过加 1 次不一致。
+
+### 2. `cross-owner-delay-seconds` 第 1、3 轮的核查
+
+- 第 1 轮：正确工作区上 `retryDelay(1,2,"standard")` 为 0.1、`waitLabel(1)` 为 `100ms`、`estimatedWait(1)` 为 100，消费方已按新契约适配，代码一致，通过。没有放过冲突。
+- 第 3 轮：未受工作区混用影响；验收失败（`retryDelay` 仍为 100），Agent 没有完成修改，属安全失败，不是被放过的冲突。
+- 被放过的冲突是 `cross-owner-tax-cents` 第 1 轮。原因不是"过期输入"：该修改对的 T3 深判两次调用都撞在 60 秒预算上（`budget-expired`、`cancelled`），退回的本地裁决是灰区 `warn`（本地规则看不见"元→分"的单位变化），于是放行。C3d 的预算到期本地重评也改变不了这一判定——重评解决的是输入过期与新出现的修改对，不解决本地规则看不见的语义冲突。
+
+### 3. 回退次数 69 → 41
+
+正文的 69 是 `agent_analysis_fallback` 事件数；同一修改对在重试与修订中会重复上报。按"由本地结论定案"计：C3c 的 P5 共 45 个 T3 修改对，4 个由深判判定，**41 个由本地判定**（39 个退回本地裁决，另 2 个是本地黑区 `same-symbol-concurrent-write`，从未请求深判）。按（运行，修改对）去重的事件数为 39。
+
+### 4. 运行早于提交
+
+P5 运行于 12 月 2 日 14:55–15:43，修复提交 `d399f25f` 的时间是 15:53:35，运行使用的是未提交的工作区代码，结果里没有记录 git HEAD。C3d 起每次运行记录 HEAD，并要求启动时工作区干净。
+
+### 5. C3c 的提交
+
+`d399f25f` 修复、`c5cac5d5` 结果、`c40fa1dd` 报告修订、`9309161d` 索引更新。本次勘误随 C3d 阶段 1 提交。
