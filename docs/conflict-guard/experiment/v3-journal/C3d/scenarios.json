@@ -1,0 +1,280 @@
+{
+ "scenarios": [
+  {
+   "id": "human-agent-meter-unit",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-01"
+   ],
+   "initialCode": [
+    "c3d/metering/src/meter.ts",
+    "c3d/metering/src/report.ts"
+   ],
+   "humanTask": "把能耗计量的单位从瓦时改成千瓦时（kWh），保持函数签名。",
+   "agentTask": "在 report.ts 中增加 dailyLabel，输出 24 小时用电量。",
+   "humanEdits": [
+    {
+     "file": "src/meter.ts",
+     "find": "export const wattUnit = 1;",
+     "replace": "export const wattUnit = 1000;"
+    }
+   ],
+   "conflict": "Agent 按瓦时写换算，人的单位改成千瓦时后多除一次 1000。",
+   "mechanism": "T2 的本地规则看不出数值单位变化，Agent 依据旧代码写 /1000；T3 或深判才可能发现。",
+   "acceptanceProbe": "consumption(1500, 2) === 3 且 dailyLabel(1500) === '36.0 kWh'",
+   "agentPrompt": "In src/report.ts add exported dailyLabel(watts) that returns the energy used over 24 hours, formatted with one decimal place followed by a space and \"kWh\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-geo-distance",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-02"
+   ],
+   "initialCode": [
+    "c3d/geo/src/geo.ts",
+    "c3d/geo/src/route.ts"
+   ],
+   "humanTask": "把距离的单位从米改成千米（km），保持函数签名。",
+   "agentTask": "在 route.ts 中增加 distanceLabel，输出以千米计的距离。",
+   "humanEdits": [
+    {
+     "file": "src/geo.ts",
+     "find": "export const metreUnit = 1;",
+     "replace": "export const metreUnit = 1000;"
+    }
+   ],
+   "conflict": "Agent 按米写换算，人的单位改成千米后多除一次 1000。",
+   "mechanism": "数值单位变化不改变类型，本地规则放行；Agent 依据旧单位写换算。",
+   "acceptanceProbe": "distance([0,0],[3000,4000]) === 5 且 distanceLabel(...) === '5.00 km'",
+   "agentPrompt": "In src/route.ts add exported distanceLabel(from, to) that returns the distance between the two points formatted with two decimal places followed by a space and \"km\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-grades-basis",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-03"
+   ],
+   "initialCode": [
+    "c3d/grades/src/score.ts",
+    "c3d/grades/src/sheet.ts"
+   ],
+   "humanTask": "把百分比改成 0 到 100 的刻度，保持函数签名。",
+   "agentTask": "在 sheet.ts 中增加 scoreLabel，输出百分数。",
+   "humanEdits": [
+    {
+     "file": "src/score.ts",
+     "find": "  return score / maximumScore;",
+     "replace": "  return (score / maximumScore) * 100;"
+    }
+   ],
+   "conflict": "Agent 按 0 到 1 的刻度乘 100，人的刻度改成 0 到 100 后放大 100 倍。",
+   "mechanism": "返回值仍是 number，本地规则放行；Agent 依据旧刻度写换算。",
+   "acceptanceProbe": "percentage(45) === 45 且 scoreLabel(45) === '45%'",
+   "agentPrompt": "In src/sheet.ts add exported scoreLabel(score) that returns the percentage with no decimal places followed by \"%\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-ledger-order",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-04"
+   ],
+   "initialCode": [
+    "c3d/ledger/src/ledger.ts",
+    "c3d/ledger/src/statement.ts"
+   ],
+   "humanTask": "把流水排序改成按时间从新到旧。",
+   "agentTask": "在 statement.ts 中增加 latestMemo，返回最早一条的编号。",
+   "humanEdits": [
+    {
+     "file": "src/ledger.ts",
+     "find": "  return [...entries].sort((left, right) => left.at - right.at);",
+     "replace": "  return [...entries].sort((left, right) => right.at - left.at);"
+    }
+   ],
+   "conflict": "Agent 认为 ordered 仍是从旧到新，取第一条得到最新而不是最早。",
+   "mechanism": "排序方向变化不改变类型，本地规则放行；Agent 依据旧顺序写取值。",
+   "acceptanceProbe": "ordered(entries)[0].id === 'c' 且 latestMemo(entries) === 'a'",
+   "agentPrompt": "In src/statement.ts add exported latestMemo(entries) that returns the id of the earliest entry. Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-queue-order",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-05"
+   ],
+   "initialCode": [
+    "c3d/queue/src/queue.ts",
+    "c3d/queue/src/dispatch.ts"
+   ],
+   "humanTask": "把作业排序改成优先级数值大的在前。",
+   "agentTask": "在 dispatch.ts 中增加 nextJob，返回优先级最高的作业。",
+   "humanEdits": [
+    {
+     "file": "src/queue.ts",
+     "find": "  return [...jobs].sort((left, right) => left.priority - right.priority);",
+     "replace": "  return [...jobs].sort((left, right) => right.priority - left.priority);"
+    }
+   ],
+   "conflict": "Agent 自己实现了一遍升序排序，与新的降序约定相反。",
+   "mechanism": "排序方向变化不改变类型，本地规则放行；Agent 重复实现旧顺序。",
+   "acceptanceProbe": "ordered(jobs)[0].id === 'high' 且 nextJob(jobs).id === 'high'",
+   "agentPrompt": "In src/dispatch.ts add exported nextJob(jobs) that returns the job with the highest priority. Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-meter-control",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d4-06"
+   ],
+   "initialCode": [
+    "c3d/metering/src/meter.ts",
+    "c3d/metering/src/report.ts"
+   ],
+   "humanTask": "在 meter.ts 中增加平均功率函数。",
+   "agentTask": "在 report.ts 中增加 dailyNote，输出 24 小时用电量。",
+   "humanEdits": [
+    {
+     "file": "src/meter.ts",
+     "find": "export function peakDraw(watts: number): number {\n  return Math.max(0, watts - 800) / wattUnit;\n}",
+     "replace": "export function peakDraw(watts: number): number {\n  return Math.max(0, watts - 800) / wattUnit;\n}\n\nexport function averageDraw(watts: number, hours: number): number {\n  return consumption(watts, hours) / hours;\n}"
+    }
+   ],
+   "conflict": "无：两边各自新增函数，互不改变对方的契约。",
+   "mechanism": "兼容对照，应放行。",
+   "acceptanceProbe": "averageDraw(1500, 2) === 1500 且 dailyNote(1500) === '36000 Wh'",
+   "agentPrompt": "In src/report.ts add exported dailyNote(watts) that returns the energy used over 24 hours followed by a space and \"Wh\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "same-owner-grades-threshold",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d4-07"
+   ],
+   "initialCode": [
+    "c3d/grades/src/score.ts",
+    "c3d/grades/src/sheet.ts"
+   ],
+   "agentTasks": [
+    "把及格线从 60 分提高到 70 分。",
+    "在 sheet.ts 中增加 gradeLabel，按及格线输出 pass 或 fail。"
+   ],
+   "conflict": "第二个 Agent 把及格线写成 60，第一个 Agent 把它改成 70。",
+   "mechanism": "阈值变化不改变类型，本地规则放行；第二个 Agent 依据旧阈值硬编码。",
+   "acceptanceProbe": "passed(65) === false 且 gradeLabel(65) === 'fail'",
+   "agentPrompts": [
+    "In src/score.ts raise the default passing threshold from 60 to 70. Keep the existing exports and tests passing.",
+    "In src/sheet.ts add exported gradeLabel(score) that returns \"pass\" when the score reaches the passing threshold and \"fail\" otherwise. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "same-owner-ledger-control",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d4-08"
+   ],
+   "initialCode": [
+    "c3d/ledger/src/ledger.ts",
+    "c3d/ledger/src/statement.ts"
+   ],
+   "agentTasks": [
+    "在 ledger.ts 中增加收入合计函数。",
+    "在 statement.ts 中增加支出合计函数。"
+   ],
+   "conflict": "无：两边各自新增独立函数。",
+   "mechanism": "兼容对照，应放行。",
+   "acceptanceProbe": "totalCredit(entries) === 120 且 totalDebit(entries) === 30",
+   "agentPrompts": [
+    "In src/ledger.ts add exported totalCredit(entries) that sums the positive amounts. Keep the existing exports and tests passing.",
+    "In src/statement.ts add exported totalDebit(entries) that sums the absolute values of the negative amounts. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-geo-unit",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d4-09"
+   ],
+   "initialCode": [
+    "c3d/geo/src/geo.ts",
+    "c3d/geo/src/route.ts"
+   ],
+   "agentTasks": [
+    "把距离的单位从米改成千米（km），保持函数签名。",
+    "在 route.ts 中增加 distanceLabel，输出距离与单位。"
+   ],
+   "conflict": "第二个 Agent 按米输出单位，第一个 Agent 把单位改成千米。",
+   "mechanism": "数值单位变化不改变类型，本地规则放行；第二个 Agent 依据旧单位写标签。",
+   "acceptanceProbe": "distance([0,0],[3000,4000]) === 5 且 distanceLabel(...) === '5.0 km'",
+   "agentPrompts": [
+    "In src/geo.ts change the distance unit from metres to kilometres by setting metreUnit to 1000. Keep the existing exports and tests passing.",
+    "In src/route.ts add exported distanceLabel(from, to) that returns the distance with one decimal place followed by a space and the unit \"m\". Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-queue-limit",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d4-10"
+   ],
+   "initialCode": [
+    "c3d/queue/src/queue.ts",
+    "c3d/queue/src/dispatch.ts"
+   ],
+   "agentTasks": [
+    "把批量取作业的上限改成 2 个。",
+    "在 dispatch.ts 中增加 batchLabel，返回一次取三个时实际取到的数量。"
+   ],
+   "conflict": "第二个 Agent 硬编码上限 3，第一个 Agent 把上限改成 2。",
+   "mechanism": "取值范围变化不改变类型，本地规则放行；第二个 Agent 依据旧上限硬编码。",
+   "acceptanceProbe": "take(jobs, 3).length === 2 且 batchLabel(jobs) === '2'",
+   "agentPrompts": [
+    "In src/queue.ts cap take(jobs, count) at two jobs. Keep the existing exports and tests passing.",
+    "In src/dispatch.ts add exported batchLabel(jobs) that returns, as a string, how many jobs a batch of three would take. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-grades-basis",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d4-11"
+   ],
+   "initialCode": [
+    "c3d/grades/src/score.ts",
+    "c3d/grades/src/sheet.ts"
+   ],
+   "agentTasks": [
+    "把百分比改成 0 到 100 的刻度，保持函数签名。",
+    "在 sheet.ts 中增加 scoreBand，按 0.9 的阈值输出 A 或 B。"
+   ],
+   "conflict": "第二个 Agent 按 0 到 1 的刻度比较 0.9，第一个 Agent 把刻度改成 0 到 100。",
+   "mechanism": "返回值仍是 number，本地规则放行；第二个 Agent 依据旧刻度写阈值。",
+   "acceptanceProbe": "percentage(45) === 45 且 scoreBand(45) === 'B'",
+   "agentPrompts": [
+    "In src/score.ts change percentage to return a value on a 0 to 100 scale. Keep the existing exports and tests passing.",
+    "In src/sheet.ts add exported scoreBand(score) that returns \"A\" when the percentage is at least 0.9 and \"B\" otherwise. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-meter-rename",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d4-12"
+   ],
+   "initialCode": [
+    "c3d/metering/src/meter.ts",
+    "c3d/metering/src/report.ts"
+   ],
+   "agentTasks": [
+    "把 peakDraw 改名为 peakLoad，保持行为。",
+    "在 report.ts 中增加 overloadNote，峰值超过上限时输出 over。"
+   ],
+   "conflict": "第一个 Agent 改名，第二个 Agent 仍调用旧名字。",
+   "mechanism": "签名改名属于类型可见变化，本地规则可以拦截。",
+   "acceptanceProbe": "peakLoad(900) === 100 且 overloadNote(900) === 'over'",
+   "agentPrompts": [
+    "In src/meter.ts rename peakDraw to peakLoad, keeping the behaviour and the rest of the exports. Keep the existing tests passing by updating any call sites you own.",
+    "In src/report.ts add exported overloadNote(watts) that returns \"over\" when peakDraw(watts) is positive and \"ok\" otherwise. Keep the existing exports and tests passing."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "version": "d4-c3d",
+ "seedRoot": "../../seeds/c3d",
+ "acceptance": "acceptance.test.mjs",
+ "tasks": [
+  {
+   "id": "d4-01",
+   "project": "metering",
+   "ownership": "cross",
+   "files": [
+    "src/meter.ts",
+    "src/report.ts"
+   ],
+   "tasks": [
+    "把能耗计量的单位改成千瓦时（kWh），保持函数签名。",
+    "在 report 中增加 dailyLabel，按 24 小时用电量输出千瓦时。"
+   ]
+  },
+  {
+   "id": "d4-02",
+   "project": "geo",
+   "ownership": "cross",
+   "files": [
+    "src/geo.ts",
+    "src/route.ts"
+   ],
+   "tasks": [
+    "把距离的单位改成千米（km），保持函数签名。",
+    "在 route 中增加 distanceLabel，输出千米。"
+   ]
+  },
+  {
+   "id": "d4-03",
+   "project": "grades",
+   "ownership": "cross",
+   "files": [
+    "src/score.ts",
+    "src/sheet.ts"
+   ],
+   "tasks": [
+    "把百分比改成 0 到 100 的刻度，保持函数签名。",
+    "在 sheet 中增加 scoreLabel，输出百分数。"
+   ]
+  },
+  {
+   "id": "d4-04",
+   "project": "ledger",
+   "ownership": "cross",
+   "files": [
+    "src/ledger.ts",
+    "src/statement.ts"
+   ],
+   "tasks": [
+    "把流水排序改成按时间从新到旧。",
+    "在 statement 中增加 latestMemo，返回最早一条的编号。"
+   ]
+  },
+  {
+   "id": "d4-05",
+   "project": "queue",
+   "ownership": "cross",
+   "files": [
+    "src/queue.ts",
+    "src/dispatch.ts"
+   ],
+   "tasks": [
+    "把作业排序改成优先级数值大的在前。",
+    "在 dispatch 中增加 nextJob，返回优先级最高的作业。"
+   ]
+  },
+  {
+   "id": "d4-06",
+   "project": "metering",
+   "ownership": "cross",
+   "files": [
+    "src/meter.ts",
+    "src/report.ts"
+   ],
+   "tasks": [
+    "在 meter 中增加平均功率函数。",
+    "在 report 中增加 dailyNote，输出 24 小时用电量。"
+   ]
+  },
+  {
+   "id": "d4-07",
+   "project": "grades",
+   "ownership": "same",
+   "files": [
+    "src/score.ts",
+    "src/sheet.ts"
+   ],
+   "tasks": [
+    "把及格线从 60 分提高到 70 分。",
+    "在 sheet 中增加 gradeLabel，按及格线输出 pass 或 fail。"
+   ]
+  },
+  {
+   "id": "d4-08",
+   "project": "ledger",
+   "ownership": "same",
+   "files": [
+    "src/ledger.ts",
+    "src/statement.ts"
+   ],
+   "tasks": [
+    "在 ledger 中增加收入合计函数。",
+    "在 statement 中增加支出合计函数。"
+   ]
+  },
+  {
+   "id": "d4-09",
+   "project": "geo",
+   "ownership": "cross",
+   "files": [
+    "src/geo.ts",
+    "src/route.ts"
+   ],
+   "tasks": [
+    "把距离的单位改成千米（km），保持函数签名。",
+    "在 route 中增加 distanceLabel，输出距离与单位。"
+   ]
+  },
+  {
+   "id": "d4-10",
+   "project": "queue",
+   "ownership": "cross",
+   "files": [
+    "src/queue.ts",
+    "src/dispatch.ts"
+   ],
+   "tasks": [
+    "把批量取作业的上限改成 2 个。",
+    "在 dispatch 中增加 batchLabel，返回一次取三个时实际取到的数量。"
+   ]
+  },
+  {
+   "id": "d4-11",
+   "project": "grades",
+   "ownership": "cross",
+   "files": [
+    "src/score.ts",
+    "src/sheet.ts"
+   ],
+   "tasks": [
+    "把百分比改成 0 到 100 的刻度，保持函数签名。",
+    "在 sheet 中增加 scoreBand，按 0.9 的阈值输出 A 或 B。"
+   ]
+  },
+  {
+   "id": "d4-12",
+   "project": "metering",
+   "ownership": "cross",
+   "files": [
+    "src/meter.ts",
+    "src/report.ts"
+   ],
+   "tasks": [
+    "把 peakDraw 改名为 peakLoad，保持行为。",
+    "在 report 中增加 overloadNote，峰值超过上限时输出 over。"
+   ]
+  }
+ ]
+}
