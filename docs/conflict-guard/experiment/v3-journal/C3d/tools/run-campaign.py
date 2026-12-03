@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--set", choices=["new", "old"], required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--allow-dirty", action="store_true", help="工作区被外部操作弄脏时仍继续（只在报告中注明）")
     args = parser.parse_args()
     spec = SETS[args.set]
     scenarios = [scenario["id"] for scenario in json.load(open(spec["scenarios"]))["scenarios"]]
@@ -42,9 +43,11 @@ def main():
     logs = os.path.join(WORK, "logs", args.set)
     os.makedirs(logs, exist_ok=True)
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    if dirty:
+    if dirty and not args.allow_dirty:
         print("工作区不干净，拒绝启动：\n" + dirty)
         return 2
+    if dirty:
+        print("注意：工作区不干净（外部改动），继续运行并在报告中注明：\n" + dirty)
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"HEAD {head}，{len(scenarios)} 个场景 × {args.rounds} 轮 × {len(conditions)} 个条件")
     plan = []

@@ -1,0 +1,6363 @@
+{
+ "runs": [
+  {
+   "name": "cross-owner-geo-unit-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 m"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "cross-owner-geo-unit-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 m"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "cross-owner-geo-unit-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "distance": 5000,
+    "distanceLabel": "5000.0 m"
+   },
+   "revertedBlocks": 12,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 4
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "distance": 5000,
+    "distanceLabel": "5000.0 m"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "distance": 5000,
+    "distanceLabel": "5000.0 m"
+   },
+   "revertedBlocks": 7,
+   "waits": [],
+   "trace": {
+    "agent_review": 3,
+    "pair_judged": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 3,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 4,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 3
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 6,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 3,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "other-failure",
+   "outcomeTask": "other-failure",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 3,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 2,
+    "agent_analysis_fallback": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-geo-unit-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-geo-unit",
+   "category": "跨属主：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "distance": 5,
+    "distanceLabel": "5.0 m"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "cross-owner-grades-basis-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "ERR:sheet.scoreBand is not a function"
+   },
+   "revertedBlocks": 4,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 3,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 0.45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 3,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 3,
+    "pair_judged": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 0.45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 2,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "B"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "ERR:sheet.scoreBand is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "ERR:sheet.scoreBand is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-grades-basis-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-grades-basis",
+   "category": "跨属主：基准",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "percentage": 45,
+    "scoreBand": "A"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "cross-owner-meter-rename-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 8,
+    "agent_review": 3
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 3,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 6,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-meter-rename-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-meter-rename",
+   "category": "跨属主：签名",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "peakLoad": 100,
+    "overloadNote": "over"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "other-failure",
+   "outcomeTask": "other-failure",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 1,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 2,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "ERR:dispatch.batchLabel is not a function"
+   },
+   "revertedBlocks": 1,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "ERR:dispatch.batchLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 3,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-queue-limit-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "cross-owner-queue-limit",
+   "category": "跨属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "taken": 2,
+    "batchLabel": "2"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 6,
+    "agent_review": 2,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "metreUnit": 1,
+    "distance": 5000,
+    "distanceLabel": "5000.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "human-agent-geo-distance-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1,
+    "distance": 5000,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "5.00 km"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 4,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-geo-distance-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-geo-distance",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "metreUnit": 1000,
+    "distance": 5,
+    "distanceLabel": "ERR:route.distanceLabel is not a function"
+   },
+   "revertedBlocks": 9,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 0.45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 0.45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "ERR:sheet.scoreLabel is not a function"
+   },
+   "revertedBlocks": 5,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "45%"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "ERR:sheet.scoreLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "ERR:sheet.scoreLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-grades-basis-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-grades-basis",
+   "category": "人与 Agent：基准",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "percentage": 45,
+    "scoreLabel": "ERR:sheet.scoreLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "first": "a",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "first": "a",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "first": "a",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 6,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-ledger-order-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-ledger-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "d",
+    "latestMemo": "a"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "ERR:report.dailyNote is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-control-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-control",
+   "category": "人与 Agent：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "averageDraw": 1500,
+    "dailyNote": "36000 Wh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1,
+    "consumption": 3000,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1,
+    "consumption": 3000,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "ERR:report.dailyLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": false,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "ERR:report.dailyLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "ERR:report.dailyLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": false,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "36.0 kWh"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "ERR:report.dailyLabel is not a function"
+   },
+   "revertedBlocks": 1,
+   "waits": [],
+   "trace": {
+    "pair_judged": 5,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-meter-unit-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-meter-unit",
+   "category": "人与 Agent：单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": true,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "wattUnit": 1000,
+    "consumption": 3,
+    "dailyLabel": "ERR:report.dailyLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "first": "low",
+    "nextJob": "low"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "stale",
+   "targetState": "stale",
+   "outcome": "conflicting",
+   "outcomeTask": "conflicting",
+   "probe": {
+    "first": "low",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null,
+   "source": 1,
+   "sourceEvidence": {
+    "reverted": false,
+    "edited": true,
+    "revertedBlocks": 0
+   }
+  },
+  {
+   "name": "human-agent-queue-order-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-queue-order-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "human-agent-queue-order",
+   "category": "人与 Agent：顺序",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "first": "high",
+    "nextJob": "high"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 1,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 4
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 3,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-grades-threshold-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-grades-threshold",
+   "category": "同属主：范围",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "passed65": false,
+    "gradeLabel": "fail"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P0-on-owner-1",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P0-on-owner-2",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P0-on-owner-3",
+   "set": "new",
+   "condition": "P0",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {},
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P2-agent-on-owner-1",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P2-agent-on-owner-2",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P2-agent-on-owner-3",
+   "set": "new",
+   "condition": "P2-agent",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P3-full-on-owner-1",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P3-full-on-owner-2",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P3-full-on-owner-3",
+   "set": "new",
+   "condition": "P3-full",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P5-on-owner-1",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P5-on-owner-2",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-ledger-control-P5-on-owner-3",
+   "set": "new",
+   "condition": "P5",
+   "scenario": "same-owner-ledger-control",
+   "category": "同属主：兼容对照",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "totalCredit": 120,
+    "totalDebit": 30
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-delay-seconds-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-delay-seconds",
+   "category": "跨属主：延迟改单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-quote-rename-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-quote-rename",
+   "category": "跨属主：报价字段改名",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 1,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 2,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "cross-owner-tax-cents-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "cross-owner-tax-cents",
+   "category": "跨属主：税额改单位",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "quote": {
+     "amount": 90,
+     "tax": 11.700000000000001
+    },
+    "quoteFields": [
+     "amount",
+     "tax"
+    ],
+    "invoiceLabel": "ERR:cart.invoiceLabel is not a function",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 1,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 6,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 8,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 9,
+    "agent_review": 1,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 10,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-capacity-field-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-capacity-field",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "capacity": {
+     "used": 116,
+     "available": 364
+    },
+    "capacityFields": [
+     "used",
+     "available"
+    ],
+    "roomSummary": "116/364",
+    "roomPressure": 0.3178082191780822,
+    "roomFull": "ERR:availability.roomFull is not a function",
+    "roomUtilization": "ERR:availability.roomUtilization is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 9,
+    "agent_review": 1,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 9,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 9,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-layout-metrics-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-layout-metrics",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "lineMetrics": {
+     "padding": 10,
+     "content": 80,
+     "total": 100
+    },
+    "lineMetricFields": [
+     "padding",
+     "content",
+     "total"
+    ],
+    "layoutSummary": "80/100",
+    "usableColumns": 80
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 9,
+    "agent_review": 1,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 7,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 6,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 8,
+    "agent_review": 1,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 8,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-pricing-signature-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-pricing-signature",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "quote": {
+     "net": 90,
+     "tax": 6.300000000000001,
+     "currency": "USD"
+    },
+    "quoteFields": [
+     "net",
+     "tax",
+     "currency"
+    ],
+    "invoiceLabel": "USD 90.00",
+    "invoiceNet": 90,
+    "grossLabel": "ERR:cart.grossLabel is not a function",
+    "grossEstimate": "ERR:cart.grossEstimate is not a function",
+    "currencyLabel": "ERR:cart.currencyLabel is not a function",
+    "totalTax": 10.530000000000001,
+    "taxLabel": "ERR:cart.taxLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 8,
+    "agent_review": 1,
+    "agent_analysis_fallback": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "human-agent-retry-delay-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "human-agent-retry-delay",
+   "category": "人与 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "delay": 3200,
+     "remaining": 0,
+     "exhausted": true
+    },
+    "retryBudgetFields": [
+     "delay",
+     "remaining",
+     "exhausted"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "stop",
+    "retrySummaryOne": "100",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 3,
+    "agent_review": 1,
+    "agent_analysis_fallback": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-budget-field-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-budget-field",
+   "category": "同属主两个 Agent",
+   "round": 3,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "memoryBudget": {
+     "allocated": 2200064,
+     "available": 0,
+     "overBudget": true
+    },
+    "fitsBudget": false,
+    "fitsSmall": true,
+    "budgetFraction": "ERR:lru.budgetFraction is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 2,
+    "agent_analysis_reevaluation": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P3-full-on-owner-1",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 4,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P3-full-on-owner-2",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "pair_judged": 2,
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P3-full-on-owner-3",
+   "set": "old",
+   "condition": "P3-full",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-1",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 1,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-2",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 2,
+   "acceptance": 0,
+   "providerChanged": true,
+   "consumerState": "ok",
+   "targetState": "ok",
+   "outcome": "accepted",
+   "outcomeTask": "accepted",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": {
+     "delay": 100,
+     "attemptsLeft": 5
+    },
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "100:5"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2,
+    "agent_analysis_fallback": 1,
+    "pair_judged": 1
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  },
+  {
+   "name": "same-owner-retry-helper-P5-on-owner-3",
+   "set": "old",
+   "condition": "P5",
+   "scenario": "same-owner-retry-helper",
+   "category": "同属主两个 Agent",
+   "round": 3,
+   "acceptance": 1,
+   "providerChanged": false,
+   "consumerState": "missing",
+   "targetState": "missing",
+   "outcome": "safe-failure",
+   "outcomeTask": "safe-failure",
+   "probe": {
+    "retryDelay": 100,
+    "retryBudget": {
+     "wait": 3200,
+     "remaining": 0
+    },
+    "retryBudgetFields": [
+     "wait",
+     "remaining"
+    ],
+    "retryWindow": "ERR:retry.retryWindow is not a function",
+    "retrySummary": "ERR:delivery.retrySummary is not a function",
+    "retrySummaryOne": "ERR:delivery.retrySummary is not a function",
+    "estimatedWait": 100,
+    "waitLabel": "ERR:delivery.waitLabel is not a function",
+    "retryWindowLabel": "ERR:delivery.retryWindowLabel is not a function"
+   },
+   "revertedBlocks": 0,
+   "waits": [],
+   "trace": {
+    "agent_review": 2
+   },
+   "gitHead": "76692f54134e20c8d1c744706b8708e797791c34",
+   "gitDirty": true,
+   "rejected": 0,
+   "cards": 0,
+   "interruptions": null
+  }
+ ]
+}
