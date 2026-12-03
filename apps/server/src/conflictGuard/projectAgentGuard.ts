@@ -17,6 +17,7 @@ interface RunState {
   forceRevert?: boolean;
   consecutiveRejection?: { opponent: string; count: number };
   judgements: Map<string, Map<string, { verdict: ZoneVerdict; pair: PairRecord["pair"] }>>;
+  reportedFallbacks: Set<string>;
 }
 export interface AgentGuardNotice { id: string; memberId: string; runId: string; summary: string; at: number }
 
@@ -61,7 +62,7 @@ export function createProjectAgentGuard(options: {
     options.changed();
   };
   function start(actor: AgentActor, baseline: Map<string, string>) {
-    runs.set(actor.runId, { actor, startedAt: options.clock.now(), baseline, files: new Map(), writes: [], warnings: [], judgements: new Map() });
+    runs.set(actor.runId, { actor, startedAt: options.clock.now(), baseline, files: new Map(), writes: [], warnings: [], judgements: new Map(), reportedFallbacks: new Set() });
     options.tracker.startAgent(actor);
     emit({ type: "agent_run_started", actor, baseline: Object.fromEntries(baseline) });
   }
@@ -70,12 +71,12 @@ export function createProjectAgentGuard(options: {
     const earliest = Math.min(...[...runs.values()].map((run) => run.startedAt));
     while (history.length && history[0]!.at < earliest) history.shift();
   }
-  async function evaluate(run: RunState, proposals: AgentTextProposal[], point: "T2" | "T3", signal: AbortSignal, active: ActiveChangeSet[], shadow = false, changedSymbols?: ReadonlyMap<string, ReadonlySet<string>>) {
+  async function evaluate(run: RunState, proposals: AgentTextProposal[], point: "T2" | "T3", signal: AbortSignal, active: ActiveChangeSet[], shadow = false, changedSymbols?: ReadonlyMap<string, ReadonlySet<string>>, latest?: () => { proposals: AgentTextProposal[]; active: ActiveChangeSet[] }) {
     const cacheKey = `${point}:${shadow}`;
     if (!run.judgements.has(cacheKey)) run.judgements.set(cacheKey, new Map());
     const resultCache = run.judgements.get(cacheKey)!;
     const reservations = new Map([...approved.values()].flat().map((entry) => [entry.proposal.file, entry.proposal.after]));
-    const result = await evaluateAgentChanges({ actor: run.actor, proposals, beforePair: options.beforePair, mergeShared: point === "T2" && !shadow, staticDal: options.staticDal, localOnlyJudgement: options.localOnlyJudgement, currentView: point === "T3", changedSymbols, bodyUnrelatedMaxAdjacentLines: options.bodyUnrelatedMaxAdjacentLines, active: mergeActiveChanges(active), files: { ...options.files, readFile: (file) => reservations.get(file) ?? options.current(file), listFiles: () => [...new Set([...options.files.listFiles(), ...reservations.keys()])], version: (file) => reservations.has(file) ? hash(reservations.get(file)!) : options.files.version(file) }, now: options.clock.now, signal, onError: (error) => emit({ type: "agent_guard_error", point, runId: run.actor.runId, reason: error instanceof Error ? error.message : String(error) }), onFallback: (event) => emit({ type: "agent_analysis_fallback", point, runId: run.actor.runId, ...event }), ...(options.adjudicate ? { adjudicate: (input, local, incoming) => options.adjudicate!(point, input, local, incoming) } : {}), onEvent(event) {
+    const result = await evaluateAgentChanges({ actor: run.actor, proposals, beforePair: options.beforePair, mergeShared: point === "T2" && !shadow, staticDal: options.staticDal, localOnlyJudgement: options.localOnlyJudgement, currentView: point === "T3", changedSymbols, bodyUnrelatedMaxAdjacentLines: options.bodyUnrelatedMaxAdjacentLines, active: mergeActiveChanges(active), files: { ...options.files, readFile: (file) => reservations.get(file) ?? options.current(file), listFiles: () => [...new Set([...options.files.listFiles(), ...reservations.keys()])], version: (file) => reservations.has(file) ? hash(reservations.get(file)!) : options.files.version(file) }, now: options.clock.now, signal, onError: (error) => emit({ type: "agent_guard_error", point, runId: run.actor.runId, reason: error instanceof Error ? error.message : String(error) }), onFallback: (event) => { const key = `${point}:${event.pairId}`; if (run.reportedFallbacks.has(key)) return; run.reportedFallbacks.add(key); emit({ type: "agent_analysis_fallback", point, runId: run.actor.runId, ...event }); }, ...(latest ? { latest, onReevaluation: (event) => emit({ type: "agent_analysis_reevaluation", point, runId: run.actor.runId, ...event }) } : {}), ...(options.adjudicate ? { adjudicate: (input, local, incoming) => options.adjudicate!(point, input, local, incoming) } : {}), onEvent(event) {
       const key = `${point}:${event.record.pair.id}`;
       const previous = decisions.get(key);
       const pair = { ...event.record.pair, id: key };
@@ -161,7 +162,7 @@ export function createProjectAgentGuard(options: {
     for (;;) {
       const changeSets = active();
       const revision = inputRevision(proposals, changeSets);
-      const result = await evaluate(run, proposals, point, signal, changeSets, false, changedSymbols);
+      const result = await evaluate(run, proposals, point, signal, changeSets, false, changedSymbols, () => ({ proposals: [...run.files.values()].map((proposal) => ({ ...proposal })), active: mergeActiveChanges(active()) }));
       options.refresh();
       if (signal.aborted || revision === inputRevision(proposals, active())) return result;
     }

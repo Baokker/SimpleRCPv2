@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import http from "node:http";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
@@ -31,7 +31,7 @@ const dataset = values.dataset === "d3" ? path.join(repository, "packages/confli
 interface TaskPair { id: string; project: string; ownership: "same" | "cross"; files: string[]; tasks: [string, string]; humanSide?: boolean; humanEdits?: Array<{ file: string; find: string; replace: string }>; acceptanceTask?: string; staggered?: boolean }
 const manifest = JSON.parse(await fs.readFile(path.join(dataset, "manifest.json"), "utf8")) as { version: string; seedRoot: string; acceptance: string; tasks: TaskPair[] };
 const scenarioTasks = values.scenarios ? await loadScenarioTasks(values.scenarios, manifest.tasks) : undefined;
-const selected = scenarioTasks ?? (values.tasks ? manifest.tasks.filter((task) => values.tasks!.split(",").includes(task.id)) : manifest.tasks);
+const selected = scenarioTasks ? (values.tasks ? scenarioTasks.filter((task) => values.tasks!.split(",").includes(task.id)) : scenarioTasks) : (values.tasks ? manifest.tasks.filter((task) => values.tasks!.split(",").includes(task.id)) : manifest.tasks);
 if (!selected.length) throw new Error("No tasks selected");
 if (values.tasks && selected.length !== new Set(values.tasks.split(",")).size) throw new Error("部分任务编号不存在");
 const agentRunsPerRound = selected.reduce((sum, task) => sum + (task.humanSide ? 1 : 2), 0);
@@ -41,6 +41,8 @@ const evidence = values.out ? path.resolve(values.out) : path.join(repository, `
 await fs.mkdir(evidence, { recursive: true });
 const temporaryRoot = path.join(repository, ".test-workspaces"); await fs.mkdir(temporaryRoot, { recursive: true });
 const root = await fs.mkdtemp(path.join(temporaryRoot, "stage8-agents-"));
+const gitHead = (await new Promise<string>((resolve) => { const child = spawn("git", ["rev-parse", "HEAD"], { cwd: repository }); let out = ""; child.stdout.on("data", (chunk) => { out += chunk; }); child.on("close", () => resolve(out.trim())); })) || "unknown";
+const gitStatus = (await new Promise<string>((resolve) => { const child = spawn("git", ["status", "--porcelain"], { cwd: repository }); let out = ""; child.stdout.on("data", (chunk) => { out += chunk; }); child.on("close", () => resolve(out.trim())); })) || "";
 const seedRoot = path.resolve(dataset, manifest.seedRoot);
 const portServer = http.createServer();
 await new Promise<void>((resolve) => portServer.listen(0, "127.0.0.1", resolve));
@@ -182,7 +184,7 @@ async function execute(task: TaskPair, round: number) {
   const guardEvents = runtime.conflictGuard ? await runtime.conflictGuard.exportTrace() : "";
   const guardCostUsd = guardEvents.split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((event) => event.type === "provider_call" && event.status !== "cache-hit").reduce((sum, event) => sum + (event.costUsd ?? 0), 0);
   await budget.consume("usd", agentCostUsd + guardCostUsd);
-  const result = redactSensitive({ taskId: task.id, project: task.project, ownership: task.ownership, policy: values.policy, injection: values.injection, arbitrationMode: values.arbitration, round, initialRunIds: runs.map((run) => run.id), humanInjection: task.humanSide ? { member: "virtual-human", edits: task.humanEdits ?? [], trigger: humanTrigger[0] ?? null, anchorMissing: humanTrigger.some((item) => item.kind === "anchor-missing") } : null, acceptance, arbitration: runtime.conflictGuard?.arbitration.stats() ?? null, cards: runtime.conflictGuard?.arbitration.cards.list() ?? [], intents: runtime.conflictGuard?.arbitration.board.list() ?? [], agentCostUsd, agentNativeCost, agentCurrency: prices.currency ?? "USD", guardCostUsd, unknownUsageRuns: traces.filter(({ run }) => !run.activity?.tokens).map(({ run }) => run.id), traces }, config.sensitiveValues);
+  const result = redactSensitive({ gitHead, gitDirty: gitStatus.length > 0, taskId: task.id, project: task.project, ownership: task.ownership, policy: values.policy, injection: values.injection, arbitrationMode: values.arbitration, round, initialRunIds: runs.map((run) => run.id), humanInjection: task.humanSide ? { member: "virtual-human", edits: task.humanEdits ?? [], trigger: humanTrigger[0] ?? null, anchorMissing: humanTrigger.some((item) => item.kind === "anchor-missing") } : null, acceptance, arbitration: runtime.conflictGuard?.arbitration.stats() ?? null, cards: runtime.conflictGuard?.arbitration.cards.list() ?? [], intents: runtime.conflictGuard?.arbitration.board.list() ?? [], agentCostUsd, agentNativeCost, agentCurrency: prices.currency ?? "USD", guardCostUsd, unknownUsageRuns: traces.filter(({ run }) => !run.activity?.tokens).map(({ run }) => run.id), traces }, config.sensitiveValues);
   await fs.writeFile(path.join(evidence, `${name}.json`), JSON.stringify(result, null, 2) + "\n");
   await fs.writeFile(path.join(evidence, `${name}.jsonl`), guardEvents);
   results.push({ name, taskId: task.id, ownership: task.ownership, round, success: acceptance.exitCode === 0, statuses: traces.map(({ run }) => run.status), rejected: traces.map(({ run }) => run.conflictGuard?.rejectedEdits ?? 0), interruptions: runtime.conflictGuard?.arbitration.stats() ?? null });

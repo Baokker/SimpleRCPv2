@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeDeepCall } from "../../scripts/deep-recorder.ts";
+import { describeDeepCall } from "../../scripts/deep-recorder.js";
 
 const body = {
   model: "MiniMax-M3",

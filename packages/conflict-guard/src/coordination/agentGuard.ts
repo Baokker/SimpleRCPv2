@@ -90,6 +90,9 @@ export async function evaluateAgentChanges(options: {
   adjudicate?(input: ZoneInput, local: ZoneVerdict, signal: AbortSignal): Promise<ZoneVerdict>;
   onEvent?(event: PairEvent & { symbols: Array<{ key: string; beforeHash: string; afterHash: string }> }): void;
   onFallback?(event: { pairId: string; reason: string; localDecision: Decision; localRuleId: string }): void;
+  // T3 预算到期后重新取输入做纯本地评估；返回调用时的最新 proposals 与活动修改。
+  latest?(): { proposals: AgentTextProposal[]; active: ActiveChangeSet[] };
+  onReevaluation?(event: { attempts: number; stable: boolean; previousDecision: Decision; decision: Decision; changed: boolean }): void;
   onError?(error: unknown): void;
 }) {
   if (options.staticDal && options.localOnlyJudgement) throw new Error("staticDal 与 localOnlyJudgement 不能同时打开");
@@ -97,10 +100,15 @@ export async function evaluateAgentChanges(options: {
   const endReview = options.currentView === true;
   const budgetExpired = () => endReview && options.signal.aborted && (options.signal.reason as { name?: string } | undefined)?.name === "TimeoutError";
   const analysisReason = (error: unknown) => error && typeof error === "object" && "status" in error ? String((error as { status: unknown }).status) : "error";
+  const fallbackReported = new Set<string>();
   const localFallback = (pairId: string, local: ZoneVerdict, reason: string): ZoneVerdict => {
     // 本地分析本身失败时保留原有兜底，不属于退回本地裁决。
     if (local.ruleId === "agent-analysis-unavailable") return local;
-    try { options.onFallback?.({ pairId, reason, localDecision: local.decision, localRuleId: local.ruleId }); } catch { /* 事件监听器隔离 */ }
+    // 每个修改对每次复检只报一次。
+    if (!fallbackReported.has(pairId)) {
+      fallbackReported.add(pairId);
+      try { options.onFallback?.({ pairId, reason, localDecision: local.decision, localRuleId: local.ruleId }); } catch { /* 事件监听器隔离 */ }
+    }
     return { ...local, ruleId: "agent-analysis-local-fallback", summary: `${guardText("深判未完成，按本地裁决处理。", "Deep judgment did not finish; using the local verdict.")} ${local.summary}`.trim() };
   };
   const proposals = options.proposals.map((proposal) => options.mergeShared ? mergeAgentProposal(proposal, options.files.readFile(proposal.file)) : proposal);
@@ -171,7 +179,30 @@ export async function evaluateAgentChanges(options: {
   // T3 预算到期时，汇总决定按补齐后的本地裁决计算，不再直接成为 lock。
   const aborted = options.signal.aborted && !budgetExpired();
   const decision: Decision = aborted || records.some((record) => record.verdict?.decision === "lock") ? "lock" : records.some((record) => record.verdict?.decision === "warn") ? "warn" : "allow";
-  return { decision, records, inputs, changeSet: own };
+  const outcome = { decision, records, inputs, changeSet: own };
+  // 预算到期后深判结果不可信：用最新的输入重新做一次纯本地评估，以它的结论返回。
+  if (endReview && budgetExpired() && options.latest) return await reevaluateLocally(options, outcome);
+  return outcome;
+}
+
+// T3 预算到期后的纯本地重评：每次取最新输入，最多 3 次；仍不稳定则保守 lock。
+async function reevaluateLocally(options: Parameters<typeof evaluateAgentChanges>[0], previous: { decision: Decision; records: PairRecord[]; inputs: ZoneInput[]; changeSet: ActiveChangeSet }) {
+  const revisionOf = (snapshot: { proposals: AgentTextProposal[]; active: ActiveChangeSet[] }) => agentInputRevision(snapshot.proposals, snapshot.active, (file) => options.files.readFile(file));
+  let last = previous as { decision: Decision; records: PairRecord[]; inputs: ZoneInput[]; changeSet: ActiveChangeSet };
+  let attempts = 0;
+  for (; attempts < 3; attempts += 1) {
+    const snapshot = options.latest!();
+    const revision = revisionOf(snapshot);
+    last = await evaluateAgentChanges({ ...options, proposals: snapshot.proposals, active: snapshot.active, adjudicate: undefined, latest: undefined, onReevaluation: undefined, resultCache: undefined, signal: new AbortController().signal });
+    if (revision === revisionOf(options.latest!())) {
+      const changed = previous.decision !== last.decision;
+      try { options.onReevaluation?.({ attempts: attempts + 1, stable: true, previousDecision: previous.decision, decision: last.decision, changed }); } catch { /* 事件监听器隔离 */ }
+      return last;
+    }
+  }
+  const result = { ...last, decision: "lock" as Decision };
+  try { options.onReevaluation?.({ attempts, stable: false, previousDecision: previous.decision, decision: result.decision, changed: previous.decision !== result.decision }); } catch { /* 事件监听器隔离 */ }
+  return result;
 }
 
 export function proposalFileChange(proposal: AgentTextProposal, at: number): FileChange {

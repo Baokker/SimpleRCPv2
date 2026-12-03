@@ -207,6 +207,173 @@ it("运行被取消等非预算中止保持原有行为", async () => {
   expect(fallbacks).toEqual([]);
 });
 
+const recheckWorkspace = async () => {
+  const libs = await replayLibraries();
+  const body = "export function price(value: number) { return value; }\n";
+  const bodyChanged = "export function price(value: number) { return value * 2; }\n";
+  const signatureChanged = "export function price(value: number, currency: string) { return value; }\n";
+  const cart = 'import { price } from "./pricing";\nexport function total() { return price(10); }\n';
+  const cartAfter = cart.replace("price(10)", "price(20)");
+  const width = "export function span(value: number) { return value; }\n";
+  const widthChanged = "export function span(value: number) { return value + 1; }\n";
+  const layout = 'import { span } from "./width";\nexport function columns() { return span(10); }\n';
+  const layoutAfter = layout.replace("span(10)", "span(20)");
+  // T3：Agent 的写入与对方已落地的修改都在磁盘上。
+  const state = new Map<string, string>([["pricing.ts", bodyChanged], ["cart.ts", cartAfter], ["width.ts", widthChanged], ["layout.ts", layoutAfter]]);
+  const provider = {
+    readLib: libs.readLib?.bind(libs),
+    listFiles: () => [...state.keys()],
+    readFile: (file: string) => state.get(file)!,
+    version: (file: string) => state.get(file)!
+  };
+  const human = (memberId: string) => ({ kind: "human" as const, memberId });
+  const change = (file: string, before: string, after: string) => ({ actor: human("alice"), status: "settled" as const, files: new Map([[file, proposalFileChange({ file, before, after }, 1)]]) });
+  return {
+    libs, provider, body, bodyChanged, signatureChanged, cart, cartAfter, width, widthChanged, layout, layoutAfter,
+    proposal: { file: "cart.ts", before: cart, after: cartAfter },
+    layoutProposal: { file: "layout.ts", before: layout, after: layoutAfter },
+    bodyChange: change("pricing.ts", body, bodyChanged),
+    signatureChange: change("pricing.ts", body, signatureChanged),
+    widthChange: { actor: human("carol"), status: "settled" as const, files: new Map([["width.ts", proposalFileChange({ file: "width.ts", before: width, after: widthChanged }, 1)]]) },
+    setPricing: (text: string) => state.set("pricing.ts", text),
+    setLayout: (text: string) => state.set("layout.ts", text)
+  };
+};
+
+const allowVerdict = { zone: "grey" as const, decision: "allow" as const, ruleId: "model-deep", summary: "合并后行为等价。", evidence: [], contractChanged: { left: false, right: false } };
+
+it("T3 预算期间他人改出黑区冲突：按最新输入重评并拦截", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+  const reevaluations: Array<{ stable: boolean; attempts: number; changed: boolean }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "recheck-black", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    latest: () => { workspace.setPricing(workspace.signatureChanged); return { proposals: [workspace.proposal], active: [workspace.signatureChange] }; },
+    onReevaluation: (event) => reevaluations.push(event)
+  });
+  expect(result.decision).toBe("lock");
+  expect(reevaluations).toEqual([expect.objectContaining({ stable: true, changed: true })]);
+});
+
+it("T3 预算期间新增灰区修改对：重评后为 warn", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+  const reevaluations: Array<{ stable: boolean }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "recheck-grey", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    latest: () => {
+      workspace.setLayout(workspace.layoutAfter);
+      return { proposals: [workspace.proposal, workspace.layoutProposal], active: [workspace.bodyChange, workspace.widthChange] };
+    },
+    onReevaluation: (event) => reevaluations.push(event)
+  });
+  expect(result.decision).toBe("warn");
+  expect(result.records).toHaveLength(2);
+  expect(reevaluations[0]!.stable).toBe(true);
+});
+
+it("T3 预算到期但输入未变：重评结论与 C3c 的本地兜底一致", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+  const reevaluations: Array<{ stable: boolean; changed: boolean }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "recheck-same", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    latest: () => ({ proposals: [workspace.proposal], active: [workspace.bodyChange] }),
+    onReevaluation: (event) => reevaluations.push(event)
+  });
+  expect(result.decision).toBe("warn");
+  expect(reevaluations).toEqual([expect.objectContaining({ stable: true, changed: false })]);
+});
+
+it("T3 重评期间输入连续变化：最多三次后保守 lock", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+  let calls = 0;
+  const reevaluations: Array<{ stable: boolean; attempts: number }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "recheck-unstable", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("timeout"), { status: "timeout" }); },
+    latest: () => {
+      calls += 1;
+      const signature = calls % 2 === 0;
+      workspace.setPricing(signature ? workspace.signatureChanged : workspace.bodyChanged);
+      return { proposals: [workspace.proposal], active: [signature ? workspace.signatureChange : workspace.bodyChange] };
+    },
+    onReevaluation: (event) => reevaluations.push(event)
+  });
+  expect(result.decision).toBe("lock");
+  expect(reevaluations).toEqual([expect.objectContaining({ stable: false, attempts: 3 })]);
+});
+
+it("深判返回 allow 后输入已变、预算到期：仍按最新输入重评", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  let calls = 0;
+  const reevaluations: Array<{ stable: boolean }> = [];
+  setTimeout(() => controller.abort(new DOMException("The operation timed out.", "TimeoutError")), 5);
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "recheck-allow", ownerId: "bob" },
+    proposals: [workspace.proposal, workspace.layoutProposal], active: [workspace.bodyChange, workspace.widthChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => {
+      calls += 1;
+      if (calls === 1) return allowVerdict;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      throw Object.assign(new Error("cancelled"), { status: "cancelled" });
+    },
+    latest: () => { workspace.setPricing(workspace.signatureChanged); return { proposals: [workspace.proposal, workspace.layoutProposal], active: [workspace.signatureChange, workspace.widthChange] }; },
+    onReevaluation: (event) => reevaluations.push(event)
+  });
+  expect(result.decision).toBe("lock");
+  expect(result.records.every((record) => record.verdict?.ruleId !== "model-deep")).toBe(true);
+  expect(reevaluations).toHaveLength(1);
+});
+
+it("T3 每个修改对每次复检只发一条 agent_analysis_fallback", async () => {
+  const workspace = await recheckWorkspace();
+  const controller = new AbortController();
+  const fallbacks: Array<{ pairId: string; reason: string }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "single-fallback", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: controller.signal, currentView: true,
+    adjudicate: async () => { controller.abort(new DOMException("The operation timed out.", "TimeoutError")); throw Object.assign(new Error("cancelled"), { status: "cancelled" }); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.decision).toBe("warn");
+  expect(fallbacks).toHaveLength(1);
+});
+
+it("T3 深判真正返回 invalid-format 时回退灰区 warn", async () => {
+  const workspace = await recheckWorkspace();
+  const fallbacks: Array<{ reason: string; localDecision: string }> = [];
+  const result = await evaluateAgentChanges({
+    actor: { kind: "agent", runId: "invalid-format", ownerId: "bob" },
+    proposals: [workspace.proposal], active: [workspace.bodyChange], files: workspace.provider,
+    now: () => 2, signal: new AbortController().signal, currentView: true,
+    adjudicate: async () => { throw Object.assign(new Error("invalid"), { status: "invalid-format" }); },
+    onFallback: (event) => fallbacks.push(event)
+  });
+  expect(result.decision).toBe("warn");
+  expect(result.records[0]!.verdict).toMatchObject({ decision: "warn", ruleId: "agent-analysis-local-fallback" });
+  expect(fallbacks).toEqual([expect.objectContaining({ reason: "invalid-format", localDecision: "warn" })]);
+});
+
 it("staticDal 与 localOnlyJudgement 不能同时打开", async () => {
   await expect(evaluateAgentChanges({
     actor: { kind: "agent", runId: "run-both", ownerId: "bob" },
