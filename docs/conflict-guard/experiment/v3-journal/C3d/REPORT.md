@@ -79,7 +79,7 @@ ADJUDICATION_BUDGET_SCOPE=v3-c3d node --import tsx scripts/bench-agents.ts \
   --tasks <场景 id> --out ../../.test-workspaces/v3-c3d/runs/new
 ```
 
-共 198 次运行（新 144、旧 54），对应 300 次 Agent 运行（新 216、旧 84：6 个人与 Agent 场景各 1 次、6 个双 Agent 场景各 2 次，每轮每条件如此）。新集于 12 月 3 日 16:41 至 12 月 4 日 03:24 完成，旧集 03:27 至 04:29 完成，未出现 429，未触发预算上限。
+共 198 次运行（新 144、旧 54）。预算台账记录 300 次 Agent 基础运行（含 T3 retry 时重新创建运行的次数），未超过上限 330。新集于 12 月 4 日 00:41 至 03:24（本地时间）完成，旧集 03:27 至 04:29 完成，未出现 429，未触发预算上限。
 
 预算 `v3-c3d`：fast 0、deep 149、agentBaseRuns 300、agentExecutionsIncludingFollowups 305、agentHttpRequests 3746、**USD 8.69**（上限 330／1500／360／40000／15）。所有运行记录 `gitHead: 76692f54`；新集 `gitDirty: false`，旧集 `gitDirty: true`（外部 stash pop 弄脏工作区，见局限）。
 
@@ -241,9 +241,9 @@ ADJUDICATION_BUDGET_SCOPE=v3-c3d node --import tsx scripts/bench-agents.ts \
 |---|---:|---:|---:|---:|---:|
 | 可见（签名改名 cross-owner-meter-rename） | 1 | 3 | 3 | 0 | 0 |
 | 兼容对照（human-agent-meter-control、same-owner-ledger-control） | 2 | 6 | 6 | 0 | 0 |
-| 不可见（单位、基准、顺序、范围共 8 个场景） | 8 | 24 | 14 | 2 | 8 |
+| 不可见（单位、基准、顺序、范围共 9 个场景） | 9 | 27 | 14 | 2 | 11 |
 
-- P3-full 在不可见的 8 个场景上 24 次全部通过、0 次不一致；P5 只有 14 次通过，2 次留下不一致代码，8 次安全失败。差距集中在人与 Agent 的 `human-agent-geo-distance`（P3-full 3/3，P5 0/3）、`human-agent-grades-basis`（3/3 对 0/3）与 `human-agent-meter-unit`（3/3 对 1/3）。
+- P3-full 在不可见的 9 个场景上 27 次全部通过、0 次不一致；P5 只有 14 次通过，2 次留下不一致代码，11 次安全失败。差距集中在人与 Agent 的 `human-agent-geo-distance`（P3-full 3/3，P5 0/3）、`human-agent-grades-basis`（3/3 对 0/3）与 `human-agent-meter-unit`（3/3 对 1/3）。
 - 兼容对照上 P5 没有误拒（两个对照 6 次全部通过、被拒写入 0），P3-full 同样全部通过；对照场景的误拒没有出现。
 - P5 的 11 次安全失败中有 11 次至少发生过一次写入被拒（P3-full 的 2 次里 1 次）：Agent 的写入被拦下后没有重新读取再适配，任务没有完成，但也没有留下不一致代码。
 
