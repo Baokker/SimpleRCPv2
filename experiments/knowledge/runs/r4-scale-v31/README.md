@@ -1,6 +1,6 @@
 # RQ3 补充实验 · 阶段 1–2（知识库、泄露修正、OpenCode 试跑）
 
-状态：阶段 3 暂停在阶段 A 第一段异常；已按反馈修正 C1s 目录范围、AGENTS.md 编辑权限与超时，等待确认后继续阶段 A。旧模板方案已作废：`knowledge-bench-r4` 分支 `r4-scaled-kb`（提交 `451fa73`）的 `library-200.json` / `library-500.json` 由两种固定模板生成，920 张卡片只差编号，不再用于任何实验；该 worktree 保留作记录，不删除、不引用。
+状态：阶段 1–3 全部完成；636/636 运行完成，最终结果见 [FINAL-REPORT.md](FINAL-REPORT.md)。旧模板方案已作废：`knowledge-bench-r4` 分支 `r4-scaled-kb`（提交 `451fa73`）的 `library-200.json` / `library-500.json` 由两种固定模板生成，920 张卡片只差编号，不再用于任何实验；该 worktree 保留作记录，不删除、不引用。
 
 ## 分支、提交与 manifest
 

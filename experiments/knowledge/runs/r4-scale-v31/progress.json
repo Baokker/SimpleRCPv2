@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T04:46:29.739Z",
+  "updatedAt": "2026-12-03T10:18:11.055Z",
   "stages": {
     "stage-a": {
       "completed": 294,
@@ -14,7 +14,7 @@
       "infraAborted": []
     },
     "stage-c": {
-      "completed": 42,
+      "completed": 96,
       "resultsFile": "formal/stage-c/results.jsonl",
       "infraAborted": []
     }
@@ -160,22 +160,22 @@
       "condition": "C1",
       "scale": 200,
       "kind": "trap",
-      "completed": 22,
+      "completed": 48,
       "planned": 48,
-      "remaining": 26
+      "remaining": 0
     },
     "C2@200": {
       "stage": "stage-c",
       "condition": "C2",
       "scale": 200,
       "kind": "trap",
-      "completed": 20,
+      "completed": 48,
       "planned": 48,
-      "remaining": 28
+      "remaining": 0
     }
   },
   "totals": {
-    "completed": 582,
+    "completed": 636,
     "planned": 636
   },
   "quotaAborted": [
