@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T03:32:55.707Z",
+  "updatedAt": "2026-12-03T04:46:29.739Z",
   "stages": {
     "stage-a": {
       "completed": 294,
@@ -14,7 +14,7 @@
       "infraAborted": []
     },
     "stage-c": {
-      "completed": 0,
+      "completed": 42,
       "resultsFile": "formal/stage-c/results.jsonl",
       "infraAborted": []
     }
@@ -160,22 +160,22 @@
       "condition": "C1",
       "scale": 200,
       "kind": "trap",
-      "completed": 0,
+      "completed": 22,
       "planned": 48,
-      "remaining": 48
+      "remaining": 26
     },
     "C2@200": {
       "stage": "stage-c",
       "condition": "C2",
       "scale": 200,
       "kind": "trap",
-      "completed": 0,
+      "completed": 20,
       "planned": 48,
-      "remaining": 48
+      "remaining": 28
     }
   },
   "totals": {
-    "completed": 540,
+    "completed": 582,
     "planned": 636
   },
   "quotaAborted": [
@@ -223,6 +223,16 @@
       "key": "R2-T08-C1-NT40-3",
       "at": "2026-12-02T09:18:39.215Z",
       "message": "Model quota interruption: {\"at\":\"2026-12-02T09:18:38.879Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"075f156e501b5dae9c9e0bbb8e71857e\\\"}\\n\"}"
+    },
+    {
+      "key": "R1-T07-C2-3",
+      "at": "2026-12-03T04:46:22.993Z",
+      "message": "Model quota interruption: {\"at\":\"2026-12-03T04:46:17.390Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"0760271917a20e2c8e1a0bc495b0b4db\\\"}\\n\"}"
+    },
+    {
+      "key": "R1-T08-C2-1",
+      "at": "2026-12-03T04:46:22.993Z",
+      "message": "Model quota interruption: {\"at\":\"2026-12-03T04:46:17.390Z\",\"status\":429,\"reason\":\"{\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"rate_limit_error\\\",\\\"message\\\":\\\"已达到 Token Plan 用量上限：请升级 Token Plan 套餐或购买积分补充用量。 (2056)\\\",\\\"http_code\\\":\\\"429\\\"},\\\"request_id\\\":\\\"0760271917a20e2c8e1a0bc495b0b4db\\\"}\\n\"}"
     }
   ]
 }
