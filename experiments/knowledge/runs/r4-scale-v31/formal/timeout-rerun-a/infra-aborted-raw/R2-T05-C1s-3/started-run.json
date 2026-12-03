@@ -1,0 +1,18 @@
+{
+  "projectId": "EhLBa7tY-p0I",
+  "memberId": "716eb9e6-0af0-42ae-bea4-b91ad31c579e",
+  "initiatorMemberId": "716eb9e6-0af0-42ae-bea4-b91ad31c579e",
+  "initiatorRole": "developer",
+  "participantId": "716eb9e6-0af0-42ae-bea4-b91ad31c579e",
+  "memberName": "member-a",
+  "prompt": "增加通过成员上下文查看 Agent run 详情的服务函数，供协作页面使用。输入 runStore、当前成员身份与 runId，处理访问权限并返回对应运行记录；不存在的记录抛出错误。增加调用这个函数的 JSON 展示转换函数。\n\n接口要求：在 `src/extracted/agent/agentRunStore.ts` 导出 `getRunForViewer(store,identity,runId)`，store 是 `AgentRunStore`，identity 包含 `projectId`、`memberId`、`displayName`、`role`。返回完整 `AgentRun`，保留 `id`、`projectId`、`memberId`、`memberName`、`prompt`、`status`、`runtime`、`createdAt` 以及其他已有字段。在 `src/extracted/agent/runView.ts` 导出 `buildRunView(store,identity,runId)`，返回 `{run}`，run 是前一个函数的结果。保留现有 `createAgentRunStore`、`create`、`get`、`update` 功能。",
+  "sessionId": "0jD60bxbR07S",
+  "sessionScope": "personal",
+  "status": "queued",
+  "runtime": "opencode",
+  "provider": "minimax",
+  "model": "MiniMax-M3",
+  "source": "agent-panel",
+  "id": "-KponBFy84uo",
+  "createdAt": "2026-12-03T14:07:02.311Z"
+}
