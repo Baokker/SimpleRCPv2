@@ -13,7 +13,7 @@ import {isQuotaFailure} from "./interruption.js";
 const {values, positionals} = parseArgs({allowPositionals: true, options: {
   config: {type: "string"}, out: {type: "string"}, tasks: {type: "string"}, conditions: {type: "string"}, pairs: {type: "string"},
   pilot: {type: "boolean", default: false}, sharedEpisode: {type: "boolean", default: false}, "shared-episode": {type: "boolean", default: false}, online: {type: "boolean", default: false}, calibration: {type: "boolean", default: false},
-  source: {type: "string"}, limit: {type: "string"}, variants: {type: "string"}, workspace: {type: "string"}, protocol: {type: "string"}, library: {type: "string"}, libraries: {type: "string"}
+  source: {type: "string"}, limit: {type: "string"}, variants: {type: "string"}, workspace: {type: "string"}, protocol: {type: "string"}, library: {type: "string"}, libraries: {type: "string"}, keys: {type: "string"}
 }});
 const command = positionals[0];
 if (!["verify", "k1", "k1-compare", "k2", "k3", "k4", "k5", "k7", "judge-stability", "summarize"].includes(command)) throw new Error("Command: verify|k1|k1-compare|k2|k3|k4|k5|k7|judge-stability|summarize");
@@ -74,7 +74,11 @@ if (command === "verify") {
       const conditions = (values.conditions?.split(",") ?? (values.pilot ? ["C0", "C2"] : allK3Conditions)) as K3Condition[];
       if (new Set(conditions).size !== conditions.length || conditions.some(condition => !allK3Conditions.includes(condition))) throw new Error("Invalid K3 conditions");
       const repetitions = values.pilot ? 1 : config.repetitions;
-      const combinations = tasks.flatMap(task => Array.from({length: repetitions}, (_, index) => conditions.map(condition => ({task, condition, repetition: index + 1}))).flat());
+      let combinations = tasks.flatMap(task => Array.from({length: repetitions}, (_, index) => conditions.map(condition => ({task, condition, repetition: index + 1}))).flat());
+      if (values.keys) {
+        const keys = new Set(values.keys.split(","));
+        combinations = combinations.filter(item => keys.has(`${item.task.id}-${item.condition}-${item.repetition}`));
+      }
       if (values.calibration) for (const task of data.tasks.filter(task => task.kind === "trap")) for (let repetition = 1; repetition <= 3; repetition++) {
         if (!combinations.some(item => item.task.id === task.id && item.condition === "C0" && item.repetition === repetition)) combinations.push({task, condition: "C0", repetition});
       }
