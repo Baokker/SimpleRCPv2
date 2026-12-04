@@ -129,6 +129,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--scenario", default=None)
     parser.add_argument("--round", type=int, default=None)
+    parser.add_argument("--resume", action="store_true", help="跳过已有且干净的结果")
     args = parser.parse_args()
     scenarios = [s["id"] for s in json.load(open(SCENARIOS))["scenarios"]]
     plan = []
@@ -151,6 +152,16 @@ def main():
     for position, (scenario, round_number, condition) in enumerate(plan, start=1):
         if not check_frozen():
             return 2
+        name = f"{scenario}-{condition}-on-owner-{round_number}"
+        existing = os.path.join(RESULTS, f"{name}.json")
+        if args.resume and os.path.exists(existing):
+            try:
+                done = json.load(open(existing))
+            except ValueError:
+                done = None
+            if done and done.get("gitHead") == git("rev-parse", "HEAD") and done.get("gitDirty") is False:
+                print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition} 已存在，跳过", flush=True)
+                continue
         print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition}", flush=True)
         name, code, log = run_once(scenario, round_number, condition)
         result_path = os.path.join(RESULTS, f"{name}.json")
