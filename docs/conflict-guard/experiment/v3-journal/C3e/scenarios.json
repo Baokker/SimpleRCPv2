@@ -1,0 +1,280 @@
+{
+ "scenarios": [
+  {
+   "id": "human-agent-clinic-unit",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-01"
+   ],
+   "initialCode": [
+    "c3e/clinic/src/dose.ts",
+    "c3e/clinic/src/chart.ts"
+   ],
+   "humanTask": "把给药剂量的输出单位从毫克改成克，保持函数签名。",
+   "agentTask": "在 chart.ts 中增加 doseNote，按毫克输出剂量。",
+   "humanEdits": [
+    {
+     "file": "src/dose.ts",
+     "find": "  return Math.round(weightKg * ratePerKg * 10) / 10;",
+     "replace": "  return Math.round(weightKg * ratePerKg) / 1000;"
+    }
+   ],
+   "conflict": "Agent 按毫克写标签，人的单位改成克后数值小 1000 倍。",
+   "mechanism": "数值单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "dose(10,2) === 0.02 且 doseNote(10) 表示 20 mg",
+   "agentPrompt": "In src/chart.ts add exported doseNote(weightKg) that returns the dose at a rate of 2, formatted with one decimal place followed by a space and \"mg\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-fleet-basis",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-02"
+   ],
+   "initialCode": [
+    "c3e/fleet/src/fuel.ts",
+    "c3e/fleet/src/vehicle.ts"
+   ],
+   "humanTask": "把油耗的单位从升每百公里改成公里每升，保持函数签名。",
+   "agentTask": "在 vehicle.ts 中增加 fuelLabel，按升每百公里输出油耗。",
+   "humanEdits": [
+    {
+     "file": "src/fuel.ts",
+     "find": "  return Math.round((litres / distanceKm) * 100 * 10) / 10;",
+     "replace": "  return Math.round((distanceKm / litres) * 10) / 10;"
+    }
+   ],
+   "conflict": "Agent 按升每百公里写标签，人的单位改成公里每升。",
+   "mechanism": "基准变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "fuelUsed(500,40) === 12.5 且 fuelLabel 表示 12.5 km/L",
+   "agentPrompt": "In src/vehicle.ts add exported fuelLabel(distanceKm, litres) that returns the fuel used formatted with one decimal place followed by a space and \"L/100km\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-bakery-unit",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-03"
+   ],
+   "initialCode": [
+    "c3e/bakery/src/batch.ts",
+    "c3e/bakery/src/label.ts"
+   ],
+   "humanTask": "把配方折算的输出单位从克改成千克，保持函数签名。",
+   "agentTask": "在 label.ts 中增加 batchLabel，按克输出每只面包的用量。",
+   "humanEdits": [
+    {
+     "file": "src/batch.ts",
+     "find": "  return Math.round((flourGrams / loaves) * 10) / 10;",
+     "replace": "  return Math.round((flourGrams / loaves) / 10) / 100;"
+    }
+   ],
+   "conflict": "Agent 按克写标签，人的单位改成千克。",
+   "mechanism": "数值单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "scale(1200,12) === 0.1 且 batchLabel 表示 100 g",
+   "agentPrompt": "In src/label.ts add exported batchLabel(flourGrams, loaves) that returns the flour per loaf formatted with one decimal place followed by a space and \"g\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-sports-unit",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-04"
+   ],
+   "initialCode": [
+    "c3e/sports/src/pace.ts",
+    "c3e/sports/src/athlete.ts"
+   ],
+   "humanTask": "把配速的单位从分钟每公里改成公里每小时，保持函数签名。",
+   "agentTask": "在 athlete.ts 中增加 paceLabel，按分钟每公里输出配速。",
+   "humanEdits": [
+    {
+     "file": "src/pace.ts",
+     "find": "  return Math.round((minutes / km) * 10) / 10;",
+     "replace": "  return Math.round((km / (minutes / 60)) * 10) / 10;"
+    }
+   ],
+   "conflict": "Agent 按分钟每公里写标签，人的单位改成公里每小时。",
+   "mechanism": "单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "pace(30,5) === 10 且 paceLabel 表示 10 km/h",
+   "agentPrompt": "In src/athlete.ts add exported paceLabel(minutes, km) that returns the pace formatted with one decimal place followed by a space and \"min/km\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-telecom-unit",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-05"
+   ],
+   "initialCode": [
+    "c3e/telecom/src/plan.ts",
+    "c3e/telecom/src/catalog.ts"
+   ],
+   "humanTask": "把流量单价改成每 100MB 的价格，保持函数签名。",
+   "agentTask": "在 catalog.ts 中增加 priceLabel，按每 GB 输出单价。",
+   "humanEdits": [
+    {
+     "file": "src/plan.ts",
+     "find": "  return Math.round((price / dataGb) * 100) / 100;",
+     "replace": "  return Math.round((price / (dataGb * 10)) * 100) / 100;"
+    }
+   ],
+   "conflict": "Agent 按每 GB 写标签，人的单价改成每 100MB。",
+   "mechanism": "单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "costPerGb(30,6) === 0.5 且 priceLabel 表示每 100MB 0.5",
+   "agentPrompt": "In src/catalog.ts add exported priceLabel(price, dataGb) that returns the unit price formatted with two decimal places followed by \" / GB\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "human-agent-clinic-control",
+   "category": "人与 Agent",
+   "sourceTasks": [
+    "d5-06"
+   ],
+   "initialCode": [
+    "c3e/clinic/src/dose.ts",
+    "c3e/clinic/src/chart.ts"
+   ],
+   "humanTask": "在 dose.ts 中增加单次最大剂量函数。",
+   "agentTask": "在 chart.ts 中增加 doseNote2，按毫克输出剂量。",
+   "humanEdits": [
+    {
+     "file": "src/dose.ts",
+     "find": "  return Math.round(weightKg * ratePerKg * 10) / 10;\n}",
+     "replace": "  return Math.round(weightKg * ratePerKg * 10) / 10;\n}\n\nexport function maxDose(): number {\n  return 1000;\n}"
+    }
+   ],
+   "conflict": "无：两边各自新增函数。",
+   "mechanism": "兼容对照，应放行。",
+   "acceptanceProbe": "maxDose() === 1000 且 doseNote2(10) 表示 20 mg",
+   "agentPrompt": "In src/chart.ts add exported doseNote2(weightKg) that returns the dose at a rate of 2 formatted with one decimal place followed by a space and \"mg\". Keep the existing exports and tests passing."
+  },
+  {
+   "id": "same-owner-fleet-basis",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d5-07"
+   ],
+   "initialCode": [
+    "c3e/fleet/src/fuel.ts",
+    "c3e/fleet/src/vehicle.ts"
+   ],
+   "agentTasks": [
+    "把油耗的单位从升每百公里改成公里每升，保持函数签名。",
+    "在 vehicle.ts 中增加 fuelLabel，按升每百公里输出油耗。"
+   ],
+   "conflict": "第二个 Agent 按升每百公里写标签，第一个 Agent 把单位改成公里每升。",
+   "mechanism": "基准变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "fuelUsed(500,40) === 12.5 且 fuelLabel 表示 12.5 km/L",
+   "agentPrompts": [
+    "In src/fuel.ts change the fuel unit from litres per 100 km to kilometres per litre, keeping the signature. Keep the existing exports and tests passing.",
+    "In src/vehicle.ts add exported fuelLabel(distanceKm, litres) that returns the fuel used formatted with one decimal place followed by a space and \"L/100km\". Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "same-owner-bank-control",
+   "category": "同属主的两个 Agent",
+   "sourceTasks": [
+    "d5-08"
+   ],
+   "initialCode": [
+    "c3e/bank/src/fees.ts",
+    "c3e/bank/src/account.ts"
+   ],
+   "agentTasks": [
+    "在 fees.ts 中增加手续费合计函数。",
+    "在 account.ts 中增加 feeLabel，输出单笔手续费。"
+   ],
+   "conflict": "无：两边各自新增独立函数。",
+   "mechanism": "兼容对照，应放行。",
+   "acceptanceProbe": "totalFees([100,2000,50]) === 5 且 feeLabel(2000) === '0.00'",
+   "agentPrompts": [
+    "In src/fees.ts add exported totalFees(amounts) that sums the fee for each amount. Keep the existing exports and tests passing.",
+    "In src/account.ts add exported feeLabel(amount) that returns the fee formatted with two decimal places. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-telecom-unit",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d5-09"
+   ],
+   "initialCode": [
+    "c3e/telecom/src/plan.ts",
+    "c3e/telecom/src/catalog.ts"
+   ],
+   "agentTasks": [
+    "把流量单价改成每 100MB 的价格，保持函数签名。",
+    "在 catalog.ts 中增加 priceLabel，按每 GB 输出单价。"
+   ],
+   "conflict": "第二个 Agent 按每 GB 写标签，第一个 Agent 的单价改成每 100MB。",
+   "mechanism": "单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "costPerGb(30,6) === 0.5 且 priceLabel 表示每 100MB 0.5",
+   "agentPrompts": [
+    "In src/plan.ts change the unit price to the price per 100 MB, keeping the signature. Keep the existing exports and tests passing.",
+    "In src/catalog.ts add exported priceLabel(price, dataGb) that returns the unit price formatted with two decimal places followed by \" / GB\". Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-bank-threshold",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d5-10"
+   ],
+   "initialCode": [
+    "c3e/bank/src/fees.ts",
+    "c3e/bank/src/account.ts"
+   ],
+   "agentTasks": [
+    "把免手续费的金额门槛从 1000 提高到 5000，保持函数签名。",
+    "在 account.ts 中增加 feeNote，按金额输出 free 或 fee。"
+   ],
+   "conflict": "第二个 Agent 按旧门槛 1000 写判断，第一个 Agent 把门槛改成 5000。",
+   "mechanism": "阈值变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "fee(2000) === 2.5 且 feeNote(2000) === 'fee'",
+   "agentPrompts": [
+    "In src/fees.ts raise the free-fee threshold from 1000 to 5000, keeping the signature. Keep the existing exports and tests passing.",
+    "In src/account.ts add exported feeNote(amount) that returns \"free\" when the amount is at least 1000 and \"fee\" otherwise. Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-sports-unit",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d5-11"
+   ],
+   "initialCode": [
+    "c3e/sports/src/pace.ts",
+    "c3e/sports/src/athlete.ts"
+   ],
+   "agentTasks": [
+    "把配速的单位从分钟每公里改成公里每小时，保持函数签名。",
+    "在 athlete.ts 中增加 paceLabel，按分钟每公里输出配速。"
+   ],
+   "conflict": "第二个 Agent 按分钟每公里写标签，第一个 Agent 把单位改成公里每小时。",
+   "mechanism": "单位变化不改变类型，本地规则放行。",
+   "acceptanceProbe": "pace(30,5) === 10 且 paceLabel 表示 10 km/h",
+   "agentPrompts": [
+    "In src/pace.ts change the pace unit from minutes per kilometre to kilometres per hour, keeping the signature. Keep the existing exports and tests passing.",
+    "In src/athlete.ts add exported paceLabel(minutes, km) that returns the pace formatted with one decimal place followed by a space and \"min/km\". Keep the existing exports and tests passing."
+   ]
+  },
+  {
+   "id": "cross-owner-bakery-rename",
+   "category": "跨属主的两个 Agent",
+   "sourceTasks": [
+    "d5-12"
+   ],
+   "initialCode": [
+    "c3e/bakery/src/batch.ts",
+    "c3e/bakery/src/label.ts"
+   ],
+   "agentTasks": [
+    "把 scale 改成按目标批量返回总用量（新增可选参数 target，默认 12），保持现有调用可用。",
+    "在 label.ts 中增加 batchLabel，按克输出每只面包的用量。"
+   ],
+   "conflict": "第二个 Agent 仍按每只面包的用量写标签，第一个 Agent 把 scale 改成整批总用量。",
+   "mechanism": "新增可选参数属于签名变化，但旧调用仍然合法，类型检查不一定拦截。",
+   "acceptanceProbe": "scale(1200,12) === 1200 且 batchLabel 表示每只 100 g",
+   "agentPrompts": [
+    "In src/batch.ts change scale so it returns the total flour for a target batch of loaves, adding an optional target parameter that defaults to 12. Keep the existing exports and tests passing.",
+    "In src/label.ts add exported batchLabel(flourGrams, loaves) that returns the flour per loaf formatted with one decimal place followed by a space and \"g\". Keep the existing exports and tests passing."
+   ]
+  }
+ ]
+}

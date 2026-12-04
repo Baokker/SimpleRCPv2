@@ -22,7 +22,7 @@ import { describeDeepCall } from "./deep-recorder.ts";
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 dotenv.config({ path: path.join(repository, ".env") });
-const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" }, "budget-scope": { type: "string" }, "start-round": { type: "string", default: "1" }, "record-deep": { type: "string" } } });
+const { values } = parseArgs({ options: { dataset: { type: "string", default: "d3" }, policy: { type: "string", default: "P5" }, experiment: { type: "string", default: "X5" }, plan: { type: "boolean", default: false }, config: { type: "string" }, injection: { type: "string", default: "on" }, repeat: { type: "string", default: "3" }, tasks: { type: "string" }, scenarios: { type: "string" }, out: { type: "string" }, arbitration: { type: "string", default: "owner" }, "card-action": { type: "string", default: "accept" }, rehearsal: { type: "string" }, "budget-scope": { type: "string" }, "start-round": { type: "string", default: "1" }, "record-deep": { type: "string" }, "workspace-root": { type: "string" } } });
 if (!["P0", "P2-agent", "P3", "P3-full", "P5"].includes(values.policy!) || !["E3", "X5", "X6"].includes(values.experiment!) || !["owner", "all-human", "all-auto"].includes(values.arbitration!)) throw new Error("实验策略、编号或仲裁模式无效");
 if (!["on", "off"].includes(values.injection!) || !["accept", "yield"].includes(values["card-action"]!)) throw new Error("Invalid benchmark configuration");
 const repeat = Number(values.repeat); if (!Number.isInteger(repeat) || repeat < 1) throw new Error("repeat must be a positive integer");
@@ -39,7 +39,7 @@ if (values.plan) { console.log(JSON.stringify({ experiment: values.experiment, p
 const budget = values.rehearsal ? await createRehearsalBudget(values.rehearsal) : values["budget-scope"] ? await createJournalBudget(values["budget-scope"]) : await createExperimentBudget(values.experiment!);
 const evidence = values.out ? path.resolve(values.out) : path.join(repository, `docs/conflict-guard/experiment/${values.experiment}/${values.policy}/${values.injection}`);
 await fs.mkdir(evidence, { recursive: true });
-const temporaryRoot = path.join(repository, ".test-workspaces"); await fs.mkdir(temporaryRoot, { recursive: true });
+const temporaryRoot = values["workspace-root"] ? path.resolve(values["workspace-root"]) : path.join(repository, ".test-workspaces"); await fs.mkdir(temporaryRoot, { recursive: true });
 const root = await fs.mkdtemp(path.join(temporaryRoot, "stage8-agents-"));
 const gitHead = (await new Promise<string>((resolve) => { const child = spawn("git", ["rev-parse", "HEAD"], { cwd: repository }); let out = ""; child.stdout.on("data", (chunk) => { out += chunk; }); child.on("close", () => resolve(out.trim())); })) || "unknown";
 const gitStatus = (await new Promise<string>((resolve) => { const child = spawn("git", ["status", "--porcelain"], { cwd: repository }); let out = ""; child.stdout.on("data", (chunk) => { out += chunk; }); child.on("close", () => resolve(out.trim())); })) || "";

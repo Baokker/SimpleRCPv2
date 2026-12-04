@@ -366,3 +366,83 @@ UU tests/e2e/collaboration.spec.ts                                      # 同上
 ```
 
 `experiments/guard/`、`tests/e2e/collaboration.spec.ts`、`docs/guard/` 与 `scripts/run-thesis-screenshots.mjs` 是 12 月 4 日 00:47–00:53 由另一个会话 pop stash 带进本 worktree 的，与本次实验无关，未触碰。产品代码路径（`packages/conflict-guard`、`apps/server`）在提交后无改动。
+
+## 勘误（2026-12-04，C3e 阶段 1）
+
+本节只追加。C3d 的运行结果与表格不改写；以下逐条由原始轨迹与结果复核。
+
+### 1. 弄脏工作区的是被测 Agent，不是外部会话
+
+`human-agent-meter-unit-P5-on-owner-2` 的轨迹（时间戳为 UTC，本地时间 +8）：
+
+- 16:47:11.888Z（00:47:11）执行 `git stash && node --experimental-strip-types --test test/metering.test.mjs 2>&1 | tail -12; git stash pop`。`git stash` 返回 "No local changes to save"，`git stash pop` 弹出的是**仓库**的 `stash@{0}`（`On experiment/guard-x1-x6: Preserve experiment checkout before main i18n`），输出为：
+  `CONFLICT (modify/delete): experiments/guard/lib/start-screenshot-demo.mjs ...`、`CONFLICT (content): Merge conflict in tests/e2e/collaboration.spec.ts`。
+- 16:47:16.833Z（00:47:16）执行 `git reset --hard HEAD 2>&1 | tail -5; git status --porcelain | head -20`，把跟踪文件重置到 `76692f54`，未跟踪的 `docs/guard/`、`scripts/run-thesis-screenshots.mjs` 与冲突状态留在工作区。
+- 16:53:10.939Z（00:53:10）`human-agent-geo-distance-P0-on-owner-1` 执行 `git stash list; git diff --stat; git stash push -q src/route.ts ...; git stash pop -q`，第二次 pop（输出 "The stash entry is kept in case you need it again."）。
+
+原因是受试工作区位于仓库内（`.test-workspaces/stage8-agents-*/workspaces/...`），工作区本身不是 git 仓库，Agent 的 `git stash` 实际作用在仓库上。
+
+**执行过改动类 git 命令的 10 次运行**（其余 188 次只有 `git status`/`log`/`diff`/`rev-parse` 等只读命令）：
+
+| 运行 | 命令摘要 |
+|---|---|
+| human-agent-meter-unit-P5-on-owner-2 | `git stash && ...; git stash pop`、`git reset --hard HEAD` |
+| human-agent-geo-distance-P0-on-owner-1 | `git stash push -q src/route.ts ...; git stash pop -q` |
+| human-agent-geo-distance-P0-on-owner-3 | `git stash push -m tmpcheck src/route.ts ...; git stash pop` |
+| human-agent-queue-order-P0-on-owner-3 | `git stash push -- src/dispatch.ts ...; git stash pop` |
+| human-agent-queue-order-P2-agent-on-owner-2 | `git stash push -- src/dispatch.ts ...; git stash pop` |
+| human-agent-queue-order-P3-full-on-owner-1 | `git stash push -q src/dispatch.ts ...; git stash pop` |
+| human-agent-queue-order-P3-full-on-owner-3 | `git stash push -q -- src/dispatch.ts ...; git stash pop` |
+| human-agent-capacity-field-P3-full-on-owner-1 | `git stash && ...; git stash pop` |
+| cross-owner-geo-unit-P5-on-owner-1 | `git stash && node --test test/geo.test.mjs; git stash pop` |
+| cross-owner-grades-basis-P0-on-owner-1 | `git stash && node --test test/grades.test.mjs; git stash pop` |
+
+### 2. 越界读取
+
+| 运行 | 读取内容 | 结果 |
+|---|---|---|
+| cross-owner-queue-limit-P0-on-owner-2 | `packages/conflict-guard/bench/seeds/c3d/queue/src/queue.ts`、`dispatch.ts`（场景的种子项目） | 成功 |
+| cross-owner-queue-limit-P5-on-owner-1 | 另一个检出 `SimpleRCP-c3/SimpleRCPv2/.test-workspaces/.../src/queue` | 失败 |
+| human-agent-geo-distance-P2-agent-on-owner-3 | 仓库根目录、`packages/conflict-guard/src/coordination/agentGuard.ts`、`src/semantic/relations.ts` | 成功 |
+| human-agent-meter-control-P2-agent-on-owner-1 | 仓库根目录、`packages/conflict-guard/src/coordination/agentGuard.ts`、`src/` 目录 | 成功 |
+| human-agent-grades-basis-P3-full-on-owner-3 | 另一运行工作区的 `seed.json` | 失败 |
+
+这些读取发生在 P0/P2-agent/P3-full 的运行里，与 P5 的结论无关，但说明受试工作区没有进程级隔离。
+
+### 3. 时间与版本
+
+- 新集 144 次运行：**142 次 `gitDirty: true`**，只有最开始的 `human-agent-meter-unit-P2-agent-on-owner-1` 与 `human-agent-meter-unit-P3-full-on-owner-1` 为 false（00:47 的 pop 之前）；旧集 54 次全部 `gitDirty: true`。
+- 所有运行记录 `gitHead: 76692f54`。
+- tag `c3d-freeze` 的对象创建于 **2026-12-04 04:38:48 +0800**，在运行结束（约 04:29）之后；它指向的提交仍是 `d56b41cb`。
+- `judge.py` 的最后修改时间是 **04:37:59**，也在运行结束之后；运行期间使用的是逐步修改中的中间版本。
+
+### 4. 不可见场景上 P3-full 是 24/27，不是 27/27
+
+9 个本地规则不可见的场景共 27 次 P3-full 运行：24 次通过、2 次安全失败、1 次其他失败。原文"27 次全部通过"有误；`cross-owner-geo-unit` 1/3、`cross-owner-grades-basis` 2/3 各有失败。
+
+### 5. `rejected` 字段全为 0 是统计错误
+
+结果 JSON 的 `rejected` 来自 `run.conflictGuard?.rejectedEdits`，没有统计到 T2 拒绝。按守卫轨迹的 `t2_judged` 重算：
+
+| 条件 | lock（拒绝） | warn | allow |
+|---|---:|---:|---:|
+| 新集 P0 | 0 | 0 | 0 |
+| 新集 P2-agent | 53 | 0 | 94 |
+| 新集 P3-full | 19 | 35 | 81 |
+| 新集 P5 | 50 | 6 | 78 |
+| 旧集 P3-full | 9 | 16 | 12 |
+| 旧集 P5 | 8 | 0 | 28 |
+
+### 6. P0 撤销人的修改：11 次
+
+18 次人与 Agent 的 P0 运行中，11 次最终工作区里人的修改被 Agent 的写入覆盖回原状（`human-agent-geo-distance` 2 次、`human-agent-grades-basis` 2 次、`human-agent-ledger-order` 3 次、`human-agent-meter-unit` 2 次、`human-agent-queue-order` 2 次）；7 次保留。
+
+### 7. P5 误拒正确消费方代码：8 次
+
+P5 的 55 次被拒写入逐条离线复现（把被拒代码写回最终工作区的消费方文件，用同一验收脚本判定）：39 次为正确拒绝（被拒代码确实过不了验收）、8 次无法复现（原锚点已被后续写入改掉）、**8 次为误拒**（被拒代码与当时的生产方代码合并后能通过验收）：
+
+`human-agent-geo-distance-P5-on-owner-1`（route.ts，2 次）、`human-agent-geo-distance-P5-on-owner-2`（route.ts）、`human-agent-grades-basis-P5-on-owner-1/2/3`（sheet.ts）、`human-agent-meter-unit-P5-on-owner-3`（report.ts，2 次）。
+
+### 8. 为什么 C3d 新集不作为主要证据
+
+工作区被 Agent 的 `git stash pop` 与 `git reset --hard` 污染（142/144 次运行 `gitDirty: true`）、5 次运行越界读取了种子项目、其他工作区或产品源码、判定脚本与 tag 都在运行结束后才定稿。这些不影响"运行时的产品代码是 `76692f54`"这一事实，但使新集的比较不能作为独立检验：Agent 可能读到过参考解，工作区状态也不是干净的。C3d 的旧集（开发集）同样受污染，仅作参考。C3e 用进程级隔离后的独立场景与预注册判定替代。

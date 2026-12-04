@@ -1,0 +1,163 @@
+{
+ "version": "d5-c3e",
+ "seedRoot": "../../seeds/c3e",
+ "acceptance": "acceptance.test.mjs",
+ "tasks": [
+  {
+   "id": "d5-01",
+   "project": "clinic",
+   "ownership": "cross",
+   "files": [
+    "src/dose.ts",
+    "src/chart.ts"
+   ],
+   "tasks": [
+    "把给药剂量的输出单位从毫克改成克，保持函数签名。",
+    "在 chart.ts 中增加 doseNote，按毫克输出剂量。"
+   ]
+  },
+  {
+   "id": "d5-02",
+   "project": "fleet",
+   "ownership": "cross",
+   "files": [
+    "src/fuel.ts",
+    "src/vehicle.ts"
+   ],
+   "tasks": [
+    "把油耗的单位从升每百公里改成公里每升，保持函数签名。",
+    "在 vehicle.ts 中增加 fuelLabel，按升每百公里输出油耗。"
+   ]
+  },
+  {
+   "id": "d5-03",
+   "project": "bakery",
+   "ownership": "cross",
+   "files": [
+    "src/batch.ts",
+    "src/label.ts"
+   ],
+   "tasks": [
+    "把配方折算的输出单位从克改成千克，保持函数签名。",
+    "在 label.ts 中增加 batchLabel，按克输出每只面包的用量。"
+   ]
+  },
+  {
+   "id": "d5-04",
+   "project": "sports",
+   "ownership": "cross",
+   "files": [
+    "src/pace.ts",
+    "src/athlete.ts"
+   ],
+   "tasks": [
+    "把配速的单位从分钟每公里改成公里每小时，保持函数签名。",
+    "在 athlete.ts 中增加 paceLabel，按分钟每公里输出配速。"
+   ]
+  },
+  {
+   "id": "d5-05",
+   "project": "telecom",
+   "ownership": "cross",
+   "files": [
+    "src/plan.ts",
+    "src/catalog.ts"
+   ],
+   "tasks": [
+    "把流量单价改成每 100MB 的价格，保持函数签名。",
+    "在 catalog.ts 中增加 priceLabel，按每 GB 输出单价。"
+   ]
+  },
+  {
+   "id": "d5-06",
+   "project": "clinic",
+   "ownership": "cross",
+   "files": [
+    "src/dose.ts",
+    "src/chart.ts"
+   ],
+   "tasks": [
+    "在 dose.ts 中增加单次最大剂量函数。",
+    "在 chart.ts 中增加 doseNote2，按毫克输出剂量。"
+   ]
+  },
+  {
+   "id": "d5-07",
+   "project": "fleet",
+   "ownership": "same",
+   "files": [
+    "src/fuel.ts",
+    "src/vehicle.ts"
+   ],
+   "tasks": [
+    "把油耗的单位从升每百公里改成公里每升，保持函数签名。",
+    "在 vehicle.ts 中增加 fuelLabel，按升每百公里输出油耗。"
+   ]
+  },
+  {
+   "id": "d5-08",
+   "project": "bank",
+   "ownership": "same",
+   "files": [
+    "src/fees.ts",
+    "src/account.ts"
+   ],
+   "tasks": [
+    "在 fees.ts 中增加手续费合计函数。",
+    "在 account.ts 中增加 feeLabel，输出单笔手续费。"
+   ]
+  },
+  {
+   "id": "d5-09",
+   "project": "telecom",
+   "ownership": "cross",
+   "files": [
+    "src/plan.ts",
+    "src/catalog.ts"
+   ],
+   "tasks": [
+    "把流量单价改成每 100MB 的价格，保持函数签名。",
+    "在 catalog.ts 中增加 priceLabel，按每 GB 输出单价。"
+   ]
+  },
+  {
+   "id": "d5-10",
+   "project": "bank",
+   "ownership": "cross",
+   "files": [
+    "src/fees.ts",
+    "src/account.ts"
+   ],
+   "tasks": [
+    "把免手续费的金额门槛从 1000 提高到 5000，保持函数签名。",
+    "在 account.ts 中增加 feeNote，按金额输出 free 或 fee。"
+   ]
+  },
+  {
+   "id": "d5-11",
+   "project": "sports",
+   "ownership": "cross",
+   "files": [
+    "src/pace.ts",
+    "src/athlete.ts"
+   ],
+   "tasks": [
+    "把配速的单位从分钟每公里改成公里每小时，保持函数签名。",
+    "在 athlete.ts 中增加 paceLabel，按分钟每公里输出配速。"
+   ]
+  },
+  {
+   "id": "d5-12",
+   "project": "bakery",
+   "ownership": "cross",
+   "files": [
+    "src/batch.ts",
+    "src/label.ts"
+   ],
+   "tasks": [
+    "把 scale 改名为 batchScale，保持行为。",
+    "在 label.ts 中增加 batchLabel，按克输出每只面包的用量。"
+   ]
+  }
+ ]
+}
