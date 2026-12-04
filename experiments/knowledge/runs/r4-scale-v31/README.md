@@ -358,6 +358,24 @@ C2 注入 5 张卡片、2,230 字符、558 token；目标卡 `R1-T01-target` 由
 - 新卡片比原 40 张长 30–50 字，长度分布没有完全对齐；这是为了保留真实标识符、原因与适用范围而做的取舍。
 - 本阶段没有 Agent 运行，因此没有 phase 3 意义上的 `raw/<组合>/`；C1 token 请求只用于测量上下文规模，不作为实验条件。
 
-## 下一步
+## 阶段 2 结束时的下一步（已完成）
 
-阶段 2 已完成 OpenCode 读取规则验证和 C1@500/C2@500 试跑；C1s 在 1.18.31 上不可行，等待确认替代方案。阶段 3 按 22 任务 × 3 次重复运行矩阵，并加入 C1-NT@40、C1-NT@500、C2-NT@500。
+阶段 2 已完成 OpenCode 读取规则验证和 C1@500/C2@500 试跑；C1s 在 1.18.31 上不可行，后改为 C1s-prompt。阶段 3 已完成 636/636，结果见 [FINAL-REPORT.md](FINAL-REPORT.md)。
+
+## 文件与配置哈希
+
+`configHash` 的计算方式是 `SHA-256(JSON.stringify(configuration.json 的 config 字段))`，与 `experiments/knowledge/common.ts` 的 `digest` 一致。各阶段行级 `configHash` 均与该阶段配置文件一致。
+
+| 阶段 | 配置文件 | configHash | 文件首次记录 commit |
+| --- | --- | --- | --- |
+| A（500） | `formal/stage-a/configuration.json` | `ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2` | `42d4a028` |
+| B（40） | `formal/stage-b/configuration.json` | `ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2` | `0d319584` |
+| C（200） | `formal/stage-c/configuration.json` | `ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2` | `1ef13ac7` |
+| timeout 重跑 A | `formal/timeout-rerun-a/configuration.json` | `ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2` | `e83210f9` |
+| timeout 重跑 B | `formal/timeout-rerun-b/configuration.json` | `ee74218945a9c243921cbe99ee894f463f0dc4ffac001c507a20ee84960a10f2` | `f32e4b6d` |
+
+阶段 B、C 的 `configuration.json` 补交于本次提交；运行时使用的就是这些文件，内容在运行后没有改动（行级 `configHash` 全部匹配）。阶段 B、C 的 `server-configuration.json` 与 `runtime-status.json` 也补交于本次提交；`runtime-status.json` 只含 `apiKeyConfigured: true`，不含密钥本身。
+
+`formal/stage-a/failure.json` 记录的是 2026-11-30T16:33Z 一次 **CLI 段级** `k3` 命令失败（`fetch failed`），属于服务端/代理中断，不是某个 Agent 运行的结果；对应运行的记录与补跑在 `formal/stage-a/results.jsonl` 和 `raw/` 中。
+
+原始记录不进入公开仓库：`formal/*/quota-aborted-raw/`、`formal/*/infra-aborted-raw/`（含 `timeout-rerun-a`）约 46 MB，已被 `.gitignore` 忽略，本地保留。它们与 `raw/` 一样可能含提示词、trace 和本机路径，不提交。
