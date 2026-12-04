@@ -36,6 +36,22 @@ def git(*args):
     return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True).stdout.strip()
 
 
+PROTOCOL_PATHS = [
+    "docs/conflict-guard/experiment/v3-journal/C3e/scenarios.json",
+    "docs/conflict-guard/experiment/v3-journal/C3e/PROTOCOL.md",
+    "docs/conflict-guard/experiment/v3-journal/C3e/tools/judge.py",
+    "docs/conflict-guard/experiment/v3-journal/C3e/tools/prove-scenarios.mjs",
+    "packages/conflict-guard/bench/datasets/d5-c3e",
+    "packages/conflict-guard/bench/seeds/c3e",
+]
+
+
+def protocol_unchanged(since):
+    """since 与 HEAD 之间协议文件是否逐字节相同。"""
+    completed = subprocess.run(["git", "-C", ROOT, "diff", "--quiet", since, "HEAD", "--", *PROTOCOL_PATHS])
+    return completed.returncode == 0
+
+
 def check_frozen():
     head = git("rev-parse", "HEAD")
     frozen = git("rev-parse", f"{FROZEN}^{{commit}}")
@@ -172,7 +188,7 @@ def main():
                 done = json.load(open(existing))
             except ValueError:
                 done = None
-            if done and done.get("gitHead") == git("rev-parse", "HEAD") and done.get("gitDirty") is False and not invalid_result(existing):
+            if done and done.get("gitHead") and done.get("gitDirty") is False and protocol_unchanged(done["gitHead"]) and not invalid_result(existing):
                 print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition} 已存在，跳过", flush=True)
                 continue
         print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition}", flush=True)
