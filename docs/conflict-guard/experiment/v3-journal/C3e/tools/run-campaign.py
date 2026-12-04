@@ -105,6 +105,19 @@ def preserve(name):
         shutil.rmtree(root, ignore_errors=True)
 
 
+def invalid_result(path):
+    """结果里出现 429 的 Agent 失败即视为无效，恢复后补跑。"""
+    try:
+        result = json.load(open(path))
+    except (ValueError, OSError):
+        return True
+    for trace in result.get("traces", []):
+        run = trace.get("run") or {}
+        if run.get("status") == "failed" and "429" in json.dumps(run.get("failure") or {}):
+            return True
+    return False
+
+
 def run_once(scenario, round_number, condition):
     name = f"{scenario}-{condition}-on-owner-{round_number}"
     os.makedirs(os.path.join(AGENT_DATA, name), exist_ok=True)
@@ -159,7 +172,7 @@ def main():
                 done = json.load(open(existing))
             except ValueError:
                 done = None
-            if done and done.get("gitHead") == git("rev-parse", "HEAD") and done.get("gitDirty") is False:
+            if done and done.get("gitHead") == git("rev-parse", "HEAD") and done.get("gitDirty") is False and not invalid_result(existing):
                 print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition} 已存在，跳过", flush=True)
                 continue
         print(f"[{position}/{len(plan)}] {scenario} r{round_number} {condition}", flush=True)
