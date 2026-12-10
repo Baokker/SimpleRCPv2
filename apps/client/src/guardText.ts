@@ -14,12 +14,12 @@ const RULE_TEXT: Record<string, string> = {
   "hard.owner.git-clean": "会删除未跟踪文件的 git clean",
   "hard.legacy-dangerous": "这条命令属于危险命令",
   "classify.unknown": "平台不认识这条命令，需要人确认",
-  "agent.default": "Agent 发起的这类操作需要发起人确认",
-  "agent.unknown-tool": "Agent 使用了平台不认识的工具",
-  "agent.initiator-offline": "发起这个 Agent 的成员已离线",
-  "agent.run-cancelled": "这次 Agent 任务已被停止",
-  "guard.run-cancelled": "这次 Agent 任务已被停止",
-  "native.platform-ask": "Agent 请你确认这项操作",
+  "agent.default": "智能体发起的这类操作需要发起人确认",
+  "agent.unknown-tool": "智能体使用了平台无法识别的工具",
+  "agent.initiator-offline": "发起智能体任务的成员已离线",
+  "agent.run-cancelled": "这次智能体任务已停止",
+  "guard.run-cancelled": "这次智能体任务已停止",
+  "native.platform-ask": "智能体请你确认这项操作",
   "approval.remembered": "同一类命令此前已经批准过",
   "owner.self-command": "负责人自己执行的命令"
 };

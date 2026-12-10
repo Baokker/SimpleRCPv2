@@ -21,7 +21,7 @@ export const guardRuleLabels: Record<string, string> = {
   "model-deep": "由深判模型研判",
   "model-unavailable": "模型研判未完成",
   "policy-error": "检查未完成",
-  "agent-analysis-unavailable": "Agent 研判未完成",
+  "agent-analysis-unavailable": "智能体研判未完成",
   "no-relation": "修改之间没有关联",
   "p0-no-coordination": "直接放行修改",
   "p1-same-file": "同时修改同一文件",
@@ -31,8 +31,8 @@ export const guardRuleLabels: Record<string, string> = {
 
 export const guardCheckLabels = {
   T1: "人的修改检查",
-  T2: "Agent 写入前检查",
-  T3: "Agent 任务完成后复检"
+  T2: "智能体写入前检查",
+  T3: "智能体任务完成后复检"
 };
 
 export function ruleName(ruleId?: string) {
@@ -42,7 +42,7 @@ export function ruleName(ruleId?: string) {
 export function readableGuardText(text: string) {
   let result = text;
   for (const [identifier, label] of Object.entries(guardRuleLabels)) result = result.replaceAll(identifier, label);
-  return result.replace(/\bT[123]\b/g, (identifier) => guardCheckLabels[identifier as keyof typeof guardCheckLabels]);
+  return result.replace(/\bT[123]\b/g, (identifier) => guardCheckLabels[identifier as keyof typeof guardCheckLabels]).replace(/\bAgent\b/g, "智能体");
 }
 
 export function zoneName(zone: "white" | "black" | "grey") {

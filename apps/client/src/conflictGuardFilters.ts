@@ -4,7 +4,7 @@ import { guardActorKey } from "./conflictGuardPresentation";
 export type PairKind = "human-human" | "human-agent" | "agent-agent";
 export interface GuardListFilter { kinds: PairKind[]; mine: boolean }
 export const pairKindLabels: Record<PairKind, string> = {
-  "human-human": "人之间", "human-agent": "人与 Agent", "agent-agent": "Agent 之间"
+  "human-human": "人之间", "human-agent": "人与智能体", "agent-agent": "智能体之间"
 };
 
 export function actorIsMine(actor: GuardActorRef, memberId?: string) {

@@ -187,14 +187,14 @@ test("human collaborators share code, cursors, chat, activity, and terminal", as
   await handleNextDialog(
     ada,
     "confirm",
-    "Large files may slow down collaboration",
+    "打开大文件可能降低协作速度",
     "dismiss",
     () => ada.getByTestId("file-target/generated/large.js").click()
   );
   await expect(
     ada.getByTestId("close-tab-target/generated/large.js")
   ).toHaveCount(0);
-  await handleNextDialog(ada, "confirm", "Large files", "accept", () =>
+  await handleNextDialog(ada, "confirm", "打开大文件", "accept", () =>
     ada.getByTestId("file-target/generated/large.js").click()
   );
   await expect(

@@ -40,6 +40,7 @@ import { pendingKnowledgeSeen } from "./knowledgePresentation";
 import { acknowledgeConflictWarning, getConflictGuardState, getServerInfo } from "./api";
 import type { ConflictGuardState } from "./conflictGuardTypes";
 import { conflictWarning, humanConflict } from "./conflictGuardPresentation";
+import { readableGuardText } from "./conflictGuardLabels";
 import { CollaborationPanel } from "./components/CollaborationPanel";
 import { GuardBadge, ReadableText } from "./components/ConflictGuardText";
 import { EditorArea, type OpenFile } from "./components/EditorArea";
@@ -403,7 +404,7 @@ function WorkspacePage({
             setLlmJudging(false);
             if (message.approval.decision.approvers !== "self" && (message.approval.noApprover || message.approval.approverIds.includes(joined.member.id))) {
               setUnseenApprovalIds((current) => new Set(current).add(message.approval.id));
-              setGuardNotice({ title: message.approval.noApprover ? "没有负责人在线" : `${membersRef.current.find((candidate) => candidate.id === message.approval.request.memberId)?.displayName ?? "协作者"} 的${message.approval.request.source === "agent" ? " Agent " : "命令"}请求需要你在团队标签页审批`, detail: message.approval.request.command ?? message.approval.request.paths?.join(", ") ?? "有一条请求在等待审批", tone: "approval" });
+              setGuardNotice({ title: message.approval.noApprover ? "没有负责人在线" : `${membersRef.current.find((candidate) => candidate.id === message.approval.request.memberId)?.displayName ?? "协作者"} 的${message.approval.request.source === "agent" ? "智能体" : "命令"}请求需要你在团队标签页审批`, detail: message.approval.request.command ?? message.approval.request.paths?.join(", ") ?? "有一条请求在等待审批", tone: "approval" });
             }
           }
           if (message.type === "guard_approval_resolved") {
@@ -537,7 +538,7 @@ function WorkspacePage({
               ...current,
               [message.runId]: [...new Set([...(current[message.runId] ?? []), message.cardId])]
             }));
-            showWorkspaceNotice("有新的知识卡片可供当前 Agent 任务参考。");
+            showWorkspaceNotice("有新的知识卡片可供当前智能体任务参考。");
           }
           if (message.type === "agent_run_updated") {
             setAgentRuns((current) => {
@@ -703,7 +704,7 @@ function WorkspacePage({
       const id = `agent:${notice.id}`;
       if (seenT0WarningsRef.current.has(id)) continue;
       seenT0WarningsRef.current.add(id);
-      showWorkspaceNotice(notice.summary);
+      showWorkspaceNotice(readableGuardText(notice.summary));
     }
     if (state.mode !== "rules" && state.mode !== "full") return;
     const memberId = sessionStorage.getItem(`simplercp.memberId.${projectId}`) ?? identity.memberId;
@@ -865,7 +866,7 @@ function WorkspacePage({
       }
       if (result.status === "large") {
         const shouldLoad = window.confirm(
-          `${path} is ${formatBytes(result.size)}. Large files may slow down collaboration. Open it anyway?`
+          `${path} 的大小为 ${formatBytes(result.size)}。打开大文件可能降低协作速度。仍要打开吗？`
         );
         if (!shouldLoad) return;
         result = await readWorkspaceFile(projectId, path, true);
@@ -1382,8 +1383,8 @@ function WorkspacePage({
           className="theme-toggle"
           type="button"
           onClick={onToggleTheme}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-label={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
+          title={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
           data-testid="theme-toggle"
         >
           {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}

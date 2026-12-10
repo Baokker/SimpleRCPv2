@@ -380,7 +380,7 @@ test.describe("knowledge UI review", () => {
     }
     await panel.getByRole("button", { name: "知识动态", exact: true }).click();
     await panel.getByLabel("动态类别").selectOption("application");
-    await expect(panel).toContainText("Agent 任务参考了「README，请全部使用英文」");
+    await expect(panel).toContainText("智能体任务参考了「README，请全部使用英文」");
     for (const theme of ["light", "dark"]) {
       if (await page.locator("html").getAttribute("data-theme") !== theme) await page.getByTestId("theme-toggle").click();
       await page.screenshot({ path: `${screenshotDirectory}/S6-UI-13-activity-${theme}.png` });
@@ -843,7 +843,8 @@ test.describe("knowledge stage 3", () => {
     await editor.getByRole("button", { name: "取消", exact: true }).click();
     await first.getByRole("button", { name: "知识卡片", exact: true }).click();
     await first.getByLabel("筛选范围").selectOption("all");
-    await first.locator(".knowledge-card-summary").filter({ hasText: "成员改写了协作者的内容" }).first().click();
+    await first.getByLabel("知识排序").selectOption("updatedAt");
+    await first.locator(".knowledge-card-summary").filter({ hasText: "成员改写了协作者的内容" }).first().click({ timeout: 10_000 });
     await first.getByRole("button", { name: "确认", exact: true }).click();
     const reviewer = first.getByRole("dialog", { name: "知识卡片编辑器" });
     await expect(reviewer).toContainText("原始证据");
@@ -946,7 +947,7 @@ test.describe("knowledge stage 4", () => {
     await expect(page.getByTestId("agent-selected-run")).toContainText("done", { timeout: 20_000 });
     await expect(page.getByTestId("agent-knowledge-reference")).toContainText("Agent project rule");
     await expect(page.getByTestId("agent-knowledge-reference")).not.toContainText("Agent project rule optional");
-    await expect(page.getByTestId("agent-selected-run").locator(".agent-run-metadata .ui-badge")).toHaveText("Completed");
+    await expect(page.getByTestId("agent-selected-run").locator(".agent-run-metadata .ui-badge")).toHaveText("已完成");
     await expect(page.getByTestId("agent-selected-run").locator(".agent-run-model")).toContainText("模型");
     await expect(page.getByTestId("agent-knowledge-post-check")).toContainText("未发现已知问题");
     for (const theme of ["dark", "light"]) {
@@ -978,7 +979,7 @@ test.describe("knowledge stage 4", () => {
     await expect(card.locator(".agent-run-model")).toContainText("模型");
     await expect(card.locator(".run-status-completed")).toBeVisible({ timeout: 100_000 });
     await expect(page.getByTestId("chat-agent-knowledge-post-check").last()).toContainText("未发现已知问题");
-    await expect(page.getByTestId("chat-transcript").locator(".chat-author-role").last()).toHaveText("Developer");
+    await expect(page.getByTestId("chat-transcript").locator(".chat-author-role").last()).toHaveText("开发者");
     for (const theme of ["dark", "light"]) {
       if (await page.locator("html").getAttribute("data-theme") !== theme) await page.getByTestId("theme-toggle").click();
       await expect(reference).toHaveCSS("border-radius", "6px");
@@ -1053,8 +1054,8 @@ test.describe("knowledge stage 5", () => {
     await expect.poll(() => second.getByTestId("knowledge-unread").isVisible(), { timeout: 30_000 }).toBe(true);
     await first.getByRole("button", { name: "待处理", exact: true }).click();
     await second.getByRole("button", { name: "待处理", exact: true }).click();
-    await expect(first.getByTestId("knowledge-inbox")).toContainText("成员在 src/hello.ts 上改写了 Agent 的内容");
-    await expect(second.getByTestId("knowledge-inbox")).toContainText("成员在 src/hello.ts 上改写了 Agent 的内容");
+    await expect(first.getByTestId("knowledge-inbox")).toContainText("成员在 src/hello.ts 上改写了智能体的内容");
+    await expect(second.getByTestId("knowledge-inbox")).toContainText("成员在 src/hello.ts 上改写了智能体的内容");
     await first.screenshot({ path: `${screenshotDirectory}/S5-1-agent-revised-inbox-ada.png` });
     await second.screenshot({ path: `${screenshotDirectory}/S5-1-agent-revised-inbox-bob.png` });
     await first.close();

@@ -34,16 +34,16 @@ test("Agent receives a rejection and retries while the human remains editable", 
     const declaration = (from: string, to: string) => `src/cart.ts:${encodeURIComponent(from)}=>${encodeURIComponent(to)}`;
     await bob.getByTestId("agent-prompt").fill(`fake-edit=${declaration("applyDiscount(amount, 0.1)", "applyDiscount(amount + 1, 0.1)")} fake-on-reject=${declaration("applyDiscount(amount, 0.1)", 'applyDiscount(amount, 0.1, "CNY")')} fake-delay=300`);
     await bob.getByTestId("agent-run-submit").click();
-    await expect(bob.getByTestId("agent-message-list")).toContainText("Completed", { timeout: 20000 });
+    await expect(bob.getByTestId("agent-message-list")).toContainText("已完成", { timeout: 20000 });
     await expect(bob.getByTestId("agent-guard-result")).toContainText(shadow ? "修改被拒绝 0 次" : "修改被拒绝 1 次");
     if (!shadow) await expect(bob.getByTestId("agent-last-rejection")).toContainText("函数签名");
     await expect(alice.locator(".conflict-frozen-range")).toHaveCount(0);
     await expect(alice.getByTestId("conflict-card")).toHaveCount(0);
     await edit(alice, "src/pricing.ts", "price * (1 - rate)", "price * (1 - rate) + 0");
     await alice.getByTestId("conflict-history").locator(":scope > summary").click();
-    await expect(alice.getByTestId("agent-conflict-record").first()).toContainText(shadow ? "若启用将被拒绝" : "Agent 写入前检查");
+    await expect(alice.getByTestId("agent-conflict-record").first()).toContainText(shadow ? "若启用将被拒绝" : "智能体写入前检查");
     await alice.getByTestId("agent-conflict-record").first().locator(":scope > summary").click();
-    await expect(alice.getByTestId("agent-conflict-record").first()).toContainText("Bob 的 Agent");
+    await expect(alice.getByTestId("agent-conflict-record").first()).toContainText("Bob 的智能体");
     const content = await bob.evaluate(async (projectId) => {
       const response = await fetch(`/api/projects/${projectId}/workspace/file?path=src%2Fcart.ts`, { headers: { "X-SimpleRCP-Member": sessionStorage.getItem(`simplercp.memberId.${projectId}`)! } });
       return response.json();
@@ -85,8 +85,8 @@ test("the later Agent receives a rejection for an active Agent dependency", asyn
       await bob.getByTestId("conflict-history").locator(":scope > summary").click();
       await bob.getByTestId("agent-conflict-record").first().locator(":scope > summary").click();
       await expect(bob.getByTestId("agent-conflict-record").first()).toContainText("改了函数签名");
-      await expect(bob.getByTestId("agent-conflict-record").first()).toContainText("Alice 的 Agent");
-      await bob.getByTestId("owner-intent-card").getByRole("button", { name: "让我的 Agent 让路" }).click();
+      await expect(bob.getByTestId("agent-conflict-record").first()).toContainText("Alice 的智能体");
+      await bob.getByTestId("owner-intent-card").getByRole("button", { name: "让我的智能体让路" }).click();
       await expect(bob.getByTestId("owner-intent-card")).toHaveCount(0);
       await expect(bob.getByTestId("conflict-tab-count")).toHaveCount(0);
       const content = await bob.request.get(`/api/projects/${id}/workspace/file?path=src%2Fcart.ts`, { headers: { "X-SimpleRCP-Member": await memberId(bob, id) } }).then((response) => response.json());
@@ -95,9 +95,9 @@ test("the later Agent receives a rejection for an active Agent dependency", asyn
     } else {
       await expect(bob.getByTestId("agent-guard-result")).toContainText("修改被拒绝 1 次", { timeout: 20000 });
       await expect(bob.getByTestId("agent-last-rejection")).toContainText(/signature|函数签名/);
-      await expect(bob.getByTestId("agent-last-rejection")).toContainText("Alice 的 Agent");
+      await expect(bob.getByTestId("agent-last-rejection")).toContainText("Alice 的智能体");
     }
-    await expect(alice.getByTestId("agent-message-list")).toContainText("Completed", { timeout: 20000 });
+    await expect(alice.getByTestId("agent-message-list")).toContainText("已完成", { timeout: 20000 });
     await saveEvidence("agent-agent", alice, id, { laterEditRejected: true });
   } finally { await context.close(); }
 });
@@ -115,8 +115,8 @@ test("the owner sees a T3 withdrawal when the dependency changes during the run"
     await expect.poll(async () => (await guardState(alice, id)).activeSymbols.some((set: { actor: { kind: string } }) => set.actor.kind === "agent")).toBe(true);
     await edit(alice, "src/pricing.ts", "rate: number)", "rate: number, currency: string)");
     await expect(bob.getByTestId("agent-guard-result")).toContainText("已撤回修改", { timeout: 20000 });
-    await expect(bob.getByTestId("agent-message-list")).toContainText("Completed");
-    await expect(bob.getByTestId("workspace-notice")).toContainText("已撤回 Agent 的");
+    await expect(bob.getByTestId("agent-message-list")).toContainText("已完成");
+    await expect(bob.getByTestId("workspace-notice")).toContainText("已撤回 智能体 的");
     const content = await bob.request.get(`/api/projects/${id}/workspace/file?path=src%2Fcart.ts`, { headers: { "X-SimpleRCP-Member": await memberId(bob, id) } }).then((response) => response.json());
     expect(content.content).toContain("let amount = 0;");
     await expect(alice.locator(".conflict-frozen-range")).toHaveCount(0);

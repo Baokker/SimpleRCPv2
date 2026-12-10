@@ -6,7 +6,7 @@ import {
   updateAgentSettings
 } from "../api";
 import type { AgentRuntimeStatus, AgentSettingsResponse } from "../types";
-import { titleCase } from "../format";
+import { agentRuntimeLabels } from "../format";
 
 export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
   const [settings, setSettings] = useState<AgentSettingsResponse>();
@@ -33,7 +33,7 @@ export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
         setError(
           nextError instanceof Error
             ? nextError.message
-            : "Agent settings could not be loaded"
+            : "无法读取智能体设置"
         );
       });
     return () => {
@@ -56,7 +56,7 @@ export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
       setError(
         nextError instanceof Error
           ? nextError.message
-          : "Agent settings could not be saved"
+          : "无法保存智能体设置"
       );
     } finally {
       setSaving(false);
@@ -73,14 +73,14 @@ export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
         <div className="workspace-dialog-heading">
           <div className="agent-settings-title">
             <Bot size={17} />
-            <h2>Agent settings</h2>
+            <h2>智能体设置</h2>
           </div>
           <button
             type="button"
             className="icon-button"
             onClick={onClose}
-            aria-label="Close Agent settings"
-            title="Close"
+            aria-label="关闭智能体设置"
+            title="关闭"
           >
             <X size={16} />
           </button>
@@ -89,25 +89,25 @@ export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
         {runtime ? (
           <dl className="agent-settings-facts">
             <div>
-              <dt>Runtime</dt>
+              <dt>运行状态</dt>
               <dd>
-                OpenCode {titleCase(runtime.state)}
+                OpenCode {agentRuntimeLabels[runtime.state]}
               </dd>
             </div>
-            {runtime.version ? <div><dt>Version</dt><dd>v{runtime.version}</dd></div> : null}
-            {runtime.modelChangePending ? <div><dt>Model</dt><dd>模型变更将在当前任务完成后生效</dd></div> : null}
-            <div><dt>Provider</dt><dd>{provider === "minimax" ? "MiniMax" : "DeepSeek"}</dd></div>
+            {runtime.version ? <div><dt>版本</dt><dd>v{runtime.version}</dd></div> : null}
+            {runtime.modelChangePending ? <div><dt>模型</dt><dd>模型变更会在当前任务结束后生效</dd></div> : null}
+            <div><dt>模型服务</dt><dd>{provider === "minimax" ? "MiniMax" : "DeepSeek"}</dd></div>
             <div>
-              <dt>API Key</dt>
-              <dd>{settings?.apiKeyConfigured ? "Configured" : "Missing"}</dd>
+              <dt>API 密钥</dt>
+              <dd>{settings?.apiKeyConfigured ? "已配置" : "未配置"}</dd>
             </div>
           </dl>
         ) : (
-          <p>Checking OpenCode</p>
+          <p>正在检查 OpenCode</p>
         )}
 
         <label>
-          <span>Model</span>
+          <span>模型</span>
           <input
             value={model}
             onChange={(event) => setModel(event.target.value)}
@@ -123,19 +123,19 @@ export function AgentSettingsDialog({ onClose }: { onClose(): void }) {
             onChange={(event) => setEnabled(event.target.checked)}
             disabled={!settings}
           />
-          <span>Enable Agent</span>
+          <span>启用智能体</span>
         </label>
 
         {error ? <p className="workspace-dialog-error">{error}</p> : null}
         <div className="workspace-dialog-actions">
-          <button type="button" onClick={onClose}>Cancel</button>
+          <button type="button" onClick={onClose}>取消</button>
           <button
             className="primary"
             type="submit"
             disabled={!settings || saving || !model.trim()}
             data-testid="agent-settings-save"
           >
-            {saving ? "Saving" : "Save"}
+            {saving ? "正在保存" : "保存"}
           </button>
         </div>
       </form>

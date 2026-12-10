@@ -39,7 +39,7 @@ import type {
   RoomMember,
   WorkspaceNode
 } from "../types";
-import { formatTime, titleCase } from "../format";
+import { agentRunLabels, agentRuntimeLabels, formatTime } from "../format";
 import { GuardBadge, GuardMetrics, ReadableText } from "./ConflictGuardText";
 
 const ACTIVE_STATUSES = new Set<AgentRun["status"]>(["queued", "running"]);
@@ -227,7 +227,7 @@ export function AgentPanel({
     setSessionCreating(true);
     try {
       const response = await createAgentSession(projectId, {
-        title: sessionTitle.trim() || "新的 Agent 会话"
+        title: sessionTitle.trim() || "新的智能体会话"
       });
       setSessions((current) => [response.session, ...current]);
       setSelectedSessionId(response.session.id);
@@ -304,7 +304,7 @@ export function AgentPanel({
     try {
       const result = await readWorkspaceFile(projectId, path);
       if (result.status !== "text") {
-        throw new Error("Agent context accepts text files smaller than 1 MB");
+        throw new Error("智能体可读取小于 1 MB 的文本文件");
       }
       toggleContext(path);
       setContextMenuOpen(false);
@@ -341,10 +341,10 @@ export function AgentPanel({
     } catch (error) { onErrorRef.current(error); }
   }
 
-  const runtimeLabel = runtime ? `OpenCode ${({ ready: "已就绪", starting: "启动中", stopped: "已停止", error: "出错", unavailable: "不可用" } as Record<string, string>)[runtime.state] ?? titleCase(runtime.state)}` : "正在检查 OpenCode";
+  const runtimeLabel = runtime ? `OpenCode ${agentRuntimeLabels[runtime.state]}` : "正在检查 OpenCode";
   return (
     <section className="collab-section agent-section">
-      <p className="my-agent-hint" data-testid="my-agent-hint">这里是你自己的 Agent 会话。要和团队一起指挥共享 Agent，请在聊天里用 @Agent 名称。</p>
+      <p className="my-agent-hint" data-testid="my-agent-hint">这里是你的个人智能体会话。请在聊天里用 @智能体名称给共享智能体分配任务。</p>
       <header className="agent-runtime">
         <span className={`agent-runtime-dot ${runtime?.state ?? "checking"}`} aria-hidden="true" />
         <div>
@@ -362,7 +362,7 @@ export function AgentPanel({
           <ul>
             {runningRuns.map((run) => (
               <li key={run.id}>
-                <span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent 会话"}</span><AgentRunStatus run={run} memberId={member?.id} /></span>
+                <span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "智能体会话"}</span><AgentRunStatus run={run} memberId={member?.id} /></span>
                 <time>{formatTime(run.startedAt ?? run.createdAt)}</time>
               </li>
             ))}
@@ -370,7 +370,7 @@ export function AgentPanel({
         </div>
       ) : null}
 
-      <div className="agent-session-tabs" role="tablist" aria-label="Agent 会话">
+      <div className="agent-session-tabs" role="tablist" aria-label="智能体会话">
         {sessions.map((session) => (
           <div key={session.id} className="agent-session-tab">
           <button
@@ -421,7 +421,7 @@ export function AgentPanel({
         followTranscriptRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
       }} data-testid="agent-message-list">
         {sessionRuns.length === 0 ? (
-          <li className="empty-panel-state">让 Agent 在这个项目里开始工作。</li>
+          <li className="empty-panel-state">给智能体发送消息，开始项目任务。</li>
         ) : sessionRuns.map((run) => (
           <li key={run.id} className="agent-turn">
             <article className="agent-user-message">
@@ -429,7 +429,7 @@ export function AgentPanel({
                 <strong>{runMemberName(run, members)}</strong>
                 <time>{formatTime(run.startedAt ?? run.createdAt)}</time>
               </header>
-              <small>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent 会话"}</small>
+              <small>{sessions.find((session) => session.id === run.sessionId)?.title ?? "智能体会话"}</small>
               <p>{run.prompt}</p>
               {run.contexts?.length ? (
                 <ul className="agent-message-contexts">
@@ -460,7 +460,7 @@ export function AgentPanel({
       </ol>
 
       <div className="agent-composer">
-        {reviewKnowledge.length ? <div className="agent-knowledge-preview" data-testid="agent-knowledge-needs-review"><p>有 {reviewKnowledge.length} 张相关卡片待复核，未提供给 Agent</p><div className="workspace-dialog-actions">{reviewKnowledge.map(card => <button key={card.id} onClick={() => window.dispatchEvent(new CustomEvent("knowledge-open-card", { detail: card.id }))}>复核「{card.title}」</button>)}</div></div> : null}
+        {reviewKnowledge.length ? <div className="agent-knowledge-preview" data-testid="agent-knowledge-needs-review"><p>有 {reviewKnowledge.length} 张相关卡片待复核，未提供给智能体</p><div className="workspace-dialog-actions">{reviewKnowledge.map(card => <button key={card.id} onClick={() => window.dispatchEvent(new CustomEvent("knowledge-open-card", { detail: card.id }))}>复核「{card.title}」</button>)}</div></div> : null}
         {knowledgePreview.length ? (
           <div className="agent-knowledge-preview" data-testid="agent-knowledge-preview">
             <header><strong>将参考的知识</strong><span className="ui-badge">{knowledgePreview.filter(card => !excludedKnowledge.has(card.id)).length} 条已选</span></header>
@@ -517,7 +517,7 @@ export function AgentPanel({
               void submitRun();
             }
           }}
-          placeholder="给你的 Agent 发要求（这个会话只有你能看到）"
+          placeholder="给你的智能体发要求（这个会话只有你能看到）"
           data-testid="agent-prompt"
         />
         {runningRuns.some((run) => run.sessionId === selectedSessionId) ? <small className="agent-interrupt-hint">发送新要求将立即中断当前任务，并按新要求继续。</small> : null}
@@ -557,8 +557,8 @@ export function AgentPanel({
           <button
             type="button"
             className="agent-send-button"
-            aria-label="发给 Agent"
-            title="发给 Agent"
+            aria-label="发送给智能体"
+            title="发送给智能体"
             onClick={() => void submitRun()}
             disabled={submitting || !member || !prompt.trim() || runtime?.state !== "ready" || !runtime.apiKeyConfigured}
             data-testid="agent-run-submit"
@@ -670,7 +670,7 @@ function runMemberName(run: AgentRun, members: RoomMember[]) {
 
 function runStatusLabel(run: AgentRun, queuedRuns: AgentRun[], activeSessionIds: Set<string | undefined>) {
   if (run.interruptedByRunId) return "已打断";
-  if (run.status !== "queued") return titleCase(run.status);
+  if (run.status !== "queued") return agentRunLabels[run.status];
   if (activeSessionIds.has(run.sessionId) || queuedRuns.some((candidate) => candidate.id !== run.id && candidate.sessionId === run.sessionId && candidate.createdAt < run.createdAt)) return "等待本会话的前一个任务结束";
   const position = queuedRuns.findIndex((candidate) => candidate.id === run.id) + 1;
   return position > 0 ? `等待并发名额（第 ${position} 个）` : "等待并发名额";

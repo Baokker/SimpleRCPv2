@@ -91,8 +91,8 @@ export function ConflictGuardPanel({ state, projectId, members, memberId, onOpen
       </ul>
       <ul className="conflict-guide-actors">
         <li>人之间的冲突，由双方处理。</li>
-        <li>Agent 给人让路，同一属主的 Agent 自动排队。</li>
-        <li>跨属主的 Agent 冲突，需要属主决定。</li>
+        <li>智能体给人让路，同一属主的智能体自动排队。</li>
+        <li>跨属主的智能体冲突，需要属主决定。</li>
       </ul>
     </details>
     <GuardOverview state={state} />
@@ -107,7 +107,7 @@ export function ConflictGuardPanel({ state, projectId, members, memberId, onOpen
         <RelationPath lines={card.path.split(" → ")} />
         <ReadableText text={readableGuardText(card.explanation)} />
         <ReadableText text={card.suggestionStatus === "analyzing" ? "正在生成折中建议" : card.suggestion ? `折中建议：${card.suggestion}` : "当前没有模型建议，请协商修改方式。"} />
-        <ul className="conflict-card-actions" aria-label="意图差异处理方式"><li><button className="primary" disabled={!card.suggestion} onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "accept"))}><CheckCheck size={14} />采纳建议</button></li><li><button onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "yield"))}><Undo2 size={14} />让我的 Agent 让路</button></li><li><button className="auxiliary" onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "chat"))}><MessageSquareText size={14} />去聊天里商量</button></li></ul>
+        <ul className="conflict-card-actions" aria-label="意图差异处理方式"><li><button className="primary" disabled={!card.suggestion} onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "accept"))}><CheckCheck size={14} />采纳建议</button></li><li><button onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "yield"))}><Undo2 size={14} />让我的智能体让路</button></li><li><button className="auxiliary" onClick={() => performAction(card.id, () => actOnOwnerCard(projectId, card.id, "chat"))}><MessageSquareText size={14} />去聊天里商量</button></li></ul>
         <TechnicalDetail ruleId={card.conflict.ruleId} pairId={card.conflict.pairId} revision={card.conflict.revision} />
         {actionErrors[card.id] ? <p role="alert">{actionErrors[card.id]}</p> : null}
       </article>] : [])}</div>
@@ -146,7 +146,7 @@ export function ConflictGuardPanel({ state, projectId, members, memberId, onOpen
       </section> : null}
     </section>
     <details className="conflict-layer" open={preferences.progressOpen} data-testid="conflict-progress" onToggle={(event) => { const open = event.currentTarget.open; setPreferences((current) => current.progressOpen === open ? current : { ...current, progressOpen: open }); }}>
-      <summary><Users size={14} aria-hidden="true" /><span>正在进行的修改与关联关系<small data-testid="conflict-progress-summary">当前 {humanCount} 人 / {agentCount} 个 Agent 在修改 {symbolCount} 个符号，其中有 {candidates.length} 组关联</small></span></summary>
+      <summary><Users size={14} aria-hidden="true" /><span>正在进行的修改与关联关系<small data-testid="conflict-progress-summary">当前 {humanCount} 人 / {agentCount} 个智能体在修改 {symbolCount} 个符号，其中有 {candidates.length} 组关联</small></span></summary>
       <h3><Bot size={14} aria-hidden="true" />意图板<GuardBadge>{activeIntents.length} 项</GuardBadge></h3>
       <div data-testid="intent-board">{activeIntents.slice(0, preferences.limits.intents).map((intent) => <article key={intent.actor.runId} className="conflict-candidate" data-testid="agent-intent">
       <div className="conflict-item-header"><strong>{actorName(intent.actor)}</strong><GuardBadge tone={intent.status === "blocked" || intent.status === "waiting" ? "warning" : "info"}>{({ planning: "正在规划", running: "正在执行", waiting: "等待审批", blocked: "等待属主处理", done: "已经完成", reverted: "已经撤回" })[intent.status]}</GuardBadge></div>
@@ -156,7 +156,7 @@ export function ConflictGuardPanel({ state, projectId, members, memberId, onOpen
       <small className="conflict-caption">任务修订 {intent.taskRevision}</small>
       {state.ownerCards?.some((card) => card.status === "waiting" && card.accepted.includes(memberId ?? "") && card.intents.some((side) => side.actor.runId === intent.actor.runId)) ? <GuardBadge>你已采纳，等待对方</GuardBadge> : null}
     </article>)}</div>
-      {activeIntents.length === 0 ? <p className="empty-panel-state">当前没有 Agent 任务。</p> : null}
+      {activeIntents.length === 0 ? <p className="empty-panel-state">当前没有智能体任务。</p> : null}
       <ListLimit total={activeIntents.length} limit={preferences.limits.intents} initial={10} showAll onChange={(count) => setLimit("intents", count)} />
       <h3><Users size={14} aria-hidden="true" />正在修改<GuardBadge>{activeRows.length} 条</GuardBadge></h3>
       <FilterControls name="active" filter={preferences.filters.active} counts={Object.fromEntries(Object.keys(pairKindLabels).map((kind) => [kind, activeSymbolRows(state, { kinds: [kind as PairKind], mine: preferences.filters.active.mine }, memberId).length])) as Record<PairKind, number>} total={activeSymbolRows(state, { kinds: [], mine: preferences.filters.active.mine }, memberId).length} onChange={(filter) => updateFilter("active", filter)} />
@@ -323,7 +323,7 @@ function Candidate({ pair, projectId, actorName, symbolKinds, onError, decision,
       <PairParticipants sides={[pair.left, pair.right]} actorName={actorName} symbolKinds={new Map([[pair.left.symbol, leftKind], [pair.right.symbol, rightKind]])} editing />
       <ChevronDown size={14} aria-hidden="true" />
     </button>
-    <div className="conflict-candidate-labels" data-testid="conflict-candidate-labels">{decision ? <div className="conflict-tags"><GuardBadge tone={zoneTone(decision.zone)}>{zoneName(decision.zone)}</GuardBadge><GuardBadge tone={zoneTone(decision.zone)}>{recordStatus === "resolved" ? "已解除" : recordStatus === "stale" ? "等待重新判定" : decision.decision === "lock" && !humanConflict(pair) ? "Agent 修改被拒绝" : decisionName(decision.decision)}</GuardBadge><GuardBadge>{ruleName(decision.ruleId)}</GuardBadge></div> : null}{pair.path?.typeOnly ? <GuardBadge>仅类型关联</GuardBadge> : null}</div>
+    <div className="conflict-candidate-labels" data-testid="conflict-candidate-labels">{decision ? <div className="conflict-tags"><GuardBadge tone={zoneTone(decision.zone)}>{zoneName(decision.zone)}</GuardBadge><GuardBadge tone={zoneTone(decision.zone)}>{recordStatus === "resolved" ? "已解除" : recordStatus === "stale" ? "等待重新判定" : decision.decision === "lock" && !humanConflict(pair) ? "智能体修改被拒绝" : decisionName(decision.decision)}</GuardBadge><GuardBadge>{ruleName(decision.ruleId)}</GuardBadge></div> : null}{pair.path?.typeOnly ? <GuardBadge>仅类型关联</GuardBadge> : null}</div>
     <RelationPath lines={lines} />
     {recordStatus === "analyzing" ? <p data-testid="adjudication-analyzing">正在研判，相关文件等待初步结果。</p> : analysisPending ? <p data-testid="adjudication-analyzing">正在进一步确认，编辑可以继续。</p> : <ModelDetail metadata={decision?.adjudication} />}
     {detailError ? <p role="alert">读取符号详情失败：{detailError}</p> : null}
@@ -348,7 +348,7 @@ function zeroDistanceText(leftKind: string | undefined, rightKind: string | unde
 function elapsed(at: number) { const seconds = Math.max(0, Math.floor((Date.now() - at) / 1_000)); return seconds < 60 ? `${seconds} 秒前` : `${Math.floor(seconds / 60)} 分钟前`; }
 function ModelDetail({ metadata, conflict }: { metadata?: NonNullable<NonNullable<ConflictGuardState["pairDecisions"]>[number]["verdict"]>["adjudication"]; conflict?: GuardConflict }) {
   if (!metadata) return null;
-  const degraded = metadata.point === "T2" ? "Agent 研判未完成，本次修改被拒绝" : metadata.point === "T3" ? "Agent 结束研判未完成，请检查撤回结果" : "研判失败，已改为提醒";
+  const degraded = metadata.point === "T2" ? "智能体研判未完成，本次修改被拒绝" : metadata.point === "T3" ? "智能体结束研判未完成，请检查撤回结果" : "研判失败，已改为提醒";
   return <div className="conflict-model-detail" data-testid="adjudication-result">
     <div className="conflict-tags"><GuardBadge tone={metadata.status === "degraded" ? "warning" : "info"}>{metadata.status === "degraded" ? degraded : "已判定"}</GuardBadge>{metadata.status !== "degraded" ? <GuardBadge>由{metadata.source === "fast" ? "快判" : "深判"}模型判定</GuardBadge> : null}</div>
     <GuardMetrics items={[
@@ -377,6 +377,6 @@ function PairCode({ pair, projectId, actorName, onError }: { pair: ConflictGuard
     return <section key={guardActorKey(side.actor)}><header className="conflict-side-heading"><strong>{actorName(side.actor)}</strong><code>{displayName(side.symbol)}</code></header><h4>修改前</h4><pre>{error ?? change?.before ?? (texts ? "当前没有符号修改" : "正在读取")}</pre><h4>修改后</h4><pre>{error ?? change?.after ?? (texts ? "当前没有符号修改" : "正在读取")}</pre></section>;
   })}</div> : null}</details>;
 }
-function persistReason(reason: string) { return ({ lock: "冻结", analyzing: "分析中", "pending-judgement": "等待判定", "agent-write": "等待 Agent 写入" } as Record<string, string>)[reason] ?? "等待检查"; }
-function actorKindName(kind: string) { return ({ "human-human": "人与人", "human-agent": "人与 Agent", "agent-agent": "Agent 与 Agent", "agent-agent-same-owner": "同属主 Agent", "agent-agent-cross-owner": "跨属主 Agent", "agent-system": "Agent 运行检查" } as Record<string, string>)[kind] ?? "协作冲突"; }
+function persistReason(reason: string) { return ({ lock: "冻结", analyzing: "分析中", "pending-judgement": "等待判定", "agent-write": "等待智能体写入" } as Record<string, string>)[reason] ?? "等待检查"; }
+function actorKindName(kind: string) { return ({ "human-human": "人与人", "human-agent": "人与智能体", "agent-agent": "智能体与智能体", "agent-agent-same-owner": "同属主智能体", "agent-agent-cross-owner": "跨属主智能体", "agent-system": "智能体运行检查" } as Record<string, string>)[kind] ?? "协作冲突"; }
 function outcomeName(outcome: string) { return ({ accepted: "双方采纳", yielded: "主动让路", timeout: "等待超时", closed: "已经关闭", timedout: "等待超时", expired: "等待超时", cancelled: "已经取消", stale: "重新判定", failed: "处理失败" } as Record<string, string>)[outcome] ?? "其他处理"; }

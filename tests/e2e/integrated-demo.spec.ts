@@ -15,16 +15,21 @@ test("FlexSecure、GreyLock 与 LiveMemo 在同一项目中工作", async ({ bro
     const health = await alice.request.get("/api/health");
     expect((await health.json()).features).toMatchObject({ terminal: true, conflictGuard: "rules", knowledgeMode: "full" });
     await alice.goto("/");
+    await expect(alice.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await expect(alice.getByTestId("new-project")).toHaveText("新建项目");
     await alice.getByTestId("import-directory").click();
     await alice.getByTestId("project-name").fill(`集成展示 ${Date.now()}`);
     await alice.getByTestId("project-directory").fill(fileURLToPath(new URL("../../demo/conflict-shop/", import.meta.url)));
     await alice.getByTestId("create-project-submit").click();
     await expect(alice).toHaveURL(/\/projects\/[^/]+$/);
+    await expect(alice.getByTestId("join-project")).toHaveText("进入项目");
     const projectId = new URL(alice.url()).pathname.split("/").at(-1)!;
     await openAs(alice, "Alice", projectId, "student");
     await openAs(bob, "Bob", projectId, "teacher");
 
-    const command = alice.getByPlaceholder("Submit a terminal command");
+    await expect(alice.getByTestId("collab-tab-agent")).toHaveText("我的智能体");
+    await expect(alice.getByTestId("connection-state")).toHaveText("已连接");
+    const command = alice.getByRole("textbox", { name: "终端命令" });
     await command.fill("ls");
     await command.press("Enter");
     await expect(alice.locator(".terminal-guard-status")).toContainText("已执行");

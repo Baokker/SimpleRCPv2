@@ -12,10 +12,10 @@ test("普通任务持续无输出时显示等待时间、停滞说明与可用�
   await expect(page.getByTestId("agent-trace-disclosure").last()).toContainText("该模型未提供推理过程");
   const waiting = activity.getByTestId("agent-response-wait");
   await expect(waiting).toContainText("已等待模型响应", { timeout: 30_000 });
-  await expect(waiting.getByRole("button", { name: "取消任务" })).toBeEnabled();
-  await expect(waiting).toContainText("可能较慢或已卡住，可取消重试", { timeout: 50_000 });
-  await waiting.getByRole("button", { name: "取消任务" }).click();
-  await expect(page.getByTestId("agent-selected-run").last()).toContainText("Cancelled", { timeout: 15_000 });
+  await expect(waiting.getByRole("button", { name: "停止任务" })).toBeEnabled();
+  await expect(waiting).toContainText("模型响应较慢，可以停止并重试任务。", { timeout: 50_000 });
+  await waiting.getByRole("button", { name: "停止任务" }).click();
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("已取消", { timeout: 15_000 });
 });
 
 test("普通任务的 reasoning 增量进入工作详情并可收起或展开阅读", async ({ page }) => {
@@ -29,11 +29,11 @@ test("普通任务的 reasoning 增量进入工作详情并可收起或展开阅
   const details = page.getByTestId("agent-trace-disclosure").last();
   await expect(details).toHaveAttribute("open", "");
   await expect(details.getByTestId("agent-reasoning")).toHaveCount(1);
-  await expect(details.getByTestId("agent-trace")).toContainText("Started working in the project");
+  await expect(details.getByTestId("agent-trace")).toContainText("开始在项目里工作");
   await details.locator("summary").click();
   await expect(reasoning.locator("pre")).toBeHidden();
   await details.locator("summary").click();
   await expect(reasoning.locator("pre")).toBeVisible();
   await expect(reasoning.locator("pre")).toHaveText("检查调用方。\n保留原有接口。\n");
-  await expect(page.getByTestId("agent-message-list")).toContainText("Completed", { timeout: 15_000 });
+  await expect(page.getByTestId("agent-message-list")).toContainText("已完成", { timeout: 15_000 });
 });

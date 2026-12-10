@@ -4,7 +4,7 @@ import { readableGuardText } from "./conflictGuardLabels";
 
 export function guardActorName(actor: GuardActorRef, members: RoomMember[]) {
   const name = (id?: string) => members.find((member) => member.id === id)?.displayName ?? id ?? "成员";
-  if (actor.kind === "agent") return actor.teamAgent ? `${actor.teamAgent}（由 ${name(actor.ownerId)} 触发）` : `${name(actor.ownerId)} 的 Agent（${actor.runId?.slice(0, 6) ?? "run"}）`;
+  if (actor.kind === "agent") return actor.teamAgent ? `${actor.teamAgent}（由 ${name(actor.ownerId)} 触发）` : `${name(actor.ownerId)} 的智能体（${actor.runId?.slice(0, 6) ?? "任务"}）`;
   return name(actor.memberId);
 }
 export function guardActorKey(actor: GuardActorRef) { return actor.kind === "agent" ? `agent:${actor.runId}` : `${actor.kind}:${actor.memberId}`; }

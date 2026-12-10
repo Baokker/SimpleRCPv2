@@ -18,8 +18,8 @@ function QuestionForm({ projectId, run, request, canAnswer, onError }: { project
     catch (error) { onError(error); }
     finally { setSending(false); }
   }
-  if (result) return <p role="status">{result === "answered" ? "回答已发送，Agent 将继续执行。" : "问题已跳过，Agent 将继续执行。"}</p>;
-  return <section className="agent-question" data-testid="agent-question"><strong>Agent 需要你的回答</strong>
+  if (result) return <p role="status">{result === "answered" ? "回答已发送，智能体将继续执行。" : "问题已跳过，智能体将继续执行。"}</p>;
+  return <section className="agent-question" data-testid="agent-question"><strong>智能体需要你的回答</strong>
     {request.questions.map((question, index) => <fieldset key={index} disabled={!canAnswer || sending}><legend>{question.header}</legend><p>{question.question}</p>
       {question.options.map((option) => <label key={option.label}><input type={question.multiple ? "checkbox" : "radio"} name={`${request.id}-${index}`} checked={answers[index]!.includes(option.label)} onChange={(event) => {
         setAnswers((current) => current.map((selected, position) => position !== index ? selected : question.multiple ? event.target.checked ? [...selected, option.label] : selected.filter((value) => value !== option.label) : [option.label]));

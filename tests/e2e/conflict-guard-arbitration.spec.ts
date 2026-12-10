@@ -78,7 +78,7 @@ test("real owner arbitration: intents, both accept, yield, same-owner retry, and
         await bobCard.getByRole("button", { name: "采纳建议" }).click();
         await expect.poll(async () => (await state(context.alice, context.id)).arbitration.outcomes.accepted).toBe(1);
       } else {
-        await bobCard.getByRole("button", { name: "让我的 Agent 让路" }).click();
+        await bobCard.getByRole("button", { name: "让我的智能体让路" }).click();
         await expect.poll(async () => (await request(context.bob, context.id, `/agent/runs/${second}`)).run.status).toBe("cancelled");
         await expect.poll(async () => (await request(context.alice, context.id, "/workspace/file?path=src%2Fcart.ts")).content).not.toContain("consumer-owned marker");
       }

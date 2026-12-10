@@ -17,9 +17,9 @@ export function KnowledgeEvidence({ triggerType, evidence, members, cards = [], 
   const file = text(evidence.file);
   const run = (label: string, value: unknown, showFiles = true) => isObject(value) ? <RunView key={label} label={label} run={value} name={name} showFiles={showFiles} /> : null;
   const sections: ReactNode[] = [];
-  sections.push(run("上一次 Agent 任务", evidence.previousRun), run("纠正时的新指令", evidence.correction), run("失败的任务", evidence.failedRun), run("再次运行", evidence.retryRun), run("被打断的任务", evidence.run));
+  sections.push(run("上一次智能体任务", evidence.previousRun), run("纠正时的新指令", evidence.correction), run("失败的任务", evidence.failedRun), run("再次运行", evidence.retryRun), run("被打断的任务", evidence.run));
   if (isObject(evidence.interruption)) sections.push(<Section key="interruption" title={`${name(evidence.interruption.memberId)} 打断后的指令`}>{text(evidence.interruption.nextPrompt) ? <Quote>{text(evidence.interruption.nextPrompt)}</Quote> : <p className="evidence-muted">没有新的指令</p>}</Section>);
-  if (text(evidence.agentPrompt)) sections.push(<Section key="agentPrompt" title="Agent 当时的指令"><Quote>{text(evidence.agentPrompt)}</Quote></Section>);
+  if (text(evidence.agentPrompt)) sections.push(<Section key="agentPrompt" title="智能体收到的指令"><Quote>{text(evidence.agentPrompt)}</Quote></Section>);
   const files = [evidence.agentFileChange, ...(Array.isArray(evidence.correctionFiles) ? evidence.correctionFiles : [])].filter(isObject);
   if (!isObject(evidence.previousRun) && Array.isArray(evidence.previousDiff)) files.push(...evidence.previousDiff.filter(isObject));
   if (files.length) sections.push(<Section key="files" title="文件改动"><FileList changes={files} /></Section>);
@@ -48,11 +48,11 @@ export function KnowledgeEvidence({ triggerType, evidence, members, cards = [], 
 function lead(trigger: string, e: Value, name: (id: unknown) => string, file?: string) {
   const at = file ? `在 ${file} 中` : "";
   switch (trigger) {
-    case "agent.corrected": return `${name(e.primaryActor)} 在 Agent 完成任务后很快下达了新的指令，系统把它看作对上一次任务的纠正。`;
-    case "agent.interrupted": return `${name(e.primaryActor)} 打断了 Agent 的任务。`;
-    case "agent.revised": return `${name(e.editor)} ${at}改写了 Agent 刚写入的内容。`;
-    case "agent.retried": return `失败的 Agent 任务再次运行${typeof e.similarity === "number" ? `，两次指令的相似度为 ${Math.round(e.similarity * 100)}%` : ""}。`;
-    case "agent.toolRecovered": return "Agent 的命令失败后，修改了文件，随后命令运行成功。";
+    case "agent.corrected": return `${name(e.primaryActor)} 在智能体完成任务后很快下达了新的指令，系统将其记录为对上一次任务的纠正。`;
+    case "agent.interrupted": return `${name(e.primaryActor)} 打断了智能体的任务。`;
+    case "agent.revised": return `${name(e.editor)} ${at}改写了智能体刚写入的内容。`;
+    case "agent.retried": return `失败的智能体任务再次运行${typeof e.similarity === "number" ? `，两次指令的相似度为 ${Math.round(e.similarity * 100)}%` : ""}。`;
+    case "agent.toolRecovered": return "智能体的命令失败后，修改了文件，随后命令运行成功。";
     case "edit.overwritten": return `${name(e.editor)} ${at}改写了 ${name(e.author)} 刚写的内容。`;
     case "rollback.detected": return `${name(e.restorer)} ${at}恢复了 ${name(e.deleter)} 删除的内容。`;
     case "chat.dense": return `成员在短时间内集中讨论，共 ${Array.isArray(e.chatMessages) ? e.chatMessages.length : 0} 条消息。`;

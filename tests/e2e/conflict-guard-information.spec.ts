@@ -122,7 +122,7 @@ test("真实协作产生的列表限制、筛选计数、本人筛选与轨迹�
     await expect(panel.getByRole("button", { name: "显示全部（共 12 条）", exact: true })).toBeVisible();
     const filter = panel.getByTestId("conflict-filter-candidates");
     await expect(filter.getByRole("button", { name: "人之间 12", exact: true })).toBeVisible();
-    await filter.getByRole("button", { name: "Agent 之间 0", exact: true }).click();
+    await filter.getByRole("button", { name: "智能体之间 0", exact: true }).click();
     await expect(panel.getByTestId("conflict-candidate")).toHaveCount(0);
     await filter.getByRole("button", { name: "人之间 12", exact: true }).click();
     await expect(panel.getByTestId("conflict-candidate")).toHaveCount(10);
@@ -132,7 +132,7 @@ test("真实协作产生的列表限制、筛选计数、本人筛选与轨迹�
     await expect(panel.getByTestId("conflict-candidate")).toHaveCount(10);
     const activeFilter = panel.getByTestId("conflict-filter-active");
     await expect(activeFilter.getByRole("button", { name: "人之间 24", exact: true })).toBeVisible();
-    await activeFilter.getByRole("button", { name: "人与 Agent 0", exact: true }).click();
+    await activeFilter.getByRole("button", { name: "人与智能体 0", exact: true }).click();
     await expect(panel.getByTestId("conflict-active-list").locator(":scope > li")).toHaveCount(0);
     await activeFilter.getByRole("button", { name: "人之间 24", exact: true }).click();
     await expect(panel.getByTestId("conflict-active-list").locator(":scope > li")).toHaveCount(10);
@@ -149,7 +149,7 @@ test("真实协作产生的列表限制、筛选计数、本人筛选与轨迹�
     await expect(alice.getByTestId("human-conflict-record")).toHaveCount(12);
     const checkFilter = alice.getByTestId("conflict-filter-checks");
     await expect(checkFilter.getByRole("button", { name: "人之间 12", exact: true })).toBeVisible();
-    await checkFilter.getByRole("button", { name: "Agent 之间 0", exact: true }).click();
+    await checkFilter.getByRole("button", { name: "智能体之间 0", exact: true }).click();
     await expect(alice.getByTestId("human-conflict-record")).toHaveCount(0);
     await checkFilter.getByRole("button", { name: "人之间 12", exact: true }).click();
     await expect(alice.getByTestId("human-conflict-record")).toHaveCount(12);
@@ -193,7 +193,7 @@ test("原始真实轨迹的三种参与者筛选、记录分页、倒序与中�
   expect(times).toEqual([...times].sort((left, right) => right - left));
   const filter = page.getByTestId("conflict-filter-checks");
   const counts: Record<string, number> = {};
-  for (const [kind, label] of [["human-human", "人之间"], ["human-agent", "人与 Agent"], ["agent-agent", "Agent 之间"]] as const) {
+  for (const [kind, label] of [["human-human", "人之间"], ["human-agent", "人与智能体"], ["agent-agent", "智能体之间"]] as const) {
     const expected = records.filter((record) => {
       const agents = [record.pair.left.actor, record.pair.right.actor].filter((actor) => actor.kind === "agent").length;
       return agents === (kind === "human-human" ? 0 : kind === "human-agent" ? 1 : 2);
@@ -205,12 +205,12 @@ test("原始真实轨迹的三种参与者筛选、记录分页、倒序与中�
     await filter.getByRole("button", { name: /^全部 / }).click();
     counts[kind] = expected;
   }
-  await filter.getByRole("button", { name: /^人与 Agent / }).click();
-  await filter.getByRole("button", { name: /^Agent 之间 / }).click();
+  await filter.getByRole("button", { name: /^人与智能体 / }).click();
+  await filter.getByRole("button", { name: /^智能体之间 / }).click();
   await expect(list.locator(":scope > details")).toHaveCount(20);
   const record = list.locator(":scope > details").first();
   await record.locator(":scope > summary").click();
-  await expect(record).toContainText(/Agent 写入前检查|Agent 任务完成后复检/);
+  await expect(record).toContainText(/智能体写入前检查|智能体任务完成后复检/);
   await expect(record.getByTestId("conflict-technical-detail")).not.toHaveAttribute("open");
   expect(await page.getByTestId("conflict-guard-panel").innerText()).not.toMatch(/\bT[23]\b|ruleId|same-symbol-concurrent-write|type-only-unchanged|runtime-export-removed/);
   for (const record of records) if (record.verdict) expect(guardRuleLabels[record.verdict.ruleId], record.verdict.ruleId).toBeDefined();
@@ -235,7 +235,7 @@ test("真实 Agent 验收归档在顶部统计中计入黑区与灰区，检查�
     await expect(page.getByTestId("conflict-overview").locator(`[data-metric="${zone === "black" ? "grey" : "black"}"] dd`)).toHaveText("0");
     if (!(await page.getByTestId("conflict-history").evaluate((element) => element.hasAttribute("open")))) await page.getByTestId("conflict-history").locator(":scope > summary").click();
     await expect(page.getByTestId("agent-conflict-record")).toHaveCount(1);
-    await expect(page.getByTestId("agent-conflict-record").locator(":scope > summary")).toContainText("Agent 写入前检查");
+    await expect(page.getByTestId("agent-conflict-record").locator(":scope > summary")).toContainText("智能体写入前检查");
     if (!(await page.getByTestId("agent-conflict-record").evaluate((element) => element.hasAttribute("open")))) await page.getByTestId("agent-conflict-record").locator(":scope > summary").click();
     expect(await page.getByTestId("conflict-guard-panel").innerText()).not.toMatch(/\bT[23]\b|ruleId|same-symbol-concurrent-write|type-only-unchanged|runtime-export-removed/);
   }

@@ -14,10 +14,10 @@ test("project home displays and saves the OpenCode settings", async ({ page }) =
   await page.goto("/");
   await page.getByTestId("agent-settings-open").click();
   const dialog = page.getByTestId("agent-settings-dialog");
-  await expect(dialog).toContainText("OpenCode Ready", { timeout: 20_000 });
+  await expect(dialog).toContainText("OpenCode 已就绪", { timeout: 20_000 });
   await expect(dialog).toContainText(settings.provider === "minimax" ? "MiniMax" : "DeepSeek");
   await expect(dialog).toContainText(
-    settings.apiKeyConfigured ? "Configured" : "Missing"
+    settings.apiKeyConfigured ? "已配置" : "未配置"
   );
   await expect(page.getByTestId("agent-settings-model")).toHaveValue(
     settings.model
@@ -74,7 +74,7 @@ test("member runs an OpenCode task and reads its trace", async ({ page }) => {
 
   await openAs(page, "Agent Member");
   await page.getByTestId("collab-tab-agent").click();
-  await expect(page.getByTestId("agent-runtime-status")).toContainText("Ready", {
+  await expect(page.getByTestId("agent-runtime-status")).toContainText("已就绪", {
     timeout: 20_000
   });
 
@@ -87,7 +87,7 @@ test("member runs an OpenCode task and reads its trace", async ({ page }) => {
   await page.getByTestId("agent-run-submit").click();
 
   const selectedRun = page.getByTestId("agent-message-list");
-  await expect(selectedRun).toContainText("Completed", { timeout: 90_000 });
+  await expect(selectedRun).toContainText("已完成", { timeout: 90_000 });
   await expect(selectedRun).toContainText("browser agent completed");
   await expect(selectedRun).toContainText("src/hello.ts");
   const traceDisclosure = page.getByTestId("agent-trace-disclosure");
@@ -133,18 +133,18 @@ test("member sees a concurrent change warning when editing an Agent file", async
     "Use the bash tool to run sleep 3. Then replace src/hello.ts with exactly: agent replaced this file"
   );
   await page.getByTestId("agent-run-submit").click();
-  await expect(page.getByTestId("agent-selected-run").last()).toContainText("Running");
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("运行中");
   await page.evaluate(() => {
     window.__simplercpEditors?.["src/hello.ts"]?.setValue(
       "member changed while agent ran"
     );
   });
-  await expect(page.getByTestId("agent-selected-run").last()).toContainText("Completed", {
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("已完成", {
     timeout: 90_000
   });
   await expect(page.getByTestId("agent-trace").last()).toContainText("执行命令");
-  await expect(page.getByTestId("agent-trace").last()).toContainText(/Wrote file|Edited file/);
+  await expect(page.getByTestId("agent-trace").last()).toContainText(/写入文件|编辑文件/);
   await expect(page.getByTestId("agent-trace").last()).toContainText(
-    "Concurrent edit detected"
+    "检测到同时编辑"
   );
 });

@@ -9,6 +9,8 @@ import {
   type SharedTerminalHandle
 } from "./SharedTerminal";
 
+
+
 export function TerminalPanel({
   projectId,
   theme,

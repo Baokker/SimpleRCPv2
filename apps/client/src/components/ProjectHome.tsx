@@ -49,7 +49,7 @@ export function ProjectHome({
         setProjectListError(
           nextError instanceof Error
             ? nextError.message
-            : "Project list loading failed"
+            : "项目列表加载失败"
         );
       })
       .finally(() => setLoading(false));
@@ -80,12 +80,12 @@ export function ProjectHome({
       } else if (action === "directory") {
         project = (await importExistingProject(name, directoryPath)).project;
       } else {
-        if (!archive) throw new Error("Choose a ZIP archive");
+        if (!archive) throw new Error("请选择 ZIP 压缩包");
         project = (await importZipProject(name, archive)).project;
       }
       window.location.assign(`/projects/${encodeURIComponent(project.id)}`);
     } catch (nextError) {
-      setError(nextError instanceof Error ? nextError.message : "Project creation failed");
+      setError(nextError instanceof Error ? nextError.message : "项目创建失败");
     } finally {
       setSubmitting(false);
     }
@@ -93,7 +93,7 @@ export function ProjectHome({
 
   async function removeProject(project: ProjectRecord) {
     const confirmed = window.confirm(
-      `Delete "${project.name}" and all stored code? This action cannot be undone.`
+      `删除「${project.name}」及其中的全部代码？此操作无法撤销。`
     );
     if (!confirmed) return;
     setDeletingProjectId(project.id);
@@ -103,7 +103,7 @@ export function ProjectHome({
       await refreshProjects();
     } catch (nextError) {
       setProjectListError(
-        nextError instanceof Error ? nextError.message : "Project deletion failed"
+        nextError instanceof Error ? nextError.message : "项目删除失败"
       );
     } finally {
       setDeletingProjectId(undefined);
@@ -115,15 +115,15 @@ export function ProjectHome({
       <header className="project-home-header">
         <div>
           <h1>SimpleRCP</h1>
-          <span>Projects</span>
+          <span>项目列表</span>
         </div>
         <div className="project-home-actions">
           <button
             className="home-theme-toggle"
             type="button"
             onClick={() => setAgentSettingsOpen(true)}
-            aria-label="Open Agent settings"
-            title="Agent settings"
+            aria-label="打开智能体设置"
+            title="智能体设置"
             data-testid="agent-settings-open"
           >
             <Bot size={17} />
@@ -132,8 +132,8 @@ export function ProjectHome({
             className="home-theme-toggle"
             type="button"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
+            title={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
             data-testid="theme-toggle"
           >
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
@@ -141,15 +141,15 @@ export function ProjectHome({
         </div>
       </header>
 
-      <section className="project-toolbar" aria-label="Project actions">
+      <section className="project-toolbar" aria-label="项目操作">
         <button type="button" onClick={() => selectAction("blank")} data-testid="new-project">
-          <Plus size={16} /> New project
+          <Plus size={16} /> 新建项目
         </button>
         <button type="button" onClick={() => selectAction("directory")} data-testid="import-directory">
-          <FolderInput size={16} /> Add directory
+          <FolderInput size={16} /> 添加目录
         </button>
         <button type="button" onClick={() => selectAction("zip")} data-testid="import-zip">
-          <Archive size={16} /> Import ZIP
+          <Archive size={16} /> 导入 ZIP
         </button>
       </section>
 
@@ -161,14 +161,14 @@ export function ProjectHome({
               type="button"
               className="icon-button"
               onClick={() => setAction(undefined)}
-              aria-label="Close project form"
-              title="Close"
+              aria-label="关闭项目表单"
+              title="关闭"
             >
               <X size={16} />
             </button>
           </div>
           <label>
-            <span>Project name</span>
+            <span>项目名称</span>
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
@@ -180,7 +180,7 @@ export function ProjectHome({
           </label>
           {action === "directory" ? (
             <label>
-              <span>Absolute server path</span>
+              <span>服务器上的绝对路径</span>
               <input
                 value={directoryPath}
                 onChange={(event) => setDirectoryPath(event.target.value)}
@@ -192,7 +192,7 @@ export function ProjectHome({
           ) : null}
           {action === "zip" ? (
             <label>
-              <span>ZIP archive</span>
+              <span>ZIP 压缩包</span>
               <input
                 ref={archiveInputRef}
                 type="file"
@@ -205,7 +205,7 @@ export function ProjectHome({
           ) : null}
           <div className="project-form-actions">
             <button type="submit" disabled={submitting} data-testid="create-project-submit">
-              {submitting ? "Working" : "Create"}
+              {submitting ? "处理中" : "创建"}
             </button>
           </div>
           {error ? <p className="project-form-error">{error}</p> : null}
@@ -214,15 +214,15 @@ export function ProjectHome({
 
       <section className="project-list-section">
         <div className="project-list-heading">
-          <h2>Available projects</h2>
+          <h2>可打开的项目</h2>
           <span>{projects.length}</span>
         </div>
         {projectListError ? (
           <p className="project-list-error">{projectListError}</p>
         ) : null}
-        {loading ? <p className="project-list-empty">Loading projects</p> : null}
+        {loading ? <p className="project-list-empty">正在加载项目</p> : null}
         {!loading && !projectListError && projects.length === 0 ? (
-          <p className="project-list-empty">No projects</p>
+          <p className="project-list-empty">暂无项目</p>
         ) : null}
         <ul className="project-list" data-testid="project-list">
           {projects.map((project) => (
@@ -242,7 +242,7 @@ export function ProjectHome({
                   onClick={() => window.location.assign(`/projects/${encodeURIComponent(project.id)}`)}
                   data-testid={`open-project-${project.id}`}
                 >
-                  Open
+                  打开
                 </button>
                 {project.source !== "demo" ? (
                   <button
@@ -250,8 +250,8 @@ export function ProjectHome({
                     type="button"
                     onClick={() => void removeProject(project)}
                     disabled={Boolean(deletingProjectId)}
-                    aria-label={`Delete ${project.name}`}
-                    title="Delete project"
+                    aria-label={`删除 ${project.name}`}
+                    title="删除项目"
                     data-testid={`delete-project-${project.id}`}
                   >
                     <Trash2 size={15} />
@@ -270,13 +270,13 @@ export function ProjectHome({
 }
 
 function actionTitle(action: ProjectAction) {
-  if (action === "blank") return "New empty project";
-  if (action === "directory") return "Add existing directory";
-  return "Import ZIP archive";
+  if (action === "blank") return "新建空项目";
+  if (action === "directory") return "添加已有目录";
+  return "导入 ZIP 压缩包";
 }
 
 function formatDate(timestamp: string) {
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("zh-CN", {
     dateStyle: "medium",
     timeStyle: "short"
   }).format(new Date(timestamp));

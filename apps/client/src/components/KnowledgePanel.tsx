@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import { BookOpen, FileText, Link2, LoaderCircle, Plus, Search, Upload, X, MoreHorizontal, Sparkles } from "lucide-react";
 import { cardMatchesFile } from "@simplercp/knowledge/util/applicability";
 import { removeKnowledgeEvidenceBlocks, summarizeKnowledgeContent } from "@simplercp/knowledge/util/content";
-import { knowledgeScopes, knowledgeStatuses, knowledgeTriggers, knowledgeTypes, markPendingKnowledgeSeen, pendingKnowledgeSeen, timelineDescription } from "../knowledgePresentation";
+import { knowledgeScopes, knowledgeStatuses, knowledgeSuggestionSummary, knowledgeTriggers, knowledgeTypes, markPendingKnowledgeSeen, pendingKnowledgeSeen, timelineDescription } from "../knowledgePresentation";
 import { confirmKnowledgeTeamScope, disputeKnowledgeSuggestion, getKnowledgeInbox, getKnowledgeRelationCandidates, getKnowledgeSuggestion, getPendingKnowledgeTeamCards, markKnowledgeCardViewed, markKnowledgeSuggestionsRead, markKnowledgeWarningsRead, relateKnowledgeCards, requestKnowledgeTeamScope, resolveKnowledgeSuggestion } from "../api";
 import { importKnowledgeDocuments, exportKnowledgeToWorkspace, getKnowledgeActivity, reviewKnowledgeAnchor, assistKnowledgeCreation } from "../api";
 import { KnowledgeActivity } from "./KnowledgeActivity";
@@ -517,7 +517,7 @@ export function KnowledgePanel({
               <button type="button" disabled={saving} onClick={async () => { setSaving(true); setDocumentAction("demo"); try { await onGenerateDemo(); setMoreOpen(false); } catch (error) { setFormError(String(error)); } finally { setSaving(false); setDocumentAction(""); } }}><BookOpen size={14} />{documentAction === "demo" ? "生成中" : "生成示例卡片"}</button>
               <button type="button" onClick={() => { setImportOpen(open => !open); setMoreOpen(false); }}><Upload size={14} />导入规范文档</button>
               <button type="button" disabled={saving} onClick={() => void exportDocuments()}>{documentAction === "export" ? "导出中" : "导出团队 AGENTS.md"}</button>
-              <p className="knowledge-hint">导出有效的团队知识，供 Agent 读取</p>
+              <p className="knowledge-hint">导出有效的团队知识，供智能体读取</p>
             </div> : null}
           </div>
         </nav>
@@ -556,7 +556,7 @@ export function KnowledgePanel({
             {sort === "reading" ? <p className="knowledge-hint">适合第一次接触这段代码的成员按顺序阅读。当前文件优先，教程、决策和约束排在前面。</p> : null}
           </div> : null}
           {view === "inbox" ? <div data-testid="knowledge-inbox">
-            {focusedSuggestion ? <article className="knowledge-suggestion" data-testid="knowledge-focused-suggestion"><header><strong>{focusedSuggestion.suggestedTitle ?? knowledgeTriggers[focusedSuggestion.triggerType]}</strong><button className="knowledge-text-button" onClick={() => setFocusedSuggestion(undefined)} aria-label="关闭建议详情"><X size={16} /></button></header><p>{focusedSuggestion.suggestedSummary}</p><details open><summary>原始证据</summary><KnowledgeEvidence triggerType={focusedSuggestion.triggerType} evidence={focusedSuggestion.evidence} members={members} cards={cards} dedupe={focusedSuggestion.dedupe} /></details></article> : null}
+            {focusedSuggestion ? <article className="knowledge-suggestion" data-testid="knowledge-focused-suggestion"><header><strong>{knowledgeTriggers[focusedSuggestion.triggerType] ?? focusedSuggestion.suggestedTitle}</strong><button className="knowledge-text-button" onClick={() => setFocusedSuggestion(undefined)} aria-label="关闭建议详情"><X size={16} /></button></header><p>{knowledgeSuggestionSummary(focusedSuggestion.suggestedSummary)}</p><details open><summary>原始证据</summary><KnowledgeEvidence triggerType={focusedSuggestion.triggerType} evidence={focusedSuggestion.evidence} members={members} cards={cards} dedupe={focusedSuggestion.dedupe} /></details></article> : null}
             <h3>知识建议</h3>
             {warnings.map(warning => <article className="knowledge-suggestion" key={warning.id} data-testid="knowledge-inbox-warning">
               <strong>风险提醒</strong><p>{warning.file}</p><time>{new Date(warning.createdAt).toLocaleString()}</time>
@@ -568,7 +568,7 @@ export function KnowledgePanel({
             <ol className="knowledge-list">{suggestions.length === 0 ? <li className="empty-panel-state">还没有需要你处理的知识建议。系统在讨论、调试和修改配置等时机自动收集。</li> : suggestions.map(suggestion => <li className="knowledge-suggestion" key={suggestion.id} data-testid={`suggestion-${suggestion.triggerType}`} aria-busy={actionCardId === suggestion.id}>
               <header className="knowledge-suggestion-heading"><strong title={suggestion.triggerType}>{knowledgeTriggers[suggestion.triggerType] ?? suggestion.suggestedTitle}</strong><time dateTime={new Date(suggestion.createdAt).toISOString()}>{new Date(suggestion.createdAt).toLocaleString("zh-CN")}</time></header>
               <dl className="knowledge-card-facts knowledge-suggestion-facts"><div><dt>参与成员</dt><dd>{suggestion.actors.memberIds.map(id => <span className="ui-badge" key={id}>{members.find(member => member.id === id)?.displayName ?? "成员"}</span>)}</dd></div></dl>
-              <p>{suggestion.suggestedSummary}</p>
+              <p>{knowledgeSuggestionSummary(suggestion.suggestedSummary)}</p>
               {suggestion.state === "disputed" ? <span className="knowledge-badge">有不同意见</span> : null}
               {readDispute(suggestion.evidence) ? <p>{members.find(member => member.id === readDispute(suggestion.evidence)?.memberId)?.displayName ?? "成员"}：{readDispute(suggestion.evidence)?.reason}</p> : null}
               {suggestion.dedupe ? <p className="knowledge-hint">可能是已有卡片的补充或复现</p> : null}
@@ -592,7 +592,7 @@ export function KnowledgePanel({
             {deferredTeam.length ? <label className="knowledge-check-label"><input type="checkbox" checked={showDeferred} onChange={event => setShowDeferred(event.target.checked)} />显示暂不确认的申请</label> : null}
             <ol className="knowledge-list">{pendingTeam.filter(card => showDeferred || !deferredTeam.includes(card.id)).length ? pendingTeam.filter(card => showDeferred || !deferredTeam.includes(card.id)).map(renderCard) : <li className="empty-panel-state">目前没有需要你确认的团队升级申请。</li>}</ol>
           </div> : view === "activity" ? <>
-            <p className="knowledge-hint">查看知识如何产生、由谁确认，以及在哪些 Agent 任务中使用。</p>
+            <p className="knowledge-hint">查看知识如何产生、由谁确认，以及在哪些智能体任务中使用。</p>
             <select aria-label="动态类别" value={activityCategory} onChange={event => setActivityCategory(event.target.value)}><option value="">全部动态</option><option value="capture">捕获</option><option value="confirmation">确认</option><option value="application">应用</option><option value="evolution">演化</option></select>
             <KnowledgeActivity items={filteredActivity} members={members} onOpenCard={revealCard} onOpenSuggestion={id => { void getKnowledgeSuggestion(projectId, id).then(result => { setFocusedSuggestion(result.suggestion); setView("inbox"); }).catch(error => setFormError(String(error))); }} />
           </> : <>
@@ -743,9 +743,9 @@ function KnowledgeCardItem({
           {card.appliesTo ? <p className="knowledge-hint">适用范围：{card.appliesTo.kind === "project" ? "整个项目" : card.appliesTo.patterns.join("、")}</p> : null}
           {card.anchors.map((anchor, index) => { const resolution = resolutions.find(candidate => candidate.anchorIndex === index); const range = resolution?.range ?? (anchor.rangeAtCapture ? { startLine: anchor.rangeAtCapture.start.line + 1, startColumn: anchor.rangeAtCapture.start.character + 1, endLine: anchor.rangeAtCapture.end.line + 1, endColumn: anchor.rangeAtCapture.end.character + 1 } : undefined); return <div className="knowledge-anchor-row" key={anchor.anchorId}><button onClick={() => onOpenAnchor(anchor.file.workspaceRelativePath, range)}><FileText size={13} />{anchor.file.workspaceRelativePath}{anchor.associationLevel !== "file" && range ? `:${range.startLine}–${range.endLine}` : ""}</button><span>{anchor.associationLevel === "file" ? "整个文件" : "这段代码"}</span></div>; })}
           {!card.appliesTo && !card.anchors.length ? <p className="knowledge-hint">尚未指定适用范围</p> : null}
-          <details><summary>来源</summary><p>{({ manual: "成员手动创建", "human-human": "来自成员之间的讨论或修改", "human-agent": "来自人与 Agent 的纠正", "agent-self": "由 Agent 提议", preset: "来自团队规范文档" } as Record<string, string>)[card.provenance?.origin ?? "manual"] ?? "成员确认的项目知识"}{card.evolution.some(entry => entry.note?.includes("AI 整理")) ? "，经 AI 整理" : ""}</p><p>确认人：{card.review?.confirmedBy.length ? card.review.confirmedBy.map(id => members.find(member => member.id === id)?.displayName ?? "成员").join("、") : "尚未确认"}</p>{card.provenance?.evidenceRefs.runIds?.map(id => <p key={id}>Agent 任务：<code>{id}</code></p>)}{card.provenance?.evidenceRefs.chatMessageIds?.length ? <p>参考了 {card.provenance.evidenceRefs.chatMessageIds.length} 条聊天消息</p> : null}</details>
+          <details><summary>来源</summary><p>{({ manual: "成员手动创建", "human-human": "来自成员之间的讨论或修改", "human-agent": "来自人与智能体的纠正", "agent-self": "由智能体提议", preset: "来自团队规范文档" } as Record<string, string>)[card.provenance?.origin ?? "manual"] ?? "成员确认的项目知识"}{card.evolution.some(entry => entry.note?.includes("AI 整理")) ? "，经 AI 整理" : ""}</p><p>确认人：{card.review?.confirmedBy.length ? card.review.confirmedBy.map(id => members.find(member => member.id === id)?.displayName ?? "成员").join("、") : "尚未确认"}</p>{card.provenance?.evidenceRefs.runIds?.map(id => <p key={id}>智能体任务：<code>{id}</code></p>)}{card.provenance?.evidenceRefs.chatMessageIds?.length ? <p>参考了 {card.provenance.evidenceRefs.chatMessageIds.length} 条聊天消息</p> : null}</details>
           <details><summary>历史</summary><ol className="knowledge-list">{[...card.evolution].sort((left, right) => right.at - left.at).map((entry, index) => <li className="knowledge-timeline-item" key={index}><time dateTime={new Date(entry.at).toISOString()}>{new Date(entry.at).toLocaleString("zh-CN")}</time><span>{timelineDescription({ card, at: entry.at, kind: "evolution", label: entry.action, evolution: entry }, members)}</span></li>)}</ol>{!card.evolution.length ? <p>这张卡片还没有历史记录。</p> : null}</details>
-          <section className="knowledge-usage"><strong>Agent 使用</strong><p>参考 {card.usage?.injectedCount ?? 0} 次，工具读取 {card.usage?.toolHitCount ?? 0} 次</p><p className="knowledge-hint">{card.usage?.lastUsedAt ? `最近使用于 ${new Date(card.usage.lastUsedAt).toLocaleString("zh-CN")}` : "尚未被 Agent 使用"}</p></section>
+          <section className="knowledge-usage"><strong>智能体使用记录</strong><p>参考 {card.usage?.injectedCount ?? 0} 次，工具读取 {card.usage?.toolHitCount ?? 0} 次</p><p className="knowledge-hint">{card.usage?.lastUsedAt ? `最近使用于 ${new Date(card.usage.lastUsedAt).toLocaleString("zh-CN")}` : "智能体尚未使用"}</p></section>
           {card.relations?.length ? <section aria-label="已建立的知识关系"><strong>已建立的知识关系</strong><ul>{card.relations.map(relation => {
             const target = relatedCards.find(candidate => candidate.id === relation.cardId);
             return <li key={`${relation.kind}-${relation.cardId}`}><span>{{ contradicts: "存在矛盾，尚未裁决", supersedes: "替代以下知识", duplicates: "内容重复", refines: "补充以下知识" }[relation.kind]}：</span><button className="knowledge-text-button" disabled={!target} onClick={() => onOpenRelatedCard(relation.cardId)}>{target?.title ?? relation.cardId}</button></li>;

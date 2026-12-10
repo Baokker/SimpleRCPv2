@@ -11,12 +11,12 @@ test("member can switch theme and keep the choice after refresh", async ({
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const toggle = page.getByTestId("theme-toggle");
-  await expect(toggle).toHaveAttribute("aria-label", "Switch to light mode");
+  await expect(toggle).toHaveAttribute("aria-label", "切换到浅色模式");
 
   await toggle.click();
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(toggle).toHaveAttribute("aria-label", "Switch to dark mode");
+  await expect(toggle).toHaveAttribute("aria-label", "切换到深色模式");
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("simplercp.theme")))
     .toBe("light");

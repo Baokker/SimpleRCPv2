@@ -1,4 +1,5 @@
 import type { AgentTraceEvent } from "./types";
+import { guardCheckLabels, readableGuardText } from "./conflictGuardLabels";
 
 export interface TraceEntry {
   sequence: number;
@@ -25,9 +26,9 @@ function presentTraceEvent(
   hasProviderError: boolean
 ): TraceEntry | null {
   switch (event.type) {
-    case "run_queued": return entry(event, "排队等待 Agent 名额");
+    case "run_queued": return entry(event, "等待智能体运行名额");
     case "run_started": return entry(event, "开始在项目里工作");
-    case "session_created": return entry(event, "打开了 Agent 会话");
+    case "session_created": return entry(event, "打开了智能体会话");
     case "file_changes": {
       const files = Array.isArray(event.data?.files)
         ? event.data.files
@@ -42,9 +43,20 @@ function presentTraceEvent(
       );
     }
     case "concurrent_change": return entry(event, "检测到同时编辑", event.summary, "warning");
+    case "run_interrupted": return entry(event, "新指令已中断任务", undefined, "warning");
+    case "permission_reply": return entry(event, event.data?.reply === "reject" ? "修改被拒绝" : "修改已批准", typeof event.data?.message === "string" ? readableGuardText(event.data.message) : undefined, event.data?.reply === "reject" ? "warning" : "success");
+    case "t3_revert": return { ...entry(event, "智能体任务完成后撤回修改", undefined, "warning"), metrics: [
+      { id: "reverted-blocks", label: "已撤回修改", value: `${event.data?.reverted ?? 0} 处` },
+      { id: "retained-blocks", label: "保留修改", value: `${event.data?.skipped ?? 0} 处` }
+    ] };
+    case "t3_completed": {
+      const result = String(event.data?.result ?? "passed");
+      const labels: Record<string, string> = { passed: "检查通过", warned: "请检查关联修改", reverted: "已撤回修改", "partially-reverted": "部分修改已撤回，其余需要人工处理" };
+      return entry(event, `${guardCheckLabels.T3}完成`, labels[result] ?? `${result}（未翻译）`);
+    }
+    case "t3_incomplete": return entry(event, `${guardCheckLabels.T3}未完成`, "修改归属无法核验，需要人工处理", "warning");
     case "run_completed": return entry(event, "任务完成", undefined, "success");
     case "run_cancelled": return entry(event, "任务已取消", event.summary, "warning");
-    case "run_interrupted": return entry(event, "新指令已中断任务", undefined, "warning");
     case "run_failed": return hasProviderError
       ? null
       : entry(event, "任务失败", event.summary, "error");

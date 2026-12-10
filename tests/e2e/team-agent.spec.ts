@@ -9,15 +9,15 @@ test("team Agent bar and shared Chat controls are visible", async ({ page }) => 
   await expect(page.getByTestId("team-agent-bar")).toContainText("空闲");
   await expect(page.getByTestId("chat-input")).toHaveAttribute(
     "placeholder",
-    "给团队发消息，或用 @Agent 名称给共享 Agent 派任务"
+    "给团队发消息，或用 @智能体名称给共享智能体分配任务"
   );
   await expect(page.getByTestId("chat-command-hint")).toContainText("/agent new reviewer");
-  await expect(page.getByTestId("collab-tab-agent")).toContainText("我的 Agent");
+  await expect(page.getByTestId("collab-tab-agent")).toContainText("我的智能体");
   await page.getByTestId("collab-tab-agent").click();
-  await expect(page.getByTestId("my-agent-hint")).toContainText("请在聊天里用 @Agent 名称");
+  await expect(page.getByTestId("my-agent-hint")).toContainText("请在聊天里用 @智能体名称");
   await expect(page.getByTestId("agent-prompt")).toHaveAttribute(
     "placeholder",
-    "给你的 Agent 发要求（这个会话只有你能看到）"
+    "给你的智能体发要求（这个会话只有你能看到）"
   );
 });
 
@@ -79,11 +79,11 @@ test("Chat shares a live team trace while My Agent keeps personal sessions separ
   const card = page.getByTestId("chat-agent-card").last();
   await expect(card).toBeVisible({ timeout: 90_000 });
   await expect(card.getByTestId("agent-trace-summary")).toContainText("工作详情");
-  await expect(page.getByTestId("chat-agent-trace").last()).toContainText("Started working in the project", { timeout: 30_000 });
-  await expect(card).toContainText("Run completed", { timeout: 90_000 });
+  await expect(page.getByTestId("chat-agent-trace").last()).toContainText("开始在项目里工作", { timeout: 30_000 });
+  await expect(card).toContainText("任务完成", { timeout: 90_000 });
 
   const downloadPromise = page.waitForEvent("download");
-  await card.getByRole("button", { name: "Download complete trace" }).click();
+  await card.getByRole("button", { name: "下载完整轨迹" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^trace-.+\.jsonl$/);
 
@@ -141,7 +141,7 @@ test("interrupting a team run records changed files for the next run", async ({ 
   const newCard = pageA.getByTestId("chat-agent-card").nth(firstNewCardIndex + 1);
 
   await expect(oldCard).toContainText("被 Interrupt Bob 打断", { timeout: 10_000 });
-  await expect(pageA.getByTestId("chat-transcript")).toContainText("interrupted @agent's task", { timeout: 10_000 });
+  await expect(pageA.getByTestId("chat-transcript")).toContainText("Interrupt Bob 打断了 Interrupt Alice 交给 @agent 的任务", { timeout: 10_000 });
   await expect(newCard).toContainText("已完成", { timeout: 90_000 });
 
   const runs = await pageA.evaluate(async () => {
@@ -184,7 +184,7 @@ test("team Agent waits when personal sessions occupy the project capacity", asyn
   await expect(page.getByRole("tab", { name: "Queue capacity" })).toHaveAttribute("aria-selected", "true");
   await page.getByTestId("agent-prompt").fill(liveAgent ? "Use bash to execute sleep 60, then reply with exactly: personal work complete" : "fake-delay=5000 fake-reply=personal work complete");
   await page.getByTestId("agent-run-submit").click({ timeout: 10_000 });
-  await expect(page.getByTestId("agent-selected-run").last()).toContainText("Running", { timeout: 90_000 });
+  await expect(page.getByTestId("agent-selected-run").last()).toContainText("运行中", { timeout: 90_000 });
   await expect.poll(async () => {
     const { runs } = await page.request.get("/api/projects/demo/agent/runs", { headers }).then((response) => response.json());
     return runs.filter((run: { status: string }) => run.status === "running").length;

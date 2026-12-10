@@ -8,4 +8,4 @@ export function splitAgentChanges<T extends { attribution?: string }>(changes: T
   };
 }
 
-export const OTHERS_CHANGED_NOTE = "这段时间他人也改过以下文件，不一定是这个 Agent 改的";
+export const OTHERS_CHANGED_NOTE = "这段时间其他参与者也修改了以下文件，修改来源待确认";

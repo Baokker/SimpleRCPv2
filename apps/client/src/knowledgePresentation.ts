@@ -12,12 +12,16 @@ export const knowledgeTypes = {
 
 export const knowledgeStatuses = { draft: "草稿", reviewed: "有效", needsReview: "待复核", archived: "已归档", superseded: "已归档", orphaned: "待复核" };
 export const knowledgeScopes = { team: "团队", personal: "个人", proposedTeam: "待确认" };
+export function knowledgeSuggestionSummary(summary?: string) {
+  return summary?.replace(/^(成员在 .+ 上改写了) Agent 的内容$/, "$1智能体的内容");
+}
+
 export const knowledgeTriggers: Record<string, string> = {
   "chat.dense": "讨论中发现的知识", "todo.cleared": "待办处理完成", "magicNumber.added": "新增数字常量",
   "dependency.changed": "依赖配置变化", "packageJson.dependencySwitch": "依赖切换", "rollback.detected": "代码恢复记录",
-  "diagnostics.fixed": "诊断问题修复", "edit.overwritten": "成员改写了协作内容", "agent.interrupted": "Agent 任务被打断",
-  "agent.revised": "成员改写了 Agent 的内容", "agent.corrected": "对 Agent 追加纠正", "agent.retried": "Agent 重试成功",
-  "agent.toolRecovered": "Agent 修复了命令错误", "agent.proposed": "Agent 提议的知识", "preset.imported": "规范文档草稿"
+  "diagnostics.fixed": "诊断问题修复", "edit.overwritten": "成员改写了协作内容", "agent.interrupted": "智能体任务被打断",
+  "agent.revised": "成员改写了智能体的内容", "agent.corrected": "对智能体追加纠正", "agent.retried": "智能体重试成功",
+  "agent.toolRecovered": "智能体修复了命令错误", "agent.proposed": "智能体提议的知识", "preset.imported": "规范文档草稿"
 };
 
 export function pendingKnowledgeSeen(projectId: string, memberId: string, card: KnowledgeCard) {

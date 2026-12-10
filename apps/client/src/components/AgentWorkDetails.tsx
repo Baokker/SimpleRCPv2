@@ -39,7 +39,7 @@ export function AgentWorkDetails({ run, trace, onLoadTrace, onDownload, variant 
           <span className="agent-trace-entry-marker" aria-hidden="true" />
           <div><strong>{item.title}</strong>{item.detail ? <span>{item.detail}</span> : null}{item.metrics ? <AgentMetrics items={item.metrics} /> : null}</div>
         </li>)}
-      </ol> : <p className="chat-trace-empty">等待 Agent 的操作记录。</p>}
+      </ol> : <p className="chat-trace-empty">等待智能体的操作记录。</p>}
       {onDownload ? <button type="button" className="agent-trace-download" data-testid="agent-trace-download" onClick={onDownload}><Download size={13} />下载轨迹</button> : null}
     </div>
   </details>;

@@ -13,7 +13,7 @@ export function KnowledgeActivity({ items, members, onOpenCard, onOpenSuggestion
       <span className="ui-badge">{categories[item.category]}</span>
       {item.triggerType ? <span className="ui-badge">{knowledgeTriggers[item.triggerType] ?? "知识建议"}</span> : null}
       <button className="knowledge-text-button" onClick={() => { if (item.cardId) onOpenCard(item.cardId); else if (item.suggestionId) onOpenSuggestion(item.suggestionId); }}>
-        {item.memberName ?? members.find(member => member.id === item.memberId)?.displayName ?? "系统"} {item.text}
+        {item.memberName ?? members.find(member => member.id === item.memberId)?.displayName ?? "系统"} {item.text.replace(/^Agent 任务(?=通过工具读取|参考)/, "智能体任务")}
         {item.participantIds?.length ? `（参与成员：${item.participantIds.map(id => members.find(member => member.id === id)?.displayName ?? "成员").join("、")}）` : ""}
       </button>
     </li>)}</ol>

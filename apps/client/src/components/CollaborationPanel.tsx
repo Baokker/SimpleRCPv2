@@ -45,7 +45,7 @@ import type {
   KnowledgeCard,
   KnowledgeAnchorResolution
 } from "../types";
-import { formatTime } from "../format";
+import { agentRunLabels, formatTime } from "../format";
 import { setTerminalControl, updateMyRole, updateMemberRole, replyGuardApproval, withdrawGuardApproval, type GuardScenarioRole } from "../api";
 import type { GuardApproval } from "../types";
 
@@ -307,7 +307,7 @@ export function CollaborationPanel({
           data-testid="collab-tab-agent"
         >
           <Bot size={14} />
-          我的 Agent
+          我的智能体
         </button>
         <button
           className={activeTab === "project" ? "active" : ""}
@@ -377,7 +377,7 @@ export function CollaborationPanel({
               {chatSelectionMode ? <><span>已选 {selectedChatMessages.length} 条</span><button className="primary" disabled={!selectedChatMessages.length || chatKnowledgeSaving} onClick={async () => { setChatKnowledgeSaving(true); try { await captureKnowledgeFromChat(projectId, selectedChatMessages); setSelectedChatMessages([]); setChatSelectionMode(false); setChatKnowledgeVersion(version => version + 1); setActiveTab("knowledge"); } catch (error) { onError(error); } finally { setChatKnowledgeSaving(false); } }}>{chatKnowledgeSaving ? "创建中" : "从这些消息创建"}</button><button disabled={chatKnowledgeSaving} onClick={() => { setChatSelectionMode(false); setSelectedChatMessages([]); }}>取消</button></> : <button onClick={() => setChatSelectionMode(true)}><BookOpen size={14} />从中创建知识</button>}
             </div> : null}
             <div className="team-agent-bar" data-testid="team-agent-bar">
-              <strong>团队 Agent</strong>
+              <strong>团队智能体</strong>
               {teamAgents.map((agent) => {
                 const active = agentRuns.some(
                   (run) => run.sessionId === agent.id && (run.status === "queued" || run.status === "running")
@@ -391,7 +391,7 @@ export function CollaborationPanel({
                 );
               })}
               <button type="button" data-testid="team-agent-create" onClick={() => setTeamAgentFormOpen((current) => !current)}>
-                <Plus size={13} /> Agent
+                <Plus size={13} /> 智能体
               </button>
             </div>
             {teamAgentFormOpen ? (
@@ -407,7 +407,7 @@ export function CollaborationPanel({
                       setTeamAgentFormOpen(false);
                     }).catch(onError);
                   }}
-                  placeholder="Agent 名称"
+                  placeholder="智能体名称"
                   data-testid="team-agent-name"
                 />
                 <input
@@ -439,7 +439,7 @@ export function CollaborationPanel({
               data-testid="chat-transcript"
             >
               {chatMessages.length === 0 ? (
-                <li className="empty-panel-state">在聊天里 @ 团队 Agent 来分配任务，所有人都能看到进度并继续指挥。</li>
+                <li className="empty-panel-state">在聊天里用 @智能体名称分配任务，团队成员都能查看进度并继续发送指令。</li>
               ) : (
                 chatMessages.map((message) => (
                   <li key={message.id} className={`chat-message chat-message-${message.kind ?? "member"}${knowledgeEnabled && (message.kind ?? "member") === "member" ? " chat-knowledge-message" : ""}`}>
@@ -447,13 +447,13 @@ export function CollaborationPanel({
                     <span>
                       <strong>
                         {message.kind === "agent" ? <Bot size={13} /> : null}
-                        <span className="chat-author-name">{message.authorName}</span>{" "}
+                        <span className="chat-author-name">{message.kind === "system" && message.authorName === "System" ? "系统" : message.authorName}</span>{" "}
                         {message.authorRole ? <span className="ui-badge chat-author-role">{scenarioRoles.find((role) => role.role === message.authorRole)?.label ?? message.authorRole}</span> : null}
                       </strong>
                       <time>{formatTime(message.timestamp)}</time>
                     </span>
                     {message.kind === "system" ? (
-                      <p className="chat-system-message">{message.text}</p>
+                      <p className="chat-system-message">{formatSystemMessage(message.text)}</p>
                     ) : message.kind === "agent" ? (
                       <ChatAgentMessage
                         message={message}
@@ -519,7 +519,7 @@ export function CollaborationPanel({
                     onSendChat();
                   }
                 }}
-                placeholder="给团队发消息，或用 @Agent 名称给共享 Agent 派任务"
+                placeholder="给团队发消息，或用 @智能体名称给共享智能体分配任务"
                 aria-describedby="chat-keyboard-hint"
                 data-testid="chat-input"
               />
@@ -542,7 +542,7 @@ export function CollaborationPanel({
                 </ul>
               ) : null}
               <small className="chat-command-hint" data-testid="chat-command-hint">
-                用 <code>/agent new reviewer code reviews</code> 创建共享 Agent，然后在聊天里用 <code>@reviewer</code> 指挥它。
+                用 <code>/agent new reviewer code reviews</code> 创建共享智能体，然后在聊天里用 <code>@reviewer</code> 分配任务。
               </small>
               <div className="chat-actions">
                 <small id="chat-keyboard-hint" className="composer-keyboard-hint">
@@ -575,7 +575,7 @@ export function CollaborationPanel({
                         <i className={candidate.online ? "status-dot online" : "status-dot"} />
                         <strong>{candidate.displayName}</strong>
                         {candidate.id === member?.id ? (
-                          <label className="member-role-editor" title={otherOwnerPresent ? "更高的角色由负责人授予" : undefined}><select aria-label="Your role" value={candidate.profileRole ?? ""} onChange={(event) => changeRole(event.target.value)}>{roleOptions(canSelfAssign)}</select></label>
+                          <label className="member-role-editor" title={otherOwnerPresent ? "更高的角色由负责人授予" : undefined}><select aria-label="你的角色" value={candidate.profileRole ?? ""} onChange={(event) => changeRole(event.target.value)}>{roleOptions(canSelfAssign)}</select></label>
                         ) : owner ? (
                           <label className="member-role-editor"><select aria-label={`${candidate.displayName} 的角色`} value={candidate.profileRole ?? ""} onChange={(event) => grantRole(candidate.id, event.target.value)}>{roleOptions(() => true)}</select></label>
                         ) : <em>{scenarioRoles.find((role) => role.role === candidate.profileRole)?.label ?? candidate.profileRole ?? "未分配"}</em>}
@@ -633,8 +633,8 @@ export function CollaborationPanel({
                 const reason = humanGuardReason(approval.decision.matchedRules, approval.decision.action);
                 return (
                   <div key={approval.id} className="guard-approval-card">
-                    <strong>{approval.request.memberId === member?.id ? (approval.decision.approvers === "owners" && !approval.approverIds.includes(member?.id ?? "") ? "你的请求正在等待负责人审批" : approval.request.source === "agent" ? "请确认你的 Agent 要执行的操作" : "请确认你自己的命令") : `${requester?.displayName ?? approval.request.memberId}（${guardLevelText(requesterRole)}）请求执行：`}</strong>
-                    {approval.request.agentHandle ? <span>通过 @{approval.request.agentHandle}</span> : approval.request.source === "agent" ? <span>由 {requester?.displayName ?? "成员"} 的 Agent 发起</span> : <span>在共享终端中输入</span>}
+                    <strong>{approval.request.memberId === member?.id ? (approval.decision.approvers === "owners" && !approval.approverIds.includes(member?.id ?? "") ? "你的请求正在等待负责人审批" : approval.request.source === "agent" ? "请确认你的智能体要执行的操作" : "请确认你自己的命令") : `${requester?.displayName ?? approval.request.memberId}（${guardLevelText(requesterRole)}）请求执行：`}</strong>
+                    {approval.request.agentHandle ? <span>通过 @{approval.request.agentHandle}</span> : approval.request.source === "agent" ? <span>由 {requester?.displayName ?? "成员"} 的智能体发起</span> : <span>在共享终端中输入</span>}
                     <code>{approval.request.command ?? approval.request.paths?.join(", ")}</code>
                     <small title={approval.decision.matchedRules.join(", ")}>{reason}{remaining !== undefined ? ` · 剩余 ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}` : ""}</small>
                     {llm ? (
@@ -810,7 +810,7 @@ function ChatAgentMessage({
           {!showText && run.status !== "completed" ? <AgentResponse run={run} /> : null}
           <AgentQuestions projectId={projectId} run={run} memberId={memberId} onError={onError} />
           <AgentRunProgress run={run} memberId={memberId} onCancel={active && !stopping ? () => void stopRun() : undefined} onRetry={run.memberId === memberId && !retrying ? () => void retryRun() : undefined} />
-          <header className="chat-agent-card-heading"><strong>发起人 {run.memberName ?? run.memberId}</strong><span className={`ui-badge run-status-${run.status}`}>{run.interruptedByRunId ? `被 ${interruptedByName ?? run.interruptedByMemberId} 打断` : agentRunStatusText(run.status)}</span></header>
+          <header className="chat-agent-card-heading"><strong>发起人 {run.memberName ?? run.memberId}</strong><span className={`ui-badge run-status-${run.status}`}>{run.interruptedByRunId ? `被 ${interruptedByName ?? run.interruptedByMemberId} 打断` : agentRunLabels[run.status]}</span></header>
           <div className="agent-run-model">模型 <strong>{run.model}</strong></div>
           {splitAgentChanges(run.fileChanges).own.length ? (
             <ul className="chat-agent-files">
@@ -820,7 +820,7 @@ function ChatAgentMessage({
                 </li>
               ))}
             </ul>
-          ) : <small>这个 Agent 没有记录到文件修改。</small>}
+          ) : <small>这个智能体没有记录到文件修改。</small>}
           {splitAgentChanges(run.fileChanges).others.length ? (
             <>
               <small className="agent-file-others">{OTHERS_CHANGED_NOTE}</small>
@@ -898,7 +898,7 @@ function formatActivity(
       });
     case "guard_snapshot":
       return {
-        ...item(event, "general", `${actor} 的${payload.source === "agent" ? " Agent 修改" : "命令"}已先保存快照再执行，可以撤销`, {
+        ...item(event, "general", `${actor} 的${payload.source === "agent" ? "智能体修改" : "命令"}已先保存快照再执行，可以撤销`, {
           detail: stringValue(payload.command) ?? (Array.isArray(payload.paths) ? payload.paths.join(", ") : undefined)
         }),
         snapshotId: stringValue(payload.snapshotId),
@@ -980,7 +980,7 @@ function formatActivity(
       return item(
         event,
         "agent",
-        `${actor} 给 Agent 派发了任务`,
+        `${actor} 给智能体分配了任务`,
         { detail: prompt ? `“${prompt}”` : stringValue(payload.sessionTitle) }
       );
     }
@@ -990,7 +990,7 @@ function formatActivity(
       return item(
         event,
         "agent",
-        `${actor} 的 Agent 任务已完成`,
+        `${actor} 的智能体任务已完成`,
         {
           detail: `${own.length ? formatAgentFiles(own) : "没有修改文件"}${othersNote}`,
           path: own[0]?.file ?? others[0]?.file
@@ -998,11 +998,11 @@ function formatActivity(
       );
     }
     case "agent_task_failed":
-      return item(event, "agent", `${actor} 的 Agent 任务失败`, {
+      return item(event, "agent", `${actor} 的智能体任务失败`, {
         detail: stringValue(payload.error)
       });
     case "agent_task_cancelled":
-      return item(event, "agent", `${actor} 的 Agent 任务已取消`, {
+      return item(event, "agent", `${actor} 的智能体任务已取消`, {
         detail: stringValue(payload.reason)
       });
     default:
@@ -1075,7 +1075,7 @@ function guardActionText(actor: string, payload: Record<string, unknown>) {
   if (payload.remembered === true) return `${actor} 的同一类命令此前已批准，这次直接执行`;
   const rules = Array.isArray(payload.matchedRules) ? payload.matchedRules.filter((rule): rule is string => typeof rule === "string") : [];
   if (rules.includes("owner.self-command")) return `${actor} 以负责人身份执行了自己的命令${payload.action === "allow_snapshot" ? "，已先保存快照" : ""}`;
-  const where = payload.source === "agent" ? "的 Agent 请求" : "的终端命令";
+  const where = payload.source === "agent" ? "的智能体请求" : "的终端命令";
   return `${actor}${where}${guardActionWord(stringValue(payload.action))}`;
 }
 
@@ -1093,20 +1093,20 @@ function formatGuardActionDetail(payload: Record<string, unknown>) {
 // Who asked, through what, and who decided, so the record answers "who did this" without opening the terminal.
 function guardApprovalText(actor: string, payload: Record<string, unknown>) {
   const handle = stringValue(payload.agentHandle);
-  const what = payload.source === "agent" ? `${actor} 的 Agent${handle ? `（@${handle}）` : ""}请求` : `${actor} 的终端命令`;
+  const what = payload.source === "agent" ? `${actor} 的智能体${handle ? `（@${handle}）` : ""}请求` : `${actor} 的终端命令`;
   const approver = stringValue(payload.approverName);
   if (payload.outcome === "timeout") return `${what}审批超时，没有执行`;
-  if (payload.outcome === "withdrawn") return `${actor} 撤回了${payload.source === "agent" ? " Agent 请求" : "终端命令"}，没有执行`;
+  if (payload.outcome === "withdrawn") return `${actor} 撤回了${payload.source === "agent" ? "智能体请求" : "终端命令"}，没有执行`;
   if (payload.outcome === "cancelled") return `${what}已随任务取消，没有执行`;
   const self = approver !== undefined && approver === actor;
-  if (payload.approved) return self ? `${actor} 确认执行了自己的${payload.source === "agent" ? " Agent 请求" : "命令"}` : `${approver ?? "负责人"} 批准了${what}`;
-  return self ? `${actor} 取消了自己的${payload.source === "agent" ? " Agent 请求" : "命令"}，没有执行` : `${approver ?? "负责人"} 拒绝了${what}，没有执行`;
+  if (payload.approved) return self ? `${actor} 确认执行了自己的${payload.source === "agent" ? "智能体请求" : "命令"}` : `${approver ?? "负责人"} 批准了${what}`;
+  return self ? `${actor} 取消了自己的${payload.source === "agent" ? "智能体请求" : "命令"}，没有执行` : `${approver ?? "负责人"} 拒绝了${what}，没有执行`;
 }
 
 function formatGuardApprovalDetail(payload: Record<string, unknown>) {
   const command = stringValue(payload.command) ?? (Array.isArray(payload.paths) ? payload.paths.join(", ") : undefined);
   const executor = payload.approved
-    ? payload.source === "agent" ? "由 Agent 执行，结果见 Agent 任务卡" : "已在共享终端执行，结束后另记一条结果"
+    ? payload.source === "agent" ? "由智能体执行，结果见智能体任务卡" : "已在共享终端执行，结束后另记一条结果"
     : undefined;
   const model = payload.llm;
   const judgment = model && typeof model === "object" ? model as Record<string, unknown> : undefined;
@@ -1116,8 +1116,11 @@ function formatGuardApprovalDetail(payload: Record<string, unknown>) {
   return [command, executor, risk ? `模型${guardRecommendationText(risk)}（风险${guardRiskText(risk)}）` : undefined, confidence, reason].filter(Boolean).join(" · ");
 }
 
-function agentRunStatusText(status: string) {
-  return ({ queued: "排队中", running: "运行中", completed: "已完成", failed: "失败", cancelled: "已取消", interrupted: "已打断" } as Record<string, string>)[status] ?? status;
+function formatSystemMessage(text: string) {
+  return text
+    .replace(/^(.+) interrupted (@[\w-]+)'s task started by (.+)$/, "$1 打断了 $3 交给 $2 的任务")
+    .replace(/^(.+)'s request to (@[\w-]+) is queued until the task started by (.+) finishes$/, "$1 交给 $2 的任务正在排队，等待 $3 发起的任务结束")
+    .replace(/^Team Agent task failed: /, "团队智能体任务失败。原因：");
 }
 
 function numberValue(value: unknown) {

@@ -24,7 +24,7 @@ test("project home opens Demo and creates an empty project", async ({ page }) =>
   await page.goto("/");
   page.once("dialog", async (dialog) => {
     expect(dialog.type()).toBe("confirm");
-    expect(dialog.message()).toContain('Delete "Browser Project" and all stored code?');
+    expect(dialog.message()).toContain("删除「Browser Project」及其中的全部代码？");
     await dialog.accept();
   });
   await page.getByTestId(`delete-project-${createdProjectId}`).click();
