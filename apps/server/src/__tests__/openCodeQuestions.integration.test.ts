@@ -7,7 +7,7 @@ import { createTestWorkspace } from "./testWorkspace.js";
 import { createAgentQuestions } from "../agent/agentQuestions.js";
 import { createApprovalBudget } from "../agent/agentRunSupport.js";
 import { createOpenCodeRuntime } from "../agent/openCodeRuntime.js";
-import { parse } from "dotenv";
+import { randomUUID } from "node:crypto";
 
 it("OpenCode 服务公开 question 工具，查询工具列表无需模型请求", async () => {
   const root = await createTestWorkspace("opencode-question-tools-");
@@ -46,14 +46,12 @@ it("OpenCode 服务公开 question 工具，查询工具列表无需模型请求
 
 it("准备真实 OpenCode 连接期间取消任务，不会向会话发送旧提示", async () => {
   const root = await createTestWorkspace("opencode-cancel-before-prompt-");
-  const env = parse(await fs.readFile(new URL("../../../../.env", import.meta.url)));
-  if (!env.DEEPSEEK_API_KEY?.trim()) throw new Error("连接取消检查需要已配置的 DEEPSEEK_API_KEY");
   const portServer = http.createServer();
   await new Promise<void>((resolve) => portServer.listen(0, "127.0.0.1", resolve));
   const address = portServer.address();
   if (!address || typeof address === "string") throw new Error("没有可用的服务地址");
   await new Promise<void>((resolve, reject) => portServer.close((error) => error ? reject(error) : resolve()));
-  const options = { port: address.port, baseUrl: "http://127.0.0.1:1/v1", model: "deepseek-flash", apiKey: env.DEEPSEEK_API_KEY.trim() };
+  const options = { port: address.port, baseUrl: "http://127.0.0.1:1/v1", model: "deepseek-flash", apiKey: randomUUID() };
   const process = createOpenCodeProcess(options);
   const runtime = createOpenCodeRuntime({ ...options, createProcess: () => process, getSettings: () => ({ provider: "deepseek", model: options.model, enabled: true, apiKeyConfigured: true }) });
   try {

@@ -22,6 +22,9 @@ import { canInterruptRun } from "../guard/roles.js";
 import { createAgentScheduler, getCompletedOverlapGroup, type AgentSchedulerQueue } from "./agentScheduler.js";
 import { selectRunnableAgentRun } from "./agentRunSelection.js";
 import { createAgentWriteLedger } from "./agentWriteLedger.js";
+import { createAgentUsageCollector } from "./agentUsage.js";
+import { createAgentSessionOperations } from "./agentSessionOperations.js";
+import { agentInsertedRanges, createAgentKnowledgeHooks, extractAgentToolEvent, withSnapshotContents } from "./agentKnowledgeHooks.js";
 
 interface AgentRunManagerOptions {
   members: MemberStore;
@@ -50,6 +53,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
   const activeRuns = new Map<string, { workspacePath: string; runtimeSessionId: string }>();
   const questions = new Map<string, ReturnType<typeof createAgentQuestions>>();
   const sessionOperations = new Map<string, Promise<unknown>>();
+  const runtimeOperations = createAgentSessionOperations();
   const cancellations = new Map<string, Promise<AgentRun>>();
   const teamOperations = new Map<string, Promise<unknown>>();
   const overlaps = new Map<string, Set<string>>();
@@ -72,7 +76,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
   }
   function getTrace(projectId: string, runId: string) {
     const key = `${projectId}:${runId}`;
-    if (!traces.has(key)) traces.set(key, createTraceStore(path.join(getStore(projectId).runsRoot, runId, "trace.jsonl"), options.sensitiveValues));
+    if (!traces.has(key)) traces.set(key, createTraceStore(path.join(getStore(projectId).runsRoot, runId, "trace.jsonl"), options.sensitiveValues ?? (options.apiKey ? [options.apiKey] : [])));
     return traces.get(key)!;
   }
   function getQueue(projectId: string) {
@@ -112,6 +116,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     if (!member) throw new Error("Project membership is required");
     return member;
   }
+  const knowledge = createAgentKnowledgeHooks({ runtime: options.runtime, runtimeManager: options.runtimeManager, getStore, getSessionStore, listTrace: (id, runId) => getTrace(id, runId).list(), appendTrace, appendActivity, runTimeoutMs: options.runTimeoutMs, operations: runtimeOperations, isClosing: (id) => disposing || getQueue(id).closing });
   async function ensureDefaultTeamAgent(projectId: string) {
     await withLock(teamOperations, projectId, async () => {
       const store = getSessionStore(projectId);
@@ -134,7 +139,10 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
         for (const id of getCompletedOverlapGroup(runId, overlaps, getQueue(projectId).activeRunIds)) { ledger.clear(projectId, id); overlaps.delete(id); }
       };
     },
-    executeRun,
+    async executeRun(projectId, runId) {
+      const run = await getStore(projectId).get(runId);
+      await runtimeOperations.run(`${projectId}:${run?.sessionId ?? runId}`, () => executeRun(projectId, runId));
+    },
     async onSchedulerError(projectId, error, runId) {
       if (!runId) throw error;
       const run = await getStore(projectId).get(runId);
@@ -145,11 +153,18 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     }
   });
 
+  async function captureFinished(projectId: string, run: AgentRun) {
+    const interruptedBy = run.interruptedByRunId ? await getStore(projectId).get(run.interruptedByRunId) : undefined;
+    await options.runtimeManager.find(projectId)?.capture?.agentRun({ runId: run.id, memberId: run.initiatorMemberId ?? run.memberId, action: run.status === "completed" ? "end" : run.status === "cancelled" ? "cancelled" : "failed", status: run.status, source: run.source, sessionId: run.sessionId, prompt: run.prompt, extraPrompt: run.extraPrompt, interruptsRunId: run.interruptsRunId, interruptedByMemberId: run.interruptedByMemberId, interruptedByPrompt: interruptedBy?.prompt, fileChanges: run.fileChanges, agentRanges: agentInsertedRanges(run.fileChanges ?? [], run.initiatorMemberId ?? run.memberId), error: run.error });
+    await knowledge.postCheck(projectId, run);
+  }
+
   async function executeRun(projectId: string, runId: string) {
     const store = getStore(projectId);
     const current = await store.get(runId);
     if (!current || current.status !== "queued") return;
     const progress = createAgentProgress(new Date().toISOString(), options.activityConfig);
+    const observedUsage = createAgentUsageCollector();
     let phase: import("@simplercp/shared").AgentRunPhase = "creating-session";
     let sequence = 0;
     let snapshot: Awaited<ReturnType<typeof createAgentWorkspaceSnapshot>> | undefined;
@@ -159,40 +174,53 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     const unsealedSnapshots = new Map<string, string>();
     let questionManager: ReturnType<typeof createAgentQuestions> | undefined;
     let lastPublished = 0;
+    let usageRecorded = false;
+    let captureRecorded = false;
     const runtime = options.runtimeManager.get(projectId);
     const revisions = runtime.documents.getRevisions();
     const recordedConcurrentFiles = new Set<string>();
     let guardRejected = false;
     const runStartedAt = Date.now();
+    async function recordUsage(run: AgentRun) {
+      if (usageRecorded) return;
+      const usage = observedUsage.total(run.provider, run.model);
+      if (usage) {
+        await updateRun(projectId, runId, { usage });
+        await appendTrace(projectId, runId, { type: "usage_summary", data: { ...usage } });
+      }
+      usageRecorded = true;
+    }
     async function collectChanges(messageId?: string) {
       if (!snapshot) return [];
-      const changes = compareAgentWorkspaceSnapshots(snapshot, await createAgentWorkspaceSnapshot(runtime.project.workspacePath));
+      const after = await createAgentWorkspaceSnapshot(runtime.project.workspacePath);
+      const changes = compareAgentWorkspaceSnapshots(snapshot, after);
       const memberFiles = new Set(changes.filter((change) => runtime.documents.getRevision(change.file) > (revisions.get(change.file) ?? 0)).map((change) => change.file));
       // Files that a person deleted or wrote from the shared terminal during the run are not the Agent's.
       for (const file of runtime.guard.terminalChangedFiles(changes.map((change) => change.file), runStartedAt)) memberFiles.add(file);
-      let sessionChanges: AgentRun["fileChanges"] = [];
       if (runtimeSessionId) {
         try {
-          sessionChanges = await options.runtime.getDiff({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, messageId });
+          const sessionChanges = await options.runtime.getDiff({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, messageId });
           await appendTrace(projectId, runId, { type: "session_diff_observed", data: { files: sessionChanges } });
-        }
-        catch (error) { await appendTrace(projectId, runId, { type: "file_changes_unavailable", summary: String(redactSensitive(error instanceof Error ? error.message : String(error), options.sensitiveValues)) }); }
+        } catch (error) { await appendTrace(projectId, runId, { type: "file_changes_unavailable", summary: String(redactSensitive(error instanceof Error ? error.message : String(error), options.sensitiveValues)) }); }
       }
       for (const file of memberFiles) if (!recordedConcurrentFiles.has(file)) {
         recordedConcurrentFiles.add(file);
         await appendTrace(projectId, runId, { type: "concurrent_change", data: { path: file } });
       }
-      return ledger.attribute(projectId, runId, changes, overlaps.get(runId) ?? new Set(), memberFiles);
+      const overlapping = overlaps.get(runId) ?? new Set<string>();
+      const otherFiles = new Set([...overlapping].flatMap((id) => ledger.list(projectId, id).map((entry) => entry.file)));
+      const attributed = ledger.attribute(projectId, runId, changes, overlapping, memberFiles).map((change) => memberFiles.has(change.file) || otherFiles.has(change.file) ? { ...change, attribution: "ambiguous" as const } : change);
+      return withSnapshotContents(attributed, snapshot, after);
     }
     try {
-      const projectRuntime = options.runtimeManager.get(projectId);
-      await projectRuntime.documents.awaitIdle();
-      const session = current.sessionId
-        ? await getSessionStore(projectId).get(current.sessionId)
-        : undefined;
+      const projectRuntime = runtime;
+      knowledge.bind(projectId);
+      await runtime.documents.awaitIdle();
+      const session = current.sessionId ? await getSessionStore(projectId).get(current.sessionId) : undefined;
       if (!session || session.deletedAt) throw new Error("Agent session not found");
       if ((await store.get(runId))?.status === "cancelled") return;
       if (!await updateRunIfStatus(projectId, runId, "queued", { status: "running", startedAt: new Date().toISOString(), sessionScope: session.scope ?? "personal", activity: { ...progress.snapshot(), phase }, overlappingRunIds: [...(overlaps.get(runId) ?? [])] })) return;
+      await runtime.capture?.agentRun({ runId, memberId: current.initiatorMemberId ?? current.memberId, action: "start", status: "running", source: current.source, sessionId: current.sessionId, prompt: current.prompt, extraPrompt: current.extraPrompt, interruptsRunId: current.interruptsRunId });
       await appendTrace(projectId, runId, { type: "run_started", summary: "Agent run started" });
       const currentSession = session;
       const prepared = await options.runtime.prepareWorkspace?.(runtime.project.workspacePath);
@@ -207,7 +235,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
       if ((await store.get(runId))?.status === "cancelled" || disposing) { await options.runtime.cancel({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId }); return; }
       await appendTrace(projectId, runId, { type: "session_created", summary: "OpenCode session ready", data: { sessionId: runtimeSessionId } });
       appendActivity(projectId, { type: "agent_task_started", memberId: current.memberId, participantId: current.participantId, payload: { runId, sessionId: session.id, sessionTitle: session.title, name: current.memberName, promptPreview: previewPrompt(current.prompt) } });
-      const run = current;
+      const initiatorMemberId = current.initiatorMemberId ?? current.memberId;
       const activeRuntimeSessionId: string = runtimeSessionId;
 
       const permissionWorktree = await options.runtime.getWorktree?.(projectRuntime.project.workspacePath) ?? projectRuntime.project.workspacePath;
@@ -282,9 +310,9 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
         const commandValue = metadata.command ?? metadata.description ?? patterns[0];
         const request = {
           projectId,
-          memberId: run.initiatorMemberId ?? run.memberId,
+          memberId: initiatorMemberId,
           source: "agent" as const,
-          agentRunId: run.id,
+          agentRunId: runId,
           sessionScope: currentSession.scope ?? "personal",
           agentHandle: currentSession.handle,
           kind: permission === "edit" ? "edit" as const : readPermission ? "read" as const : permission === "webfetch" || permission === "websearch" ? "fetch" as const : "command" as const,
@@ -339,6 +367,18 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
         report: (error) => console.error("Agent question cleanup failed", redactSensitive(error instanceof Error ? error.message : String(error), options.sensitiveValues))
       });
       questions.set(runId, questionManager);
+      const run = await updateRun(projectId, runId, { model: options.runtime.getCurrentModel?.() ?? options.getSettings().model });
+      const previous = current.interruptsRunId ? await store.get(current.interruptsRunId) : undefined;
+      const interruption = previous ? `The previous task was interrupted. Continue from the current workspace files. Follow the latest user request. Files already changed: ${(previous.fileChanges ?? []).map((change) => change.file).join(", ") || "none"}.` : undefined;
+      const initiator = requireMember(projectId, current.initiatorMemberId ?? current.memberId);
+      const context = await runtime.knowledgeProvider?.buildContext({ project: runtime.project, run, initiator });
+      if (context && (context.mode === "inject" || context.mode === "full")) {
+        await appendTrace(projectId, runId, { type: "knowledge_injected", data: { mode: context.mode, config: context.config, query: context.query, candidates: context.candidates, ranking: context.config.ranking, lexicalScoring: context.config.lexicalScoring, rankingSource: context.rankingSource, rerankFallbackReason: context.rerankFallbackReason, topK: context.config.topK, toolSection: context.toolSection, toolInstructionPlacement: context.config.toolInstructionPlacement, activeFiles: context.activeFiles, activeFileSources: context.activeFileSources, activitySource: context.activeFiles.length ? "recorded-sources" : "empty", excludedByUser: context.excludedByUser, cards: context.records, totalChars: context.totalChars, estimatedInjectionTokens: context.estimatedInjectionTokens } });
+        appendActivity(projectId, { type: "knowledge_injected", memberId: initiator.id, participantId: initiator.participantId, payload: { runId, cardIds: context.records.map((record) => record.id) } });
+      }
+      const prompt = await buildRuntimePrompt(runtime.project.workspacePath, current.prompt, current.contexts, runtime.project.name, [interruption, current.extraPrompt].filter(Boolean).join("\n\n"), context?.section, context?.toolSystem ? undefined : context?.toolSection);
+      await options.runtime.prepareRun?.({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, runPrompt: current.prompt });
+      if ((await store.get(runId))?.status === "cancelled") return;
       stopEvents = await options.runtime.subscribe({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId }, async (event) => {
         const part = event.data.part;
         if (part && typeof part === "object") {
@@ -352,8 +392,11 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
             await runtime.guard.sealSnapshot(snapshotId).catch(() => undefined);
           }
         }
+        observedUsage.observe(event);
         const stored = await appendTrace(projectId, runId, { type: `opencode.${event.type}`, data: event.data });
         sequence = stored.sequence; progress.event(event, stored.timestamp); phase = progress.phase();
+        const tool = extractAgentToolEvent(event.type, stored.data ?? {}, current);
+        if (tool) await runtime.capture?.agentTool({ ...tool, traceSeq: stored.sequence });
         if (event.type === "question.asked") await questionManager!.asked(event.data as unknown as AgentQuestion);
         if (["question.replied", "question.rejected"].includes(event.type)) await questionManager!.closed(String(event.data.requestID));
         const writes = await ledger.record(projectId, runId, runtime.project.workspacePath, event.data);
@@ -368,23 +411,22 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
           void task.then(() => permissionTasks.delete(task), () => permissionTasks.delete(task));
         }
       });
-      await updateRun(projectId, runId, { model: options.runtime.getCurrentModel?.() ?? options.getSettings().model });
-      const previous = current.interruptsRunId ? await store.get(current.interruptsRunId) : undefined;
-      const interruption = previous ? `The previous task was interrupted. Continue from the current workspace files. Follow the latest user request. Files already changed: ${(previous.fileChanges ?? []).map((change) => change.file).join(", ") || "none"}.` : undefined;
-      const prompt = await buildRuntimePrompt(runtime.project.workspacePath, current.prompt, current.contexts, runtime.project.name, [interruption, current.extraPrompt].filter(Boolean).join("\n\n"));
-      await options.runtime.prepareRun?.({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, runPrompt: current.prompt });
-      if ((await store.get(runId))?.status === "cancelled") return;
       phase = "first-request";
-      const result = await runWithTimeout(options.runtime.run({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, prompt }), options.runTimeoutMs, () => {
+      const result = await runWithTimeout(options.runtime.run({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId, prompt, system: context?.toolSystem, model: run.model }), options.runTimeoutMs, () => {
         runtime.guard.cancelRun(runId);
         return options.runtime.cancel({ workspacePath: runtime.project.workspacePath, sessionId: runtimeSessionId! });
       }, approval);
+      observedUsage.addResult(result.usage, result.messageId);
       await stopEvents(); stopEvents = undefined;
       if ((await store.get(runId))?.status === "cancelled") return;
       const fileChanges = await collectChanges(result.messageId);
       await appendTrace(projectId, runId, { type: "file_changes", summary: `${fileChanges.length} files changed`, data: { files: fileChanges } });
       await appendTrace(projectId, runId, { type: "assistant_message", summary: result.text, data: { text: result.text } });
-      if (!await updateRunIfStatus(projectId, runId, "running", { status: "completed", output: result.text, fileChanges, activity: progress.snapshot(), finishedAt: new Date().toISOString() })) return;
+      await recordUsage(run);
+      const finishedAt = new Date().toISOString();
+      await captureFinished(projectId, { ...run, status: "completed", output: result.text, fileChanges, finishedAt });
+      captureRecorded = true;
+      if (!await updateRunIfStatus(projectId, runId, "running", { status: "completed", output: result.text, fileChanges, activity: progress.snapshot(), finishedAt })) return;
       if (current.source === "chat" && session.scope === "team") await runtime.chat.createMessage({ roomId: runtime.room.id, authorId: "agent", authorName: session.handle ?? session.title, kind: "agent", agentSessionId: session.id, runId, text: result.text });
       appendActivity(projectId, { type: "agent_task_completed", memberId: current.memberId, participantId: current.participantId, payload: { runId, sessionId: session.id, name: current.memberName, files: fileChanges } });
       await appendTrace(projectId, runId, { type: "run_completed", summary: "Agent run completed", data: { overlappingRunIds: [...(overlaps.get(runId) ?? [])] } });
@@ -401,6 +443,10 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
         if (!await updateRunIfStatus(projectId, runId, failedRun.status, { status: "failed", error: failure.message, failure, activity: progress.snapshot(), finishedAt: new Date().toISOString() })) return;
         await appendTrace(projectId, runId, { type: "run_failed", summary: failure.message, data: failure as unknown as Record<string, unknown> });
         appendActivity(projectId, { type: "agent_task_failed", memberId: current.memberId, participantId: current.participantId, payload: { runId, sessionId: current.sessionId, name: current.memberName, error: failure.message } });
+        if (current.source === "chat" && current.sessionId) {
+          const session = await getSessionStore(projectId).get(current.sessionId);
+          if (session?.scope === "team") await runtime.chat.createMessage({ roomId: runtime.room.id, authorId: "agent", authorName: "System", kind: "system", agentSessionId: session.id, runId, text: `Team Agent task failed: ${failure.message}` });
+        }
       }
     } finally {
       runtime.guard.cancelRun(runId);
@@ -418,36 +464,47 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
           try {
             await questionManager?.dispose();
             if (snapshot && (await store.get(runId))?.status !== "completed") await updateRun(projectId, runId, { fileChanges: await collectChanges(), activity: progress.snapshot() });
-          } finally {
-            questions.delete(runId);
-            activeRuns.delete(runId);
-          }
+            const finished = await store.get(runId);
+            if (finished) await recordUsage(finished);
+            if (finished && !captureRecorded && ["completed", "failed", "cancelled", "blocked_by_guard"].includes(finished.status)) await captureFinished(projectId, finished);
+          } finally { questions.delete(runId); activeRuns.delete(runId); }
         }
       }
     }
   }
 
   const manager = {
+    requestAgentSelfRecap: knowledge.requestAgentSelfRecap,
+    async awaitRunIdle(projectId: string, runId: string) {
+      const run = await getStore(projectId).get(runId);
+      if (!run) throw new Error("Agent run not found");
+      if (!["completed", "failed", "cancelled"].includes(run.status)) throw new Error("Agent run must finish before awaiting idle");
+      await runtimeOperations.run(`${projectId}:${run.sessionId ?? run.id}`, async () => {});
+      return getStore(projectId).get(runId);
+    },
     async initialize() {
       for (const project of await options.registry.listProjects()) {
+        knowledge.bind(project.id);
         await migrateLegacyAgentSessions(project.id, getStore(project.id), getSessionStore(project.id), new Set((await options.members.listMembers(project.id)).map((member) => member.memberId)));
         for (const run of await getStore(project.id).list()) {
           if (!["queued", "running"].includes(run.status)) continue;
           const failure = diagnoseAgentFailure(new Error("服务端重启中断了任务。"), run.activity?.phase ?? "creating-session", (await getTrace(project.id, run.id).list()).at(-1)?.sequence ?? 0, options.sensitiveValues);
           failure.retryable = true; failure.guidance = "服务重启中断了任务，已完成的文件修改继续保留，可以重试。";
-          await updateRun(project.id, run.id, { status: "failed", error: failure.message, failure, questions: [], finishedAt: new Date().toISOString() });
+          const failed = await updateRun(project.id, run.id, { status: "failed", error: failure.message, failure, questions: [], finishedAt: new Date().toISOString() });
           await appendTrace(project.id, run.id, { type: "run_failed", summary: failure.message, data: failure as unknown as Record<string, unknown> });
+          await knowledge.postCheck(project.id, failed);
         }
         await ensureDefaultTeamAgent(project.id);
       }
     },
-    async createRun(input: { projectId: string; memberId: string; prompt: string; contexts?: AgentPromptContext[]; sessionId?: string; source?: AgentRun["source"]; chatMessageId?: string; extraPrompt?: string; interruptsRunId?: string; runId?: string; initiatorRole?: string; interrupt?: boolean }) {
-      if (disposing) throw new Error("Agent manager is closing");
+    async createRun(input: { projectId: string; memberId: string; prompt: string; contexts?: AgentPromptContext[]; sessionId?: string; source?: AgentRun["source"]; chatMessageId?: string; extraPrompt?: string; interruptsRunId?: string; runId?: string; initiatorRole?: string; interrupt?: boolean; knowledge?: AgentRun["knowledge"] }) {
+      if (disposing || getQueue(input.projectId).closing) throw new Error("Agent manager is closing");
       const settings = options.getSettings();
       if (!settings.enabled) throw new Error("Agent is disabled");
-      if (!settings.apiKeyConfigured) throw new Error("Agent model API key is required (DEEPSEEK_API_KEY or MINIMAX_API_KEY)");
+      if (!settings.apiKeyConfigured) throw new Error(`${settings.provider === "minimax" ? "MINIMAX_API_KEY" : "DEEPSEEK_API_KEY"} is required`);
       const prompt = input.prompt.trim(); if (!prompt) throw new Error("Agent prompt is required");
       const member = requireMember(input.projectId, input.memberId);
+      knowledge.bind(input.projectId);
       const session = input.sessionId ? await manager.getSessionForMember(input.projectId, input.sessionId, input.memberId) : await manager.createSession({ projectId: input.projectId, memberId: input.memberId, title: prompt.slice(0, 80) });
       return withLock(sessionOperations, `${input.projectId}:${session.id}`, async () => {
         if ((await getSessionStore(input.projectId).get(session.id))?.deletedAt) throw new Error("Agent session has been deleted");
@@ -462,7 +519,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
           await manager.cancelRun(input.projectId, previous.id, input.memberId, { runId, memberId: input.memberId });
           interrupted.push(previous);
         }
-        const run = await getStore(input.projectId).create({ projectId: input.projectId, memberId: input.memberId, initiatorMemberId: input.memberId, initiatorRole: input.initiatorRole, participantId: member.participantId, memberName: member.displayName, prompt, contexts: normalizeAgentContexts(input.contexts), sessionId: session.id, sessionScope: session.scope ?? "personal", runtimeSessionId: session.runtimeSessionId, status: "queued", runtime: "opencode", provider: "deepseek", model: settings.model, source: input.source ?? "agent-panel", chatMessageId: input.chatMessageId, extraPrompt: input.extraPrompt, interruptsRunId: interrupted.at(-1)?.id ?? input.interruptsRunId }, runId);
+        const run = await getStore(input.projectId).create({ projectId: input.projectId, memberId: input.memberId, initiatorMemberId: input.memberId, initiatorRole: input.initiatorRole, participantId: member.participantId, memberName: member.displayName, prompt, contexts: normalizeAgentContexts(input.contexts), sessionId: session.id, sessionScope: session.scope ?? "personal", runtimeSessionId: session.runtimeSessionId, status: "queued", runtime: "opencode", provider: settings.provider, model: settings.model, source: input.source ?? "agent-panel", chatMessageId: input.chatMessageId, extraPrompt: input.extraPrompt, interruptsRunId: interrupted.at(-1)?.id ?? input.interruptsRunId, knowledge: input.knowledge }, runId);
         emit({ type: "run_updated", projectId: input.projectId, run });
         await appendTrace(input.projectId, run.id, { type: "run_queued", summary: "Agent run queued" });
         getQueue(input.projectId).runIds.push(run.id); void scheduler.processQueue(input.projectId);
@@ -498,7 +555,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
         const session = await manager.getSessionForMember(projectId, sessionId, memberId);
         if (session.scope === "team") throw new Error("Only personal sessions can be deleted here");
         for (const run of await getStore(projectId).list()) if (run.sessionId === sessionId && ["queued", "running"].includes(run.status)) await manager.cancelRun(projectId, run.id, memberId);
-        await getSessionStore(projectId).update(sessionId, { deletedAt: new Date().toISOString() });
+        await runtimeOperations.run(`${projectId}:${sessionId}`, async () => { await getSessionStore(projectId).update(sessionId, { deletedAt: new Date().toISOString() }); });
       });
     },
     async getRun(projectId: string, runId: string) { const run = await getStore(projectId).get(runId); if (!run) throw new Error("Agent run not found"); return run; },
@@ -516,7 +573,7 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
       const runtime = options.runtimeManager.get(projectId);
       const member = requireMember(projectId, memberId);
       const message = previous.source === "chat" ? await runtime.chat.createMessage({ roomId: runtime.room.id, authorId: memberId, authorName: member.displayName, authorRole: member.profileRole, text: previous.prompt }) : undefined;
-      const run = await manager.createRun({ projectId, memberId, prompt: previous.prompt, contexts: previous.contexts, sessionId: previous.sessionId, source: previous.source, chatMessageId: message?.id, extraPrompt: previous.extraPrompt });
+      const run = await manager.createRun({ projectId, memberId, prompt: previous.prompt, contexts: previous.contexts, sessionId: previous.sessionId, source: previous.source, chatMessageId: message?.id, extraPrompt: previous.extraPrompt, knowledge: previous.knowledge });
       if (message) await runtime.chat.updateMessage(message.id, { runId: run.id, agentSessionId: run.sessionId });
       await appendTrace(projectId, run.id, { type: "run_retried", data: { previousRunId: previous.id } });
       return run;
@@ -537,11 +594,12 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
       return cancellation;
     },
     onEvent(listener: (event: AgentRunManagerEvent) => void) { listeners.add(listener); return () => listeners.delete(listener); },
-    hasActiveTasks() { return [...queues.values()].some((queue) => queue.activeRunIds.size || queue.runIds.length); },
+    hasActiveTasks() { return knowledge.hasActiveTasks() || [...queues.values()].some((queue) => queue.activeRunIds.size || queue.runIds.length); },
     getWriteLedger(projectId: string, runId: string) { return ledger.list(projectId, runId); },
     async disposeProject(projectId: string) {
       const queue = getQueue(projectId); queue.closing = true;
       for (const run of await getStore(projectId).list()) if (["queued", "running"].includes(run.status)) await manager.cancelRun(projectId, run.id, run.memberId);
+      await knowledge.disposeProject(projectId);
       await queue.completion; await Promise.all(queue.runningPromises);
       ledger.clearProject(projectId); queues.delete(projectId); stores.delete(projectId); sessionStores.delete(projectId);
       for (const key of traces.keys()) if (key.startsWith(`${projectId}:`)) traces.delete(key);
@@ -549,19 +607,20 @@ export function createAgentRunManager(options: AgentRunManagerOptions) {
     async dispose() { disposing = true; for (const projectId of queues.keys()) await manager.disposeProject(projectId); listeners.clear(); }
   };
   async function cancelRun(projectId: string, runId: string, memberId: string, interruptedBy?: { runId: string; memberId: string }) {
-      requireMember(projectId, memberId); const run = await manager.getRun(projectId, runId);
-      if (!canReadAgentRun(run, memberId)) throw new Error("Agent run belongs to another participant");
-      if (["completed", "failed", "cancelled"].includes(run.status)) return run;
-      getQueue(projectId).runIds = getQueue(projectId).runIds.filter((id) => id !== runId);
-      const cancelled = await updateRunIfStatus(projectId, runId, run.status, { status: "cancelled", finishedAt: new Date().toISOString(), interruptedByRunId: interruptedBy?.runId, interruptedByMemberId: interruptedBy?.memberId });
-      if (!cancelled) return manager.getRun(projectId, runId);
-      await appendTrace(projectId, runId, { type: interruptedBy ? "run_interrupted" : "run_cancelled", summary: interruptedBy ? "Agent run interrupted" : "Agent run cancelled", data: interruptedBy ? { interruptedByRunId: interruptedBy.runId, interruptedByMemberId: interruptedBy.memberId } : undefined });
-      const active = activeRuns.get(runId);
-      options.runtimeManager.find(projectId)?.guard.cancelRun(runId);
-      if (active) await options.runtime.cancel({ workspacePath: active.workspacePath, sessionId: active.runtimeSessionId });
-      await questions.get(runId)?.dispose();
-      appendActivity(projectId, { type: "agent_task_cancelled", memberId: run.memberId, participantId: run.participantId, payload: { runId, sessionId: run.sessionId, name: run.memberName, reason: interruptedBy ? "interrupted" : "cancelled" } });
-      return cancelled;
+    requireMember(projectId, memberId); const run = await manager.getRun(projectId, runId);
+    if (!canReadAgentRun(run, memberId)) throw new Error("Agent run belongs to another participant");
+    if (["completed", "failed", "cancelled", "blocked_by_guard"].includes(run.status)) return run;
+    getQueue(projectId).runIds = getQueue(projectId).runIds.filter((id) => id !== runId);
+    const cancelled = await updateRunIfStatus(projectId, runId, run.status, { status: "cancelled", finishedAt: new Date().toISOString(), interruptedByRunId: interruptedBy?.runId, interruptedByMemberId: interruptedBy?.memberId });
+    if (!cancelled) return manager.getRun(projectId, runId);
+    await appendTrace(projectId, runId, { type: interruptedBy ? "run_interrupted" : "run_cancelled", summary: interruptedBy ? "Agent run interrupted" : "Agent run cancelled", data: interruptedBy ? { interruptedByRunId: interruptedBy.runId, interruptedByMemberId: interruptedBy.memberId } : undefined });
+    const active = activeRuns.get(runId);
+    options.runtimeManager.find(projectId)?.guard.cancelRun(runId);
+    if (active) await options.runtime.cancel({ workspacePath: active.workspacePath, sessionId: active.runtimeSessionId });
+    await questions.get(runId)?.dispose();
+    appendActivity(projectId, { type: "agent_task_cancelled", memberId: run.memberId, participantId: run.participantId, payload: { runId, sessionId: run.sessionId, name: run.memberName, reason: interruptedBy ? "interrupted" : "cancelled" } });
+    if (!getQueue(projectId).activeRunIds.has(runId)) await captureFinished(projectId, cancelled);
+    return cancelled;
   }
   return manager;
 }

@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { getYDoc, docs } from "y-websocket/bin/utils";
+import crypto from "node:crypto";
 import type * as Y from "yjs";
 import { applyTextDelta, FILESYSTEM_ORIGIN } from "./textDelta.js";
 import { readWorkspaceFile, writeWorkspaceFile } from "./workspace.js";
@@ -28,6 +29,9 @@ export function createCollaborativeDocumentStore({
   const deferredReleases = new Map<string, Y.Doc>();
   const retired = new Set<string>();
   const revisions = new Map<string, number>();
+  const documentEpochs = new WeakMap<Y.Doc, string>();
+  const preparedListeners = new Set<(file: string, document: Y.Doc) => void>();
+  const retiredListeners = new Set<(file: string) => void>();
   const destroyDocuments = new Map<string, () => void>();
   const persistenceOperations = new Map<string, Promise<void>>();
   let disposed = false;
@@ -61,6 +65,7 @@ export function createCollaborativeDocumentStore({
     }
 
     const document = getYDoc(name);
+    documentEpochs.set(document, crypto.randomUUID());
     const destroy = document.destroy.bind(document);
     destroyDocuments.set(name, destroy);
     document.destroy = () => {
@@ -81,9 +86,7 @@ export function createCollaborativeDocumentStore({
     persistedContents.set(name, result.content);
     persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(document));
     text.observe((event) => {
-      if (event.transaction.origin !== FILESYSTEM_ORIGIN) {
-        revisions.set(filePath, (revisions.get(filePath) ?? 0) + 1);
-      }
+      if (event.transaction.origin !== FILESYSTEM_ORIGIN) revisions.set(filePath, (revisions.get(filePath) ?? 0) + 1);
     });
     document.on("update", (_update, origin) => {
       if (origin !== FILESYSTEM_ORIGIN) {
@@ -91,6 +94,7 @@ export function createCollaborativeDocumentStore({
         schedulePersist(name, document);
       }
     });
+    for (const listener of preparedListeners) listener(filePath, document);
     return document;
   }
 
@@ -117,8 +121,7 @@ export function createCollaborativeDocumentStore({
   }
 
   async function writeDocument(name: string, document: Y.Doc) {
-    if (disposed) return;
-    if (!dirtyNames.has(name)) return;
+    if (disposed || !dirtyNames.has(name)) return;
     const { filePath } = parseDocumentName(name);
     const current = await readWorkspaceFile(workspaceRoot, filePath, true);
     if (disposed) return;
@@ -179,6 +182,7 @@ export function createCollaborativeDocumentStore({
         persistTimers.delete(name);
         const document = await loading;
         await persistDocument(name, document);
+        for (const listener of retiredListeners) listener(parseDocumentName(name).filePath);
       })
     );
   }
@@ -196,7 +200,6 @@ export function createCollaborativeDocumentStore({
       dropPath(filePath);
       return;
     }
-    const origin = FILESYSTEM_ORIGIN;
 
     await Promise.all(
       matches.map(async ([name, loading]) => {
@@ -206,9 +209,7 @@ export function createCollaborativeDocumentStore({
         const previousContent = persistedContents.get(name) ?? text.toString();
         if (previousContent === result.content) return;
         if (!dirtyNames.has(name) && text.toString() === previousContent) {
-          document.transact(() => {
-            applyTextDelta(text, previousContent, result.content);
-          }, origin);
+          document.transact(() => { applyTextDelta(text, previousContent, result.content); }, FILESYSTEM_ORIGIN);
           persistedContents.set(name, result.content);
           persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(document));
           return;
@@ -219,8 +220,7 @@ export function createCollaborativeDocumentStore({
         YRuntime.applyUpdate(external, snapshot);
         const vector = YRuntime.encodeStateVector(external);
         applyTextDelta(external.getText("content"), previousContent, result.content);
-        const externalUpdate = YRuntime.encodeStateAsUpdate(external, vector);
-        YRuntime.applyUpdate(document, externalUpdate, origin);
+        YRuntime.applyUpdate(document, YRuntime.encodeStateAsUpdate(external, vector), FILESYSTEM_ORIGIN);
         persistedContents.set(name, result.content);
         persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(external));
         external.destroy();
@@ -238,6 +238,7 @@ export function createCollaborativeDocumentStore({
       const timer = persistTimers.get(name);
       if (timer) clearTimeout(timer);
       persistTimers.delete(name);
+      for (const listener of retiredListeners) listener(activePath);
     }
   }
 
@@ -254,9 +255,7 @@ export function createCollaborativeDocumentStore({
     return true;
   }
 
-  function shouldDeferRelease(name: string) {
-    return dirtyNames.has(name);
-  }
+  function shouldDeferRelease(name: string) { return dirtyNames.has(name); }
 
   function releaseUnpinned() {
     for (const [name, document] of [...deferredReleases]) {
@@ -283,6 +282,16 @@ export function createCollaborativeDocumentStore({
     deferredReleases.clear();
   }
 
+  async function getPreparedDocument(name: string) {
+    const loading = initialized.get(name);
+    if (!loading) return undefined;
+    return loading;
+  }
+
+  function getDocumentEpoch(document: Y.Doc) {
+    return documentEpochs.get(document);
+  }
+
   function getRevision(filePath: string) {
     return revisions.get(filePath) ?? 0;
   }
@@ -304,8 +313,18 @@ export function createCollaborativeDocumentStore({
     shouldDeferRelease,
     releaseUnpinned,
     dispose,
+    getPreparedDocument,
+    getDocumentEpoch,
     getRevision,
-    getRevisions
+    getRevisions,
+    onPrepared(listener: (file: string, document: Y.Doc) => void) {
+      preparedListeners.add(listener);
+      return () => preparedListeners.delete(listener);
+    },
+    onRetired(listener: (file: string) => void) {
+      retiredListeners.add(listener);
+      return () => retiredListeners.delete(listener);
+    }
   };
 }
 

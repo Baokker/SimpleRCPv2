@@ -5,7 +5,7 @@ import diff from "fast-diff";
 import { isIgnoredPath } from "../workspacePolicy.js";
 import { canonicalWorkspaceRoot, canonicalWorkspacePath } from "../workspacePath.js";
 
-interface SnapshotFile {
+export interface SnapshotFile {
   content?: string;
   bytes: Buffer;
 }

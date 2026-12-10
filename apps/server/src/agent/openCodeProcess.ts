@@ -5,15 +5,17 @@ import { createOpencodeClient, type Config } from "@opencode-ai/sdk/v2";
 import { agentEnv } from "../processEnv.js";
 import { AgentRuntimeRequestError, safeRequestTarget } from "./agentRunFailure.js";
 
-export const OPEN_CODE_PROVIDER_ID = "simplercp-deepseek";
+export function openCodeProviderId(provider: "deepseek" | "minimax") { return `simplercp-${provider}`; }
 const OPEN_CODE_VERSION = "1.18.31";
 
 interface OpenCodeProcessOptions {
+  provider?: "deepseek" | "minimax";
   port: number;
   apiKey?: string;
   baseUrl: string;
   model: string;
   guardMode?: "full" | "human-only" | "native" | "off";
+  mcp?: { url: string | (() => string); token: string };
 }
 
 interface RunningOpenCodeProcess {
@@ -39,8 +41,8 @@ export function createOpenCodeProcess(options: OpenCodeProcessOptions) {
       ["serve", "--hostname=127.0.0.1", `--port=${options.port}`],
       {
         env: {
-          ...agentEnv(),
-          DEEPSEEK_API_KEY: options.apiKey ?? "",
+          ...agentEnv(process.env, options.provider ?? "deepseek"),
+          ...(options.provider === "minimax" ? { MINIMAX_API_KEY: options.apiKey ?? "" } : { DEEPSEEK_API_KEY: options.apiKey ?? "" }),
           OPENCODE_ENABLE_QUESTION_TOOL: "true",
           OPENCODE_CONFIG_CONTENT: JSON.stringify(openCodeConfig(options))
         },
@@ -53,9 +55,7 @@ export function createOpenCodeProcess(options: OpenCodeProcessOptions) {
       const url = await waitForServerUrl(nextChild, 15_000);
       const client = createOpencodeClient({ baseUrl: url, fetch: async (request) => {
         try { return await fetch(request); }
-        catch (error) {
-          throw new AgentRuntimeRequestError({ source: "local-runtime", phase: "creating-session", target: safeRequestTarget(request instanceof Request ? request.url : String(request)), message: error instanceof Error ? error.message : String(error) }, error);
-        }
+        catch (error) { throw new AgentRuntimeRequestError({ source: "local-runtime", phase: "creating-session", target: safeRequestTarget(request instanceof Request ? request.url : String(request)), message: error instanceof Error ? error.message : String(error) }, error); }
       } });
       const health = await client.global.health({ throwOnError: true }).catch((error: unknown) => {
         if (error instanceof AgentRuntimeRequestError) throw error;
@@ -109,9 +109,9 @@ export function openCodeConfig(options: OpenCodeProcessOptions): Config {
   const guardMode = options.guardMode ?? process.env.SIMPLERCP_GUARD_MODE ?? "full";
   const guarded = guardMode !== "off";
   // Native mode keeps OpenCode's own default rules; its asks go to the Agent's initiator only.
-  const permission = guardMode === "native" ? {
+  const permission: Exclude<NonNullable<Config["permission"]>, string> = guardMode === "native" ? {
     task: "deny"
-  } as NonNullable<Config["permission"]> : {
+  } : {
     ...(guardMode === "full" ? { read: "ask", grep: "ask", glob: "ask", list: "ask" } : {}),
     edit: guarded ? "ask" : "allow",
     bash: guarded ? "ask" : "allow",
@@ -120,32 +120,40 @@ export function openCodeConfig(options: OpenCodeProcessOptions): Config {
     task: guarded ? "deny" : "allow",
     doom_loop: "allow",
     external_directory: "deny"
-  } as NonNullable<Config["permission"]>;
+  };
+  const providerId = openCodeProviderId(options.provider ?? "deepseek");
   return {
     autoupdate: false,
     share: "disabled",
-    enabled_providers: [OPEN_CODE_PROVIDER_ID],
-    model: `${OPEN_CODE_PROVIDER_ID}/${options.model}`,
-    small_model: `${OPEN_CODE_PROVIDER_ID}/${options.model}`,
+    enabled_providers: [providerId],
+    model: `${providerId}/${options.model}`,
+    small_model: `${providerId}/${options.model}`,
+    ...(options.mcp ? { mcp: { knowledge: { type: "remote", url: typeof options.mcp.url === "function" ? options.mcp.url() : options.mcp.url, headers: { Authorization: `Bearer ${options.mcp.token}` }, oauth: false, enabled: true } } } : {}),
     provider: {
-      [OPEN_CODE_PROVIDER_ID]: {
+      [providerId]: {
         npm: "@ai-sdk/openai-compatible",
-        name: "DeepSeek",
+        name: options.provider === "minimax" ? "MiniMax" : "DeepSeek",
         options: {
-          apiKey: "{env:DEEPSEEK_API_KEY}",
+          apiKey: options.provider === "minimax" ? "{env:MINIMAX_API_KEY}" : "{env:DEEPSEEK_API_KEY}",
           baseURL: options.baseUrl
         },
         models: {
           [options.model]: {
             name: options.model,
             tool_call: true,
-            // MiniMax otherwise inlines <think> reasoning into the visible reply.
-            ...(/minimax/i.test(options.baseUrl) ? { options: { reasoning_split: true } } : {})
+            ...(options.provider === "minimax" ? {
+              reasoning: true,
+              interleaved: { field: "reasoning_content" },
+              options: { reasoning_split: true }
+            } : {})
           }
         }
       }
     },
-    permission
+    permission: {
+      ...permission,
+      ...(options.mcp ? { knowledge_knowledge_search: "allow", knowledge_knowledge_get: "allow", knowledge_knowledge_propose: "allow" } : {})
+    }
   };
 }
 

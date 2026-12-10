@@ -22,14 +22,14 @@ SimpleRCPv2 是一个以服务端项目目录为代码来源的实时协同编�
 - 错误恢复：协作连接与终端连接会自动重连，离线后可以手动重试；项目被删除后返回项目首页。
 - 工作区控制：文件操作使用应用内确认窗口，Terminal 与 Collaboration 面板可以从状态栏显示或隐藏。
 - 日间模式与夜间模式：主题选择保存在当前浏览器中。
-- Agent 设置：首页可以查看 OpenCode 状态和版本，设置 DeepSeek Model，并启用或停用 Agent。
-- My Agent：个人会话仅属主可见，支持添加、删除、草稿保存、停止与新要求中断。中文输入法确认文字不会发送任务。
-- Chat Agent：提及 `@agent` 发起团队任务，项目成员共同查看进度；可以点击停止按钮，或再次提及该 Agent 改写要求。
-- Agent 问题回答：显示 OpenCode 提供的问题与选项，任务发起者回答或跳过后继续执行。
-- Agent 工作详情：集中显示流式推理与工具操作，任务状态、工具耗时、文件变化和 token 用量持续更新。失败任务显示原因，可重试的错误提供重试按钮。
+- Agent 设置：首页可以查看 OpenCode 状态、版本与 Provider，设置 Model，并启用或停用 Agent。这个分支默认使用 MiniMax。
+- My Agent：个人会话仅属主可见，支持创建、删除、保存输入草稿、停止与新要求中断。中文输入法确认文字不会发送任务。
+- Chat Agent：提及 `@agent` 发起团队任务，项目成员共同查看进度，可以停止任务或再次提及该 Agent 修改要求。
+- Agent 问题回答：显示 OpenCode 提供的问题与选项，任务发起者回答或跳过后继续执行，等待回答期间暂停任务超时计时。
+- Agent 工作详情：显示流式推理与工具操作、任务状态、工具耗时、文件变化和 token 用量。失败任务显示原因，可重试的错误提供重试按钮。
 - Agent trace：OpenCode SSE、状态、文件变化和并发修改提示按 JSONL 保存，可以在页面查看并下载。
 
-My Agent 与 Chat Agent 的操作步骤及真实验证截图见 [Agent 人工验收](docs/foundation/agent-main-acceptance.md)。
+My Agent 与 Chat Agent 的操作步骤见 [Agent 人工验收](docs/foundation/agent-main-acceptance.md)，知识功能见 [知识模块人工验收](docs/knowledge/manual-acceptance.md)。本分支的同步内容和测试记录见 [主分支功能同步验收](docs/knowledge/main-sync-20261009.md)。
 
 ## 配置与使用
 
@@ -120,6 +120,11 @@ apps/
     vitest.config.ts
 
 packages/
+  knowledge/
+    src/
+    test/
+    bench/
+    package.json
   shared/
     src/
     package.json
@@ -149,6 +154,7 @@ tests/
 - `apps/server/`：Express 与 WebSocket 服务，负责项目注册、代码保存、Room、Yjs 文档、终端、文件监听和 OpenCode 进程。
 - `apps/server/src/agent/`：Agent 设置、OpenCode runtime、任务队列、工作区变化与 trace 存储。
 - `packages/shared/`：客户端与服务端共同使用的项目、协作、Agent 和 WebSocket TypeScript 类型。
+- `packages/knowledge/`：过程性知识卡片 schema、迁移、锚点、抽取、检索、注入和确定性实验。
 - `demo/workspace/`：首次启动时导入的数据示例项目。
 - `docs/product/`：基线需求、开发计划、已知问题和后续改进方向。
 - `docs/research/`：Agent runtime、文档同步和并行 Agent 等调研记录。
@@ -188,7 +194,7 @@ SIMPLERCP_DATA_DIR="/srv/simplercp-data" pnpm dev
 
 服务端启动时读取仓库根目录 `.env`。该文件已被 `.gitignore` 忽略，可以从 `.env.example` 开始填写。命令行环境变量的优先级高于 `.env`。
 
-Agent 使用项目依赖中的 OpenCode `1.18.31` 和 `@opencode-ai/sdk` `1.18.31`，Provider 默认为 DeepSeek。OpenCode 由服务端启动并监听 `127.0.0.1`，浏览器无法读取 DeepSeek API Key，也无法直接访问 OpenCode 端口。
+Agent 使用项目依赖中的 OpenCode `1.18.31` 和 `@opencode-ai/sdk` `1.18.31`，本分支的 Provider 默认为 MiniMax。OpenCode 由服务端启动并监听 `127.0.0.1`，API Key 保存在服务端，浏览器无法直接访问 OpenCode 端口。
 
 - `SIMPLERCP_DATA_DIR`：项目数据目录，默认值为仓库根目录下的 `.simplercp-data/`，设置值必须为绝对路径。
 - `SIMPLERCP_WORKSPACES_DIR`：工作区根目录，默认值为数据目录下的 `workspaces/`。
@@ -205,13 +211,22 @@ Agent 使用项目依赖中的 OpenCode `1.18.31` 和 `@opencode-ai/sdk` `1.18.3
 - `VITE_SIMPLERCP_CLIENT_HOST`：开发客户端监听地址，默认值为 `127.0.0.1`。
 - `VITE_SIMPLERCP_CLIENT_PORT`：开发客户端端口，默认值为 `5173`。
 - `VITE_SIMPLERCP_API_ORIGIN`：开发客户端代理连接的服务端地址，默认值为 `http://127.0.0.1:4000`。
-- `DEEPSEEK_API_KEY`：DeepSeek API Key，Agent 任务需要该变量。
+- `AGENT_LLM_PROVIDER`：Agent 模型提供方，可选 `minimax`、`deepseek`，本分支默认 `minimax`。
+- `DEEPSEEK_API_KEY`：选择 DeepSeek 时使用的 API Key。
 - `DEEPSEEK_BASE_URL`：OpenAI-compatible API 地址，默认值为 `https://api.deepseek.com/v1`。
-- `DEEPSEEK_MODEL`：Agent 使用的 Model；`.env.example` 配置为 `deepseek-flash`，环境变量缺失时服务端使用 `deepseek-flash`。
+- `DEEPSEEK_MODEL`：选择 DeepSeek 时使用的 Model，默认值为 `deepseek-flash`。
+- `KNOWLEDGE`：过程性知识功能模式，可选 `off`、`capture`、`inject`、`full`，默认值为 `off`；分别对应关闭、捕获、Agent 注入和全部知识功能。
+- `KNOWLEDGE_LLM_PROVIDER`：服务端知识模型，可选 `minimax`、`deepseek`；存在 `MINIMAX_API_KEY` 时默认使用 MiniMax。
+- `MINIMAX_API_KEY`：选择 MiniMax 的 Agent 和服务端知识模块使用的 API Key。
+- `MINIMAX_BASE_URL`：MiniMax OpenAI-compatible API 地址，默认值为 `https://api.minimaxi.com/v1`。
+- `MINIMAX_MODEL`：服务端知识模型名称，默认值为 `MiniMax-M3`。
+- `AGENT_MINIMAX_MODEL`：可选的 Agent 专用 MiniMax 模型名称，未设置时使用 `MINIMAX_MODEL`。
 - `SIMPLERCP_OPENCODE_PORT`：OpenCode 回环端口，默认值为 `4096`。
 - `SIMPLERCP_AGENT_RUN_TIMEOUT_MS`：单个任务最长运行时间，默认值为 `600000`。
+- `SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS`：同一项目同时执行的任务数量，默认值为 `3`。
+- `SIMPLERCP_AGENT_WAITING_MS` / `SIMPLERCP_AGENT_STALLED_MS`：等待与停滞提示时间，默认值分别为 `20000` 和 `60000`。
 
-启动以后，可以在项目首页查看 OpenCode 状态、版本和 Model。活动任务存在时，模型变更会等待当前任务完成后生效；Enabled 设置在活动任务期间保持不变。
+启动以后，可以在项目首页查看 OpenCode 状态、版本和 Model。同一成员会话复用 OpenCode session。活动任务存在时，模型变更等待当前任务完成后生效，Enabled 设置保持不变。
 
 ## 内网访问
 
@@ -267,6 +282,13 @@ pnpm test:e2e:terminal-disabled
 
 ```bash
 pnpm build
+```
+
+单独运行过程性知识包的测试和确定性实验：
+
+```bash
+pnpm --filter @simplercp/knowledge test
+pnpm --filter @simplercp/knowledge bench:deterministic
 ```
 
 ## 相关文档

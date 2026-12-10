@@ -1,6 +1,7 @@
 import { OTHERS_CHANGED_NOTE, splitAgentChanges } from "../agentFiles";
 import {
   Activity,
+  BookOpen,
   Bot,
   Download,
   FilePenLine,
@@ -19,7 +20,9 @@ import {
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AgentPanel, type AgentDraft } from "./AgentPanel";
-import { downloadAgentTrace, retryAgentRun, undoGuardSnapshot } from "../api";
+import { AgentKnowledgeSummary } from "./AgentKnowledgeSummary";
+import { KnowledgePanel } from "./KnowledgePanel";
+import { downloadAgentTrace, captureKnowledgeFromChat, retryAgentRun, undoGuardSnapshot } from "../api";
 import { AgentRunProgress } from "./AgentRunProgress";
 import { AgentQuestions } from "./AgentQuestions";
 import { AgentResponse } from "./AgentResponse";
@@ -34,13 +37,15 @@ import type {
   EventRecord,
   RemoteCursor,
   RoomMember,
-  WorkspaceNode
+  WorkspaceNode,
+  KnowledgeCard,
+  KnowledgeAnchorResolution
 } from "../types";
 import { formatTime } from "../format";
 import { setTerminalControl, updateMyRole, updateMemberRole, replyGuardApproval, withdrawGuardApproval, type GuardScenarioRole } from "../api";
 import type { GuardApproval } from "../types";
 
-type CollaborationTab = "chat" | "agent" | "team" | "project";
+type CollaborationTab = "chat" | "agent" | "team" | "project" | "knowledge";
 type ActivityKind =
   | "join"
   | "leave"
@@ -80,9 +85,11 @@ export function CollaborationPanel({
   workspaceRoot,
   workspaceTree,
   roomId,
+  knowledgeUpdateRuns,
   followingMemberId,
   onFollowMember,
   onOpenFile,
+  onOpenKnowledgeAnchor,
   onError,
   guardApprovals = [],
   scenarioRoles = [],
@@ -94,7 +101,22 @@ export function CollaborationPanel({
   onControlState,
   onLoadAgentTrace,
   onCreateTeamAgent,
-  onCancelAgentRun
+  onCancelAgentRun,
+  knowledgeEnabled,
+  knowledgeRefreshVersion,
+  knowledgeUnread,
+  activePath,
+  knowledgeCards,
+  knowledgeResolutions,
+  knowledgePinSelection,
+  knowledgeCurrentSelection,
+  onCreateKnowledgeCard,
+  onUpdateKnowledgeCard,
+  onConfirmKnowledgeCard,
+  onArchiveKnowledgeCard,
+  onClearKnowledgePinSelection,
+  onGenerateKnowledgeDemo,
+  onRefreshKnowledge
 }: {
   members: RoomMember[];
   events: EventRecord[];
@@ -102,6 +124,7 @@ export function CollaborationPanel({
   teamAgents: AgentSession[];
   agentRuns: AgentRun[];
   agentTraces: Record<string, AgentTraceEvent[]>;
+  knowledgeUpdateRuns: Record<string, string[]>;
   remoteCursors: RemoteCursor[];
   chatText: string;
   chatSending: boolean;
@@ -115,6 +138,7 @@ export function CollaborationPanel({
   followingMemberId?: string;
   onFollowMember(memberId: string): void;
   onOpenFile(path: string): void;
+  onOpenKnowledgeAnchor(path: string, range?: { startLine: number; startColumn: number; endLine: number; endColumn: number }): void;
   onError(error: unknown): void;
   guardApprovals?: GuardApproval[];
   scenarioRoles?: GuardScenarioRole[];
@@ -127,6 +151,21 @@ export function CollaborationPanel({
   onLoadAgentTrace(runId: string): void;
   onCreateTeamAgent(name: string, description?: string): Promise<void>;
   onCancelAgentRun(runId: string): Promise<void>;
+  knowledgeEnabled: boolean;
+  knowledgeRefreshVersion: number;
+  knowledgeUnread: number;
+  activePath?: string;
+  knowledgeCards: KnowledgeCard[];
+  knowledgeResolutions: KnowledgeAnchorResolution[];
+  knowledgePinSelection?: { file: string; selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number } };
+  knowledgeCurrentSelection?: { file: string; selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number } };
+  onCreateKnowledgeCard(input: import("../types").KnowledgeCardInput): Promise<void>;
+  onUpdateKnowledgeCard(id: string, input: import("../types").KnowledgeCardInput): Promise<void>;
+  onConfirmKnowledgeCard(id: string, edited?: boolean, durationMs?: number, patch?: import("../types").KnowledgeCardInput): Promise<void>;
+  onArchiveKnowledgeCard(id: string, reason?: string): Promise<void>;
+  onClearKnowledgePinSelection(): void;
+  onGenerateKnowledgeDemo(): Promise<void>;
+  onRefreshKnowledge(): Promise<void>;
 }) {
   const [activeTab, setActiveTab] = useState<CollaborationTab>("chat");
   const [agentDrafts, setAgentDrafts] = useState<Record<string, AgentDraft>>({});
@@ -160,6 +199,20 @@ export function CollaborationPanel({
   function roleOptions(isAllowed: (role: string) => boolean) {
     return <><option value="" disabled={!isAllowed("")}>Unassigned (collaborator)</option>{groupRoles(scenarioRoles).map(([scenario, entries]) => <optgroup key={scenario} label={entries[0]?.scenarioDisplayName ?? scenario}>{entries.map((entry) => <option key={entry.role} value={entry.role} disabled={!isAllowed(entry.role)}>{entry.displayName} — {entry.level}</option>)}</optgroup>)}</>;
   }
+  const [selectedChatMessages, setSelectedChatMessages] = useState<string[]>([]);
+  const [chatSelectionMode, setChatSelectionMode] = useState(false);
+  const [chatKnowledgeSaving, setChatKnowledgeSaving] = useState(false);
+  const [chatKnowledgeVersion, setChatKnowledgeVersion] = useState(0);
+  const [focusedKnowledgeCardId, setFocusedKnowledgeCardId] = useState<string>(() => new URLSearchParams(window.location.search).get("knowledge") ?? "");
+  useEffect(() => { if (focusedKnowledgeCardId && knowledgeEnabled) setActiveTab("knowledge"); }, [focusedKnowledgeCardId, knowledgeEnabled]);
+  useEffect(() => {
+    if (knowledgePinSelection) setActiveTab("knowledge");
+  }, [knowledgePinSelection]);
+  useEffect(() => {
+    const open = (event: Event) => { setFocusedKnowledgeCardId((event as CustomEvent<string>).detail); setActiveTab("knowledge"); };
+    window.addEventListener("knowledge-open-card", open);
+    return () => window.removeEventListener("knowledge-open-card", open);
+  }, []);
   const chatTranscriptRef = useRef<HTMLOListElement>(null);
   const stickToLatestRef = useRef(true);
   const previousMessageCountRef = useRef(chatMessages.length);
@@ -237,6 +290,7 @@ export function CollaborationPanel({
         >
           <MessageSquareText size={14} />
           Chat
+          {unseenMessages ? <span className="collab-unread-badge" aria-label={`${unseenMessages} 条未读消息`}>{unseenMessages}</span> : null}
         </button>
         <button
           className={activeTab === "agent" ? "active" : ""}
@@ -254,6 +308,16 @@ export function CollaborationPanel({
           <Settings2 size={14} />
           Project
         </button>
+        {knowledgeEnabled ? (
+          <button
+            type="button"
+            className={activeTab === "knowledge" ? "active" : ""}
+            onClick={() => setActiveTab("knowledge")}
+            data-testid="collab-tab-knowledge"
+          >
+            <BookOpen size={14} />知识 {knowledgeUnread ? <span className="collab-unread-badge" data-testid="knowledge-unread" aria-label={`${knowledgeUnread} 条未读知识`}>{knowledgeUnread}</span> : null}
+          </button>
+        ) : null}
         <button
           className={activeTab === "team" ? "active" : ""}
           onClick={() => selectTab("team")}
@@ -272,8 +336,35 @@ export function CollaborationPanel({
       ) : null}
 
       <div className="collab-tab-body">
+        {knowledgeEnabled && member ? (
+          <KnowledgePanel
+            isActive={activeTab === "knowledge"}
+            projectId={projectId}
+            members={members}
+            refreshVersion={knowledgeRefreshVersion + chatKnowledgeVersion}
+            inboxRequestVersion={chatKnowledgeVersion}
+            focusCardId={focusedKnowledgeCardId}
+            onRefresh={onRefreshKnowledge}
+            cards={knowledgeCards}
+            resolutions={knowledgeResolutions}
+            activePath={activePath}
+            pinSelection={knowledgePinSelection}
+            currentSelection={knowledgeCurrentSelection}
+            memberId={member?.id}
+            onCreate={onCreateKnowledgeCard}
+            onUpdate={onUpdateKnowledgeCard}
+            onConfirm={onConfirmKnowledgeCard}
+            onArchive={onArchiveKnowledgeCard}
+            onGenerateDemo={onGenerateKnowledgeDemo}
+            onOpenAnchor={onOpenKnowledgeAnchor}
+            onClearPinSelection={onClearKnowledgePinSelection}
+          />
+        ) : null}
         {activeTab === "chat" ? (
           <section className="collab-section chat-section">
+            {knowledgeEnabled ? <div className="chat-knowledge-toolbar workspace-dialog-actions">
+              {chatSelectionMode ? <><span>已选 {selectedChatMessages.length} 条</span><button className="primary" disabled={!selectedChatMessages.length || chatKnowledgeSaving} onClick={async () => { setChatKnowledgeSaving(true); try { await captureKnowledgeFromChat(projectId, selectedChatMessages); setSelectedChatMessages([]); setChatSelectionMode(false); setChatKnowledgeVersion(version => version + 1); setActiveTab("knowledge"); } catch (error) { onError(error); } finally { setChatKnowledgeSaving(false); } }}>{chatKnowledgeSaving ? "创建中" : "从这些消息创建"}</button><button disabled={chatKnowledgeSaving} onClick={() => { setChatSelectionMode(false); setSelectedChatMessages([]); }}>取消</button></> : <button onClick={() => setChatSelectionMode(true)}><BookOpen size={14} />从中创建知识</button>}
+            </div> : null}
             <div className="team-agent-bar" data-testid="team-agent-bar">
               <strong>Team Agents</strong>
               {teamAgents.map((agent) => {
@@ -282,7 +373,9 @@ export function CollaborationPanel({
                 );
                 return (
                   <span key={agent.id} className="team-agent-status">
-                    <Bot size={13} /> @{agent.handle ?? agent.title} · {active ? "Running" : "Idle"}
+                    <Bot size={13} aria-hidden="true" />
+                    <span>@{agent.handle ?? agent.title}</span>
+                    <span className={`ui-badge${active ? " success" : ""}`}>{active ? "Running" : "Idle"}</span>
                   </span>
                 );
               })}
@@ -338,12 +431,13 @@ export function CollaborationPanel({
                 <li className="empty-panel-state">Mention a team Agent in Chat to assign work. Everyone can see progress and continue directing it.</li>
               ) : (
                 chatMessages.map((message) => (
-                  <li key={message.id} className={`chat-message chat-message-${message.kind ?? "member"}`}>
+                  <li key={message.id} className={`chat-message chat-message-${message.kind ?? "member"}${knowledgeEnabled && (message.kind ?? "member") === "member" ? " chat-knowledge-message" : ""}`}>
+                    {knowledgeEnabled && chatSelectionMode && (message.kind ?? "member") === "member" ? <input className="chat-knowledge-checkbox" type="checkbox" aria-label={`选择消息 ${message.authorName} ${message.text}`} checked={selectedChatMessages.includes(message.id)} onChange={event => setSelectedChatMessages(ids => event.target.checked ? [...ids, message.id] : ids.filter(id => id !== message.id))} /> : null}
                     <span>
                       <strong>
                         {message.kind === "agent" ? <Bot size={13} /> : null}
-                        {message.authorName}
-                        {message.authorRole ? ` · ${message.authorRole}` : ""}
+                        <span className="chat-author-name">{message.authorName}</span>{" "}
+                        {message.authorRole ? <span className="ui-badge chat-author-role">{scenarioRoles.find((role) => role.role === message.authorRole)?.displayName ?? message.authorRole}</span> : null}
                       </strong>
                       <time>{formatTime(message.timestamp)}</time>
                     </span>
@@ -354,6 +448,8 @@ export function CollaborationPanel({
                         message={message}
                         run={message.runId ? runsById.get(message.runId) : undefined}
                         trace={message.runId ? agentTraces[message.runId] ?? [] : []}
+                        knowledgeCards={knowledgeCards}
+                        knowledgeUpdateCardIds={message.runId ? knowledgeUpdateRuns[message.runId] ?? [] : []}
                         projectId={projectId}
                         showCard={false}
                         memberId={member?.id}
@@ -371,6 +467,8 @@ export function CollaborationPanel({
                             message={message}
                             run={runsById.get(message.runId)}
                             trace={agentTraces[message.runId] ?? []}
+                            knowledgeCards={knowledgeCards}
+                            knowledgeUpdateCardIds={knowledgeUpdateRuns[message.runId] ?? []}
                             projectId={projectId}
                             showText={false}
                             memberId={member?.id}
@@ -425,7 +523,8 @@ export function CollaborationPanel({
                           onChatTextChange(`${prefix}@${candidate.handle} `);
                         }}
                       >
-                        {candidate.team ? <Bot size={13} /> : <Users size={13} />} @{candidate.handle} · {candidate.name}
+                        {candidate.team ? <Bot size={13} aria-hidden="true" /> : <Users size={13} aria-hidden="true" />}
+                        <span className="mention-candidate-label"><strong>@{candidate.handle}</strong><small>{candidate.name}</small></span>
                       </button>
                     </li>
                   ))}
@@ -435,8 +534,8 @@ export function CollaborationPanel({
                 Create a shared Agent with <code>/agent new reviewer code reviews</code>, then mention <code>@reviewer</code> in Chat.
               </small>
               <div className="chat-actions">
-                <small id="chat-keyboard-hint">
-                  Enter to send / Shift + Enter for new line
+                <small id="chat-keyboard-hint" className="composer-keyboard-hint">
+                  <span><kbd>Enter</kbd> 发送</span><span><kbd>Shift + Enter</kbd> 换行</span>
                 </small>
                 <button
                   onClick={onSendChat}
@@ -506,10 +605,9 @@ export function CollaborationPanel({
                           </button>
                         ) : null}
                       </span>
-                      <small>
-                        {cursor
-                          ? `${cursor.path} · Ln ${cursor.position.lineNumber}, Col ${cursor.position.column}`
-                          : candidate.currentFile ?? (candidate.online ? "Browsing" : "Offline")}
+                      <small className="member-location">
+                        {cursor || candidate.currentFile ? <><FilePenLine size={12} aria-hidden="true" /><span>{cursor?.path ?? candidate.currentFile}</span></> : candidate.online ? "Browsing" : "Offline"}
+                        {cursor ? <span className="ui-badge">第 {cursor.position.lineNumber} 行，第 {cursor.position.column} 列</span> : null}
                       </small>
                     </li>
                   );
@@ -604,6 +702,8 @@ export function CollaborationPanel({
           <AgentPanel
             projectId={projectId}
             member={member}
+            knowledgeEnabled={knowledgeEnabled}
+            knowledgeCards={knowledgeCards}
             members={members}
             liveRuns={agentRuns}
             drafts={agentDrafts}
@@ -611,6 +711,7 @@ export function CollaborationPanel({
             selectedSessionId={selectedAgentSessionId}
             setSelectedSessionId={setSelectedAgentSessionId}
             traces={agentTraces}
+            knowledgeUpdateRuns={knowledgeUpdateRuns}
             onOpenFile={onOpenFile}
             workspaceTree={workspaceTree}
             onError={onError}
@@ -637,6 +738,8 @@ function ChatAgentMessage({
   message,
   run,
   trace,
+  knowledgeCards,
+  knowledgeUpdateCardIds,
   projectId,
   showText = true,
   showCard = true,
@@ -650,6 +753,8 @@ function ChatAgentMessage({
   message: ChatMessage;
   run?: AgentRun;
   trace: AgentTraceEvent[];
+  knowledgeCards: KnowledgeCard[];
+  knowledgeUpdateCardIds: string[];
   projectId: string;
   showText?: boolean;
   showCard?: boolean;
@@ -694,9 +799,10 @@ function ChatAgentMessage({
           {!showText && run.status !== "completed" ? <AgentResponse run={run} /> : null}
           <AgentQuestions projectId={projectId} run={run} memberId={memberId} onError={onError} />
           <AgentRunProgress run={run} memberId={memberId} onCancel={active && !stopping ? () => void stopRun() : undefined} onRetry={run.memberId === memberId && !retrying ? () => void retryRun() : undefined} />
-          <div><strong>Requested by {run.memberName ?? run.memberId}</strong><span>{run.interruptedByRunId ? `Interrupted by ${interruptedByName ?? run.interruptedByMemberId}` : run.status}</span></div>
+          <header className="chat-agent-card-heading"><strong>Requested by {run.memberName ?? run.memberId}</strong><span className={`ui-badge run-status-${run.status}`}>{run.interruptedByRunId ? `Interrupted by ${interruptedByName ?? run.interruptedByMemberId}` : run.status}</span></header>
+          <div className="agent-run-model">模型 <strong>{run.model}</strong></div>
           {splitAgentChanges(run.fileChanges).own.length ? (
-            <ul>
+            <ul className="chat-agent-files">
               {splitAgentChanges(run.fileChanges).own.map((change) => (
                 <li key={change.file}>
                   <button type="button" onClick={() => onOpenFile(change.file)}>{change.file}</button>
@@ -716,6 +822,7 @@ function ChatAgentMessage({
               </ul>
             </>
           ) : null}
+          <AgentKnowledgeSummary trace={trace} cards={knowledgeCards} updateCardIds={knowledgeUpdateCardIds} testIdPrefix="chat-agent" onOpenFile={onOpenFile} />
           <AgentWorkDetails run={run} trace={trace} variant="team" onLoadTrace={() => onLoadAgentTrace(run.id)} />
           <div className="chat-agent-card-actions">
             <button
@@ -1007,8 +1114,8 @@ function fileChanges(value: unknown): AgentActivityFile[] {
 function formatAgentFiles(files: AgentActivityFile[]) {
   const additions = files.reduce((total, file) => total + file.additions, 0);
   const deletions = files.reduce((total, file) => total + file.deletions, 0);
-  const summary = `${files.length} ${files.length === 1 ? "file" : "files"} changed · +${additions} / -${deletions}`;
-  return files.length === 1 ? `${summary} · ${files[0]?.file}` : summary;
+  const summary = `${files.length} ${files.length === 1 ? "file" : "files"} changed, ${additions} lines added and ${deletions} lines removed.`;
+  return files.length === 1 ? `${files[0]?.file}: ${summary}` : summary;
 }
 
 function formatEditDetail(payload: Record<string, unknown>) {
@@ -1035,13 +1142,13 @@ function formatEditDetail(payload: Record<string, unknown>) {
   const addedLines = numberValue(payload.addedLines);
   const removedLines = numberValue(payload.removedLines);
   if (addedLines > 0 || removedLines > 0) {
-    return `${prefix} ${label} · +${addedLines} / -${removedLines}`;
+    return `${prefix} ${label}: ${addedLines} lines added and ${removedLines} lines removed.`;
   }
   const changedLines = ranges.reduce(
     (count, range) => count + range.endLine - range.startLine + 1,
     0
   );
-  return `${prefix} ${label} · ${changedLines} ${changedLines === 1 ? "line" : "lines"} changed`;
+  return `${prefix} ${label}: ${changedLines} ${changedLines === 1 ? "line" : "lines"} changed.`;
 }
 
 const LEVEL_ORDER: GuardScenarioRole["level"][] = ["observer", "student", "collaborator", "trusted", "owner"];

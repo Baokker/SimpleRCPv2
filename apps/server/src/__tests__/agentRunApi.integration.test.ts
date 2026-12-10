@@ -1,9 +1,6 @@
-import fs from "node:fs";
 import fsPromises from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { parse } from "dotenv";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { createApp } from "../createApp.js";
@@ -11,13 +8,9 @@ import { attachRealtimeServer } from "../realtime.js";
 import { createTestWorkspace } from "./testWorkspace.js";
 import { memberHeaders } from "./memberTestHelper.js";
 
-const environmentPath = fileURLToPath(new URL("../../../../.env", import.meta.url));
-const environment = fs.existsSync(environmentPath)
-  ? parse(fs.readFileSync(environmentPath))
-  : {};
-const apiKey = environment.DEEPSEEK_API_KEY?.trim();
-const baseUrl = environment.DEEPSEEK_BASE_URL?.trim();
-const model = environment.DEEPSEEK_MODEL?.trim();
+const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
+const baseUrl = process.env.DEEPSEEK_BASE_URL?.trim();
+const model = process.env.DEEPSEEK_MODEL?.trim();
 const configured = process.env.SIMPLERCP_LIVE_AGENT_TESTS === "1" && Boolean(apiKey && baseUrl && model);
 let root: string;
 

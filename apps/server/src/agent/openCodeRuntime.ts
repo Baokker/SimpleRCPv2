@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { statSync } from "node:fs";
+import fs from "node:fs/promises";
 import path from "node:path";
 import type { AgentSettingsResponse } from "@simplercp/shared";
 import { createOpencodeClient } from "@opencode-ai/sdk/v2";
@@ -8,32 +8,26 @@ import { nanoid } from "nanoid";
 import { AgentRuntimeRequestError, safeRequestTarget } from "./agentRunFailure.js";
 import type { AgentRuntime } from "./agentRuntime.js";
 import { createOpenCodeLifecycle, type OpenCodeClock } from "./openCodeLifecycle.js";
+import { normalizeAgentUsage } from "./agentUsage.js";
 import {
   createOpenCodeProcess,
-  OPEN_CODE_PROVIDER_ID
+  openCodeProviderId
 } from "./openCodeProcess.js";
 
 const execFileAsync = promisify(execFile);
 
 interface OpenCodeRuntimeOptions {
   port: number;
+  provider?: "deepseek" | "minimax";
   apiKey?: string;
   baseUrl: string;
+  guardMode?: "full" | "human-only" | "native" | "off";
+  getSettings(): AgentSettingsResponse;
+  mcp?: { url: string | (() => string); token: string };
   activityConfig?: { waitingMs: number; stalledMs: number };
   idleMs?: number;
   clock?: OpenCodeClock;
-  getSettings(): AgentSettingsResponse;
-  guardMode?: "full" | "human-only" | "native" | "off";
-  createProcess?: (options: {
-    port: number;
-    apiKey?: string;
-    baseUrl: string;
-    model: string;
-    guardMode?: "full" | "human-only" | "native" | "off";
-  }) => {
-    start(): Promise<{ url: string; version: string }>;
-    dispose(): Promise<void>;
-  };
+  createProcess?: typeof createOpenCodeProcess;
 }
 
 export class OpenCodeEmptyResponseError extends Error {
@@ -48,14 +42,14 @@ export class OpenCodeEmptyResponseError extends Error {
 export function createOpenCodeRuntime(
   options: OpenCodeRuntimeOptions
 ): AgentRuntime {
-  const processFactory = options.createProcess ?? createOpenCodeProcess;
   let processModel = options.getSettings().model;
+  let processProvider = options.getSettings().provider;
   let activeRunCount = 0;
   let modelChangePromise: Promise<void> | undefined;
   const subscriptions = new Map<string, { error?: unknown; stop(rejectPending?: boolean): Promise<void> }>();
   const pending = new Map<string, { userMessageId: string; assistantId?: string; complete(): Promise<void>; reject(error: unknown): void; controller: AbortController }>();
   const lifecycle = createOpenCodeLifecycle({
-    createProcess: () => createProcess(processModel),
+    createProcess: () => createProcess(processModel, processProvider),
     hasSubscriptions: () => subscriptions.size > 0,
     idleMs: options.idleMs,
     clock: options.clock,
@@ -63,28 +57,30 @@ export function createOpenCodeRuntime(
     clearSubscriptions: async () => { await Promise.all([...subscriptions.values()].map((state) => state.stop(false))); }
   });
 
-  function createProcess(model = options.getSettings().model) {
-    return processFactory({
+  function createProcess(model = options.getSettings().model, provider = options.getSettings().provider) {
+    return (options.createProcess ?? createOpenCodeProcess)({
       port: options.port,
+      provider,
       apiKey: options.apiKey,
       baseUrl: options.baseUrl,
       model,
-      guardMode: options.guardMode ?? "full"
+      guardMode: options.guardMode ?? "full",
+      mcp: options.mcp
     });
   }
 
   async function ensureCurrentProcess() {
     if (modelChangePromise) await modelChangePromise;
     const model = options.getSettings().model;
-    if (model === processModel || activeRunCount > 0) return;
-    await startModelSwitch(model);
+    const provider = options.getSettings().provider;
+    if ((model !== processModel || provider !== processProvider) && activeRunCount === 0) await startModelSwitch(model);
   }
-
   function startModelSwitch(targetModel: string) {
     if (!modelChangePromise) {
       modelChangePromise = lifecycle.replace(() => {
         const next = createProcess(targetModel);
         processModel = targetModel;
+        processProvider = options.getSettings().provider;
         return next;
       }).finally(() => { modelChangePromise = undefined; lifecycle.scheduleIdle(); });
     }
@@ -114,7 +110,7 @@ export function createOpenCodeRuntime(
   function requireAvailableSettings() {
     const settings = options.getSettings();
     if (!settings.enabled) throw new Error("Agent is disabled");
-    if (!options.apiKey) throw new Error("Agent model API key is required (DEEPSEEK_API_KEY or MINIMAX_API_KEY)");
+    if (!options.apiKey) throw new Error(`${settings.provider === "minimax" ? "MINIMAX_API_KEY" : "DEEPSEEK_API_KEY"} is required`);
     return settings;
   }
 
@@ -124,13 +120,15 @@ export function createOpenCodeRuntime(
       lifecycle.cancelIdle();
       const wasIdle = activeRunCount === 0;
       activeRunCount += 1;
-      if (wasIdle && options.getSettings().model !== processModel) void startModelSwitch(options.getSettings().model).catch((error) => console.error("Agent runtime model switch failed", error));
+      const settings = options.getSettings();
+      if (wasIdle && (settings.model !== processModel || settings.provider !== processProvider)) void startModelSwitch(settings.model).catch((error) => console.error("Agent runtime model switch failed", error));
       let released = false;
       return () => {
         if (released) return;
         released = true;
         activeRunCount = Math.max(0, activeRunCount - 1);
-        if (activeRunCount === 0 && options.getSettings().model !== processModel) {
+        const settings = options.getSettings();
+        if (activeRunCount === 0 && (settings.model !== processModel || settings.provider !== processProvider)) {
           void ensureCurrentProcess().catch((error) => console.error("Agent runtime model switch failed", error));
         }
         lifecycle.scheduleIdle();
@@ -154,12 +152,12 @@ export function createOpenCodeRuntime(
           runtime: "opencode",
           state: "disabled",
           model: settings.model,
+          provider: settings.provider,
           apiKeyConfigured: settings.apiKeyConfigured,
           activityConfig: options.activityConfig,
           ...(settings.model !== processModel && activeRunCount > 0 ? { modelChangePending: true } : {})
         };
       }
-      if (modelChangePromise) await modelChangePromise;
       await ensureCurrentProcess();
       const running = await lifecycle.start();
       return {
@@ -167,6 +165,7 @@ export function createOpenCodeRuntime(
         state: "ready",
         version: running.version,
         model: processModel,
+        provider: processProvider,
         apiKeyConfigured: settings.apiKeyConfigured,
         activityConfig: options.activityConfig,
         ...(settings.model !== processModel && activeRunCount > 0 ? { modelChangePending: true } : {})
@@ -182,7 +181,7 @@ export function createOpenCodeRuntime(
           agent: "build",
           model: {
             id: processModel,
-            providerID: OPEN_CODE_PROVIDER_ID
+            providerID: openCodeProviderId(processProvider)
           }
         },
         { throwOnError: true }
@@ -229,10 +228,14 @@ export function createOpenCodeRuntime(
           sessionID: input.sessionId,
           messageID: userMessageId,
           agent: "build",
+          ...(input.system ? {system: input.system} : {}),
           model: {
-            providerID: OPEN_CODE_PROVIDER_ID,
-            modelID: processModel
+            providerID: openCodeProviderId(processProvider),
+            modelID: input.model ?? processModel
           },
+          ...(input.purpose === "knowledge-recap" ? {
+            tools: { bash: false, edit: false, write: false, apply_patch: false, read: false, glob: false, grep: false, list: false, webfetch: false, websearch: false, task: false, question: false, todowrite: false, knowledge_knowledge_search: false, knowledge_knowledge_get: false, knowledge_knowledge_propose: false }
+          } : {}),
           parts: [{ type: "text", text: input.prompt }]
         }, { throwOnError: true, signal: controller.signal });
         return await finished;
@@ -320,18 +323,12 @@ export function createOpenCodeRuntime(
           const info = properties.info as { id?: string; role?: string; parentID?: string } | undefined;
           if (operation && event.type === "message.updated" && info?.role === "assistant" && info.parentID === operation.userMessageId) operation.assistantId = info.id;
           if (operation && event.type === "session.error" && properties.sessionID === input.sessionId) operation.reject(providerFailure(properties.error as { name: string; data: Record<string, unknown> }, options.apiKey, options.baseUrl));
+          const usage = event.type === "message.updated" ? normalizeAgentUsage(properties.info) : undefined;
           try {
-            await listener({
-              type: event.type,
-              data: event.properties as Record<string, unknown>
-            });
+            await listener({ type: event.type, data: usage ? { ...properties, usageSummary: usage } : properties });
           } catch (error) {
             fail(error);
-            try {
-              await onListenerError?.(error);
-            } catch (reportError) {
-              console.error("Agent runtime listener error reporting failed", reportError);
-            }
+            try { await onListenerError?.(error); } catch (reportError) { console.error("Agent runtime listener error reporting failed", reportError); }
             break;
           }
           if (operation && properties.sessionID === input.sessionId && (event.type === "session.idle" || event.type === "session.status" && (properties.status as { type?: string } | undefined)?.type === "idle")) await operation.complete();
@@ -361,7 +358,12 @@ export function createOpenCodeRuntime(
 
 export async function ensureWorkspaceRepository(workspacePath: string) {
   const gitPath = path.join(workspacePath, ".git");
-  const repositoryExists = statSync(gitPath, { throwIfNoEntry: false });
+  const repositoryExists = await fs.stat(gitPath)
+    .then(() => true)
+    .catch((error: unknown) => {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
+      throw error;
+    });
   if (repositoryExists) return false;
   await execFileAsync("git", ["init", "--quiet", workspacePath]);
   return true;

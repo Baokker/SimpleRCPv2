@@ -107,7 +107,7 @@ test("shows a blocked privilege message for sudo", async ({ page }) => {
   await command.press("Enter");
   await expect(page.locator(".terminal-guard-status")).toContainText("已拦下：新成员不能使用管理员权限（sudo）");
   await page.screenshot({
-    path: "docs/guard/screenshots-sudo.png",
+    path: test.info().outputPath("screenshots-sudo.png"),
     fullPage: true
   });
 });
@@ -289,7 +289,7 @@ test("human collaborators share code, cursors, chat, activity, and terminal", as
 
   await ada.getByTestId("collab-tab-chat").click();
   await expect(
-    ada.getByText("Enter to send / Shift + Enter for new line")
+    ada.locator("#chat-keyboard-hint")
   ).toBeVisible();
   const chatInput = ada.getByTestId("chat-input");
   await expect(ada.getByTestId("send-chat")).toBeDisabled();
@@ -303,7 +303,8 @@ test("human collaborators share code, cursors, chat, activity, and terminal", as
   await linus.getByTestId("collab-tab-chat").click();
   const receivedMessage = linus.locator(".chat-message p").last();
   await expect(receivedMessage).toHaveText("Linus, I updated\nthe greeting.");
-  await expect(linus.locator(".chat-message strong").last()).toHaveText("Ada · student");
+  await expect(linus.locator(".chat-message .chat-author-name").last()).toHaveText("Ada");
+  await expect(linus.locator(".chat-message .chat-author-role").last()).toHaveText("Student");
 
   const terminalCommand = ada.locator('.terminal-command-box input[placeholder="Submit a terminal command"]');
   await expect(terminalCommand).toBeVisible();

@@ -6,25 +6,33 @@ import { createEventLog } from "./eventLog.js";
 import { getProjectMetadataPath, type ProjectRecord } from "./projects.js";
 import { createRoomStore } from "./rooms.js";
 import { createSharedTerminal } from "./sharedTerminal.js";
-import type { ChatMessage, WorkspaceChange } from "./types.js";
+import { createKnowledgeService } from "./knowledge/knowledgeService.js";
+import { createCaptureService } from "./knowledge/captureService.js";
+import { createKnowledgeProvider } from "./knowledge/provider.js";
+import type { RiskWarningConfig } from "./knowledge/captureService.js";
+import { createOpenAICompatibleClient, type CaptureConfigInput } from "@simplercp/knowledge";
+import type { ChatMessage, WorkspaceChange, ServerMessage } from "./types.js";
 import { watchWorkspace } from "./workspaceWatcher.js";
 import type { MemberStore } from "./auth/identity.js";
 import { createGuardService } from "./guard/service.js";
 import { createMemberStore } from "./auth/identity.js";
 import { canonicalWorkspaceRoot } from "./workspacePath.js";
+import type { KnowledgeMode } from "./config.js";
 
+export interface ProjectRuntimeOptions {
+  terminalEnabled?: boolean; knowledgeMode?: KnowledgeMode; knowledgeRecordEvents?: boolean;
+  captureConfig?: CaptureConfigInput; riskWarningConfig?: Partial<RiskWarningConfig>; llm?: { provider?: "minimax" | "deepseek"; apiKey?: string; baseUrl: string; model: string };
+  guardMembers?: MemberStore;
+  guardDataRoot?: string;
+  guardMode?: "full" | "human-only" | "native" | "off";
+  guardLlmMode?: GuardLlmMode;
+  guardApprovalTimeoutMs?: number;
+  guardLlm?: { provider?: "deepseek" | "minimax"; baseUrl?: string; apiKey?: string; model?: string; timeoutMs?: number };
+  otherWorkspaceRoots?: (currentProjectId: string) => string[];
+}
 export function createProjectRuntime(
   project: ProjectRecord,
-  options: {
-    terminalEnabled?: boolean;
-    guardMembers?: MemberStore;
-    guardDataRoot?: string;
-    guardMode?: "full" | "human-only" | "native" | "off";
-    guardLlmMode?: GuardLlmMode;
-    guardApprovalTimeoutMs?: number;
-    guardLlm?: { provider?: "deepseek" | "minimax"; baseUrl?: string; apiKey?: string; model?: string; timeoutMs?: number };
-    otherWorkspaceRoots?: (currentProjectId: string) => string[];
-  } = {}
+  options: ProjectRuntimeOptions = {}
 ) {
   project = { ...project, workspacePath: canonicalWorkspaceRoot(project.workspacePath) };
   const projectRoot = getProjectMetadataPath(project);
@@ -42,6 +50,8 @@ export function createProjectRuntime(
     expiresAt: number;
   }> = [];
   const fileSavedListeners = new Set<(path: string) => void>();
+  const knowledgeChangedListeners = new Set<(change: { cardId: string; action: string }) => void>();
+  const knowledgeNotificationListeners = new Set<(memberId: string, message: ServerMessage) => void>();
   const documents = createCollaborativeDocumentStore({
     workspaceRoot: project.workspacePath,
     projectId: project.id,
@@ -69,6 +79,49 @@ export function createProjectRuntime(
     llm: options.guardLlm,
     otherWorkspaceRoots: options.otherWorkspaceRoots
   });
+  let provider: ReturnType<typeof createKnowledgeProvider> | undefined;
+  let capture: ReturnType<typeof createCaptureService> | undefined;
+  const knowledge = options.knowledgeMode && options.knowledgeMode !== "off"
+    ? createKnowledgeService({
+      projectId: project.id,
+      roomId: room.id,
+      workspaceRoot: project.workspacePath,
+      metadataRoot: projectRoot,
+      documents,
+      events,
+      onChanged(change) {
+        for (const listener of knowledgeChangedListeners) listener(change);
+      },
+      onNotify(memberId, message) {
+        for (const listener of knowledgeNotificationListeners) listener(memberId, message);
+      },
+      onCardConfirmed(card) {
+        return provider?.onCardConfirmed(card);
+      }
+    })
+    : undefined;
+  if (knowledge) {
+    provider = createKnowledgeProvider({
+      mode: options.knowledgeMode ?? "off",
+      project,
+      roomId: room.id,
+      room,
+      knowledge,
+      events,
+      metadataRoot: projectRoot,
+      workspaceRoot: project.workspacePath,
+      sensitiveValues: [options.llm?.apiKey].filter((value): value is string => Boolean(value)),
+      ...(options.llm?.apiKey ? { rerank: { client: createOpenAICompatibleClient(options.llm), model: options.llm.model } } : {}),
+      onConfigUpdated(nextConfig) { capture?.setRiskWarningConfig(nextConfig.riskWarning); capture?.setRecapLanguage(nextConfig.recapLanguage); }
+    });
+  }
+  capture = knowledge ? createCaptureService({
+      projectId: project.id, roomId: room.id, workspaceRoot: project.workspacePath, metadataRoot: projectRoot,
+      knowledge, documents, chat, events, recordEvents: options.knowledgeRecordEvents, config: options.captureConfig, riskWarningConfig: options.riskWarningConfig, llm: options.llm,
+      memberName(memberId) { return rooms.getMember(room.id, memberId)?.displayName ?? memberId; },
+      onNotify(memberId, message) { for (const listener of knowledgeNotificationListeners) listener(memberId, message); }
+    }) : undefined;
+  if (provider && capture) void provider.getConfig().then((nextConfig) => { capture?.setRiskWarningConfig(nextConfig.riskWarning); capture?.setRecapLanguage(nextConfig.recapLanguage); });
   const terminalListeners = new Set<(data: string) => void>();
   const memberRoleListeners = new Set<(member: import("./types.js").RoomMember) => void>();
   const inputWindows = new Map<string, { count: number; timer: ReturnType<typeof setTimeout> }>();
@@ -91,11 +144,13 @@ export function createProjectRuntime(
     for (const listener of terminalListeners) listener(data);
   });
   const watcher = watchWorkspace(project.workspacePath, async (change) => {
-    if (change.type === "change" || change.type === "add") {
-      await documents.reloadPath(change.path);
-    }
     if (change.type === "unlink" || change.type === "unlinkDir") {
       documents.dropPath(change.path);
+    }
+    await capture?.external(change);
+    if (change.type === "change" || change.type === "add") {
+      await documents.reloadPath(change.path);
+      await knowledge?.refreshExpired({ memberId: "filesystem", displayName: "系统" }, change.path);
     }
     if (change.type !== "change" && !isSuppressedWorkspaceChange(change)) {
       for (const listener of workspaceListeners) listener(change);
@@ -160,6 +215,10 @@ export function createProjectRuntime(
     chat,
     documents,
     terminal,
+    knowledge,
+    knowledgeProvider: provider,
+    llm: options.llm,
+    capture,
     room,
     guard,
     onWorkspaceChanged(listener: (change: WorkspaceChange) => void) {
@@ -179,6 +238,17 @@ export function createProjectRuntime(
       fileSavedListeners.add(listener);
       return () => fileSavedListeners.delete(listener);
     },
+    onKnowledgeChanged(listener: (change: { cardId: string; action: string }) => void) {
+      knowledgeChangedListeners.add(listener);
+      return () => knowledgeChangedListeners.delete(listener);
+    },
+    onKnowledgeNotification(listener: (memberId: string, message: ServerMessage) => void) {
+      knowledgeNotificationListeners.add(listener);
+      return () => knowledgeNotificationListeners.delete(listener);
+    },
+    notifyKnowledge(memberId: string, message: ServerMessage) {
+      for (const listener of knowledgeNotificationListeners) listener(memberId, message);
+    },
     onTerminalData(listener: (data: string) => void) {
       terminalListeners.add(listener);
       return () => terminalListeners.delete(listener);
@@ -196,19 +266,23 @@ export function createProjectRuntime(
       workspaceListeners.clear();
       suppressedWorkspaceChanges = [];
       fileSavedListeners.clear();
+      knowledgeChangedListeners.clear();
+      knowledgeNotificationListeners.clear();
       terminalListeners.clear();
       memberRoleListeners.clear();
       removeTerminalListener();
       removeTerminalInputListener();
       for (const memberId of inputWindows.keys()) flushInput(memberId);
-      await documents.awaitIdle();
-      await chat.awaitIdle();
-      await events.awaitIdle();
-      await guard.awaitIdle();
-      guard.dispose();
       terminal.dispose();
       await watcher.close();
+      await guard.awaitIdle();
+      guard.dispose();
+      await documents.awaitIdle();
+      await capture?.dispose();
+      await knowledge?.awaitIdle();
       await documents.dispose();
+      await chat.awaitIdle();
+      await events.awaitIdle();
     }
   };
 }

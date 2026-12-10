@@ -1,20 +1,9 @@
-import { createProjectRuntime, type ProjectRuntime } from "./projectRuntime.js";
+import { createProjectRuntime, type ProjectRuntime, type ProjectRuntimeOptions } from "./projectRuntime.js";
 import type { ProjectRegistry } from "./projects.js";
-import type { MemberStore } from "./auth/identity.js";
-import type { GuardLlmMode } from "@simplercp/shared";
 
 export function createProjectRuntimeManager(
   registry: ProjectRegistry,
-  options: {
-    terminalEnabled?: boolean;
-    guardMembers?: MemberStore;
-    guardDataRoot?: string;
-    guardMode?: "full" | "human-only" | "native" | "off";
-    guardLlmMode?: GuardLlmMode;
-    guardApprovalTimeoutMs?: number;
-    guardLlm?: { provider?: "deepseek" | "minimax"; baseUrl?: string; apiKey?: string; model?: string; timeoutMs?: number };
-    otherWorkspaceRoots?: (currentProjectId: string) => string[];
-  } = {}
+  options: ProjectRuntimeOptions = {}
 ) {
   const runtimes = new Map<string, ProjectRuntime>();
   const projectDisposingListeners = new Set<(projectId: string) => void>();

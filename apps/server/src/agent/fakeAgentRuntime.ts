@@ -1,15 +1,19 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { AgentRuntime } from "./agentRuntime.js";
-import { OpenCodeEmptyResponseError } from "./openCodeRuntime.js";
+import { createRunSessionFilter, OpenCodeEmptyResponseError } from "./openCodeRuntime.js";
 
 export function createTestAgentRuntime(real: AgentRuntime, fake: AgentRuntime, realKeyConfigured: boolean): AgentRuntime {
   const modes = new Map<string, "real" | "fake">();
   const permissionModes = new Map<string, AgentRuntime>();
   const runtimeFor = (sessionId: string) => modes.get(sessionId) === "fake" ? fake : real;
-  const usesFake = (value: string) => /fake-(?:delay|write|reply|permission)=/.test(value);
+  const usesFake = (value: string) => !realKeyConfigured || /fake-(?:delay|write|reply|permission|edit|tool)=/.test(value);
 
   return {
+    acquireRun: real.acquireRun ? () => real.acquireRun!() : undefined,
+    getCurrentModel: real.getCurrentModel ? () => real.getCurrentModel!() : undefined,
+    replyQuestion: real.replyQuestion ? (input) => real.replyQuestion!(input) : undefined,
+    rejectQuestion: real.rejectQuestion ? (input) => real.rejectQuestion!(input) : undefined,
     async status() {
       return {
         ...(await fake.status()),
@@ -42,38 +46,23 @@ export function createTestAgentRuntime(real: AgentRuntime, fake: AgentRuntime, r
     cancel(input) {
       return runtimeFor(input.sessionId).cancel(input);
     },
-    subscribe(input, listener) {
+    subscribe(input, listener, onListenerError) {
       const runtime = runtimeFor(input.sessionId);
+      const belongsToRun = createRunSessionFilter(input.sessionId);
       return runtime.subscribe(input, async (event) => {
-        if (!eventBelongsToSession(event, input.sessionId)) return;
         if (event.type === "permission.asked" || event.type === "permission.v2.asked") {
-          const envelope = event.data as { id?: unknown; data?: { id?: unknown } };
-          const requestId = envelope.id ?? envelope.data?.id;
+          if (runtime === fake && !belongsToRun({ type: event.type, properties: event.data })) return;
+          const requestId = event.data.id ?? event.data.requestID;
           if (typeof requestId === "string") permissionModes.set(requestId, runtime);
         }
         await listener(event);
-      });
+      }, onListenerError);
     },
     async dispose() {
       await Promise.all([real.dispose(), fake.dispose()]);
       permissionModes.clear();
     }
   };
-}
-
-function eventBelongsToSession(event: { data: unknown }, sessionId: string) {
-  const properties = event.data as {
-    sessionID?: unknown;
-    info?: { sessionID?: unknown };
-    part?: { sessionID?: unknown };
-    data?: { sessionID?: unknown };
-  };
-  return (
-    properties.sessionID === sessionId ||
-    properties.info?.sessionID === sessionId ||
-    properties.part?.sessionID === sessionId ||
-    properties.data?.sessionID === sessionId
-  );
 }
 
 export function createFakeAgentRuntime(): AgentRuntime {
@@ -140,16 +129,44 @@ export function createFakeAgentRuntime(): AgentRuntime {
           if (resolved.some((reply) => reply === "reject")) throw new OpenCodeEmptyResponseError();
         }
       }
-      const writePath = [...input.prompt.matchAll(/fake-write=([^\s]+)/g)].at(-1)?.[1];
-      if (writePath) {
-        const absolutePath = path.resolve(input.workspacePath, writePath);
-        if (!absolutePath.startsWith(`${path.resolve(input.workspacePath)}${path.sep}`)) {
-          throw new Error("Fake Agent write path must stay inside the project workspace");
+      const markers = parseFakeMarkers(input.prompt);
+      for (const marker of markers) {
+        if (marker.kind === "write") {
+          const writePath = marker.payload.split(/\s+/, 1)[0];
+          if (!writePath) continue;
+          const absolutePath = path.resolve(input.workspacePath, writePath);
+          if (!absolutePath.startsWith(`${path.resolve(input.workspacePath)}${path.sep}`)) {
+            throw new Error("Fake Agent write path must stay inside the project workspace");
+          }
+          await fs.mkdir(path.dirname(absolutePath), { recursive: true });
+          await fs.writeFile(absolutePath, `Written by fake Agent for ${input.sessionId}\n`);
+        } else if (marker.kind === "edit") {
+          const match = marker.payload.match(/^([^\s:]+):(\d+):([\s\S]*)$/);
+          if (!match) throw new Error("Fake Agent edit marker is invalid");
+          const editPath = path.resolve(input.workspacePath, match[1]!);
+          if (!editPath.startsWith(`${path.resolve(input.workspacePath)}${path.sep}`)) throw new Error("Fake Agent edit path must stay inside the project workspace");
+          const line = Number(match[2]);
+          if (!Number.isInteger(line) || line < 1) throw new Error("Fake Agent edit line is invalid");
+          const content = await fs.readFile(editPath, "utf8");
+          const lines = content.split("\n");
+          lines.splice(Math.min(line - 1, lines.length), 0, match[3]!);
+          await fs.writeFile(editPath, lines.join("\n"));
+        } else if (marker.kind === "tool") {
+          const match = marker.payload.match(/^(ok|fail):([\s\S]*)$/);
+          if (!match) throw new Error("Fake Agent tool marker is invalid");
+          const success = match[1] === "ok";
+          await emit("message.part.updated", {
+            part: {
+              type: "tool",
+              tool: "bash",
+              state: success
+                ? { status: "completed", input: { command: match[2] }, output: "", metadata: { exitCode: 0 } }
+                : { status: "error", input: { command: match[2] }, error: "command failed", metadata: { exitCode: 1 } }
+            }
+          });
         }
-        await fs.mkdir(path.dirname(absolutePath), { recursive: true });
-        await fs.writeFile(absolutePath, `Written by fake Agent for ${input.sessionId}\n`);
       }
-      const delayMs = Number([...input.prompt.matchAll(/fake-delay=(\d+)/g)].at(-1)?.[1] ?? 0);
+      const delayMs = Number(markers.filter((marker) => marker.kind === "delay").at(-1)?.payload.split(/\s+/, 1)[0] ?? 0);
       try {
         await wait(delayMs, controller.signal);
       } finally {
@@ -157,10 +174,10 @@ export function createFakeAgentRuntime(): AgentRuntime {
           abortControllers.delete(input.sessionId);
         }
       }
-      const text = [...input.prompt.matchAll(/fake-reply=([^\n]+)/g)].at(-1)?.[1]?.trim()
+      const text = markers.filter((marker) => marker.kind === "reply").at(-1)?.payload.split("\n", 1)[0]?.trim()
         ?? `Fake Agent completed: ${input.prompt}`;
       await emit("fake.completed", { text });
-      return { text, messageId: `fake-message-${input.sessionId}` };
+      return { text, messageId: `fake-message-${input.sessionId}`, usage: { inputTokens: 120, outputTokens: 48, reasoningTokens: 12, cacheReadTokens: 8, cacheWriteTokens: 0, totalTokens: 180, cost: 0.0018 } };
     },
     async getDiff() {
       return [];
@@ -201,6 +218,15 @@ export function createFakeAgentRuntime(): AgentRuntime {
       listeners.clear();
     }
   };
+}
+
+function parseFakeMarkers(prompt: string) {
+  const pattern = /(?:^|\s)fake-(write|edit|tool|delay|reply)=/g;
+  const matches = [...prompt.matchAll(pattern)];
+  return matches.map((match, index) => ({
+    kind: match[1] as "write" | "edit" | "tool" | "delay" | "reply",
+    payload: prompt.slice((match.index ?? 0) + match[0].length, matches[index + 1]?.index ?? prompt.length).trim()
+  }));
 }
 
 function wait(delayMs: number, signal: AbortSignal) {

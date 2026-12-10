@@ -18,35 +18,38 @@ import {
   downloadAgentTrace,
   getAgentSessions,
   getAgentStatus,
+  previewAgentKnowledge,
   getWorkspaceDirectory,
   readWorkspaceFile,
   retryAgentRun
 } from "../api";
+import { AgentRunProgress, AgentRunStatus } from "./AgentRunProgress";
+import { AgentQuestions } from "./AgentQuestions";
+import { AgentResponse } from "./AgentResponse";
+import { AgentWorkDetails } from "./AgentWorkDetails";
+import { AgentKnowledgeSummary } from "./AgentKnowledgeSummary";
 import type {
   AgentPromptContext,
   AgentRun,
   AgentRuntimeStatus,
   AgentSession,
   AgentTraceEvent,
+  KnowledgeCard,
   RoomMember,
   WorkspaceNode
 } from "../types";
 import { formatTime, titleCase } from "../format";
-import { AgentRunProgress, AgentRunStatus } from "./AgentRunProgress";
-import { AgentQuestions } from "./AgentQuestions";
-import { AgentResponse } from "./AgentResponse";
-import { AgentWorkDetails } from "./AgentWorkDetails";
 
 const ACTIVE_STATUSES = new Set<AgentRun["status"]>(["queued", "running"]);
 
-export interface AgentDraft {
-  prompt: string;
-  contexts: AgentPromptContext[];
-}
+export interface AgentDraft { prompt: string; contexts: AgentPromptContext[] }
 
 export function AgentPanel({
   projectId,
   member,
+  knowledgeEnabled,
+  knowledgeCards,
+  knowledgeUpdateRuns,
   members,
   workspaceTree,
   liveRuns,
@@ -61,6 +64,9 @@ export function AgentPanel({
 }: {
   projectId: string;
   member: RoomMember | null;
+  knowledgeEnabled: boolean;
+  knowledgeCards: KnowledgeCard[];
+  knowledgeUpdateRuns: Record<string, string[]>;
   members: RoomMember[];
   workspaceTree: WorkspaceNode[];
   liveRuns: AgentRun[];
@@ -91,6 +97,9 @@ export function AgentPanel({
   const [sessionTitle, setSessionTitle] = useState("");
   const [sessionCreating, setSessionCreating] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [knowledgePreview, setKnowledgePreview] = useState<Array<{ id: string; title: string; score: number; chars: number }>>([]);
+  const [reviewKnowledge, setReviewKnowledge] = useState<Array<{ id: string; title: string }>>([]);
+  const [excludedKnowledge, setExcludedKnowledge] = useState<Set<string>>(new Set());
   const transcriptRef = useRef<HTMLOListElement>(null);
   const followTranscriptRef = useRef(true);
   const onErrorRef = useRef(onError);
@@ -103,18 +112,15 @@ export function AgentPanel({
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt)),
     [runs, selectedSessionId]
   );
-  const runningRuns = runs.filter((run) => run.status === "running" && run.memberId === member?.id && sessions.some((session) => session.id === run.sessionId));
   const queuedRuns = useMemo(
     () => runs
       .filter((run) => run.status === "queued")
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt)),
     [runs]
   );
-  const activeSessionIds = useMemo(
-    () => new Set(runs.filter((run) => run.status === "running").map((run) => run.sessionId)),
-    [runs]
-  );
   const projectFiles = contextFiles.length ? contextFiles : flattenFiles(workspaceTree);
+  const runningRuns = runs.filter((run) => run.status === "running" && run.memberId === member?.id && sessions.some((session) => session.id === run.sessionId));
+  const activeSessionIds = useMemo(() => new Set(runs.filter((run) => run.status === "running").map((run) => run.sessionId)), [runs]);
   const sessionRunIds = sessionRuns.map((run) => run.id).join(",");
 
   useEffect(() => {
@@ -174,6 +180,8 @@ export function AgentPanel({
   useEffect(() => {
     followTranscriptRef.current = true;
     setContextMenuOpen(false);
+    setExcludedKnowledge(new Set());
+    setKnowledgePreview([]);
   }, [selectedSessionId]);
 
   useEffect(() => {
@@ -185,6 +193,26 @@ export function AgentPanel({
     if (!selectedSessionId) return;
     for (const runId of sessionRunIds.split(",").filter(Boolean)) onLoadTrace(runId);
   }, [selectedSessionId, sessionRunIds, onLoadTrace]);
+
+  useEffect(() => {
+    if (!knowledgeEnabled || !member || !prompt.trim()) { setKnowledgePreview([]); setReviewKnowledge([]); return; }
+    let active = true;
+    const timer = window.setTimeout(() => {
+      void previewAgentKnowledge(projectId, {
+        prompt,
+        contexts,
+        knowledge: { excludeCardIds: [...excludedKnowledge] }
+      }).then((result) => {
+        if (!active) return;
+        setReviewKnowledge(result.reviewCards ?? []);
+        setKnowledgePreview(current => [
+          ...result.records,
+          ...current.filter(card => excludedKnowledge.has(card.id) && !result.records.some(record => record.id === card.id))
+        ]);
+      }).catch((error) => { if (active) onErrorRef.current(error); });
+    }, 250);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [knowledgeEnabled, member?.id, projectId, prompt, contexts, excludedKnowledge, knowledgeCards]);
 
   async function createSession() {
     if (!member || sessionCreating) return;
@@ -209,7 +237,7 @@ export function AgentPanel({
     if (!text || !member || submitting) return;
     setSubmitting(true);
     let submittedKey = draftKey;
-    const submittedDraft = draft;
+    const submittedDraft = draft ?? { prompt, contexts };
     try {
       let session = selectedSession;
       if (!session) {
@@ -220,7 +248,7 @@ export function AgentPanel({
         setSessions((current) => [response.session, ...current]);
         submittedKey = `${projectId}:${member.id}:${response.session.id}`;
         setDrafts((current) => {
-          const next = { ...current, [submittedKey]: current[draftKey] ?? { prompt: text, contexts } };
+          const next = { ...current, [submittedKey]: current[draftKey] ?? submittedDraft };
           delete next[draftKey];
           return next;
         });
@@ -228,11 +256,14 @@ export function AgentPanel({
       }
       const response = await createAgentSessionRun(projectId, session.id, {
         prompt: text,
-        contexts
+        contexts,
+        knowledge: { excludeCardIds: [...excludedKnowledge] }
       });
       setRuns((current) => [response.run, ...current.filter((run) => run.id !== response.run.id)]);
       setDrafts((current) => current[submittedKey] === submittedDraft ? { ...current, [submittedKey]: { prompt: "", contexts: [] } } : current);
       if (selectedSessionRef.current === session.id) setContextMenuOpen(false);
+      setKnowledgePreview([]);
+      setExcludedKnowledge(new Set());
     } catch (error) {
       onErrorRef.current(error);
     } finally {
@@ -284,12 +315,12 @@ export function AgentPanel({
     }
   }
 
+  const runtimeLabel = runtime ? `OpenCode ${titleCase(runtime.state)}` : "Checking OpenCode";
+
   async function retryRun(run: AgentRun) {
     if (!run.sessionId || !run.failure?.retryable) return;
-    try {
-      const response = await retryAgentRun(projectId, run.id);
-      setRuns((current) => [response.run, ...current]);
-    } catch (error) { onErrorRef.current(error); }
+    try { const response = await retryAgentRun(projectId, run.id); setRuns((current) => [response.run, ...current]); }
+    catch (error) { onErrorRef.current(error); }
   }
 
   async function deleteSession(session: AgentSession) {
@@ -298,16 +329,10 @@ export function AgentPanel({
       await deleteAgentSession(projectId, session.id);
       setSessions((current) => current.filter((entry) => entry.id !== session.id));
       setRuns((current) => current.filter((run) => run.sessionId !== session.id));
-      setDrafts((current) => {
-        const next = { ...current };
-        delete next[`${projectId}:${member?.id ?? ""}:${session.id}`];
-        return next;
-      });
+      setDrafts((current) => { const next = { ...current }; delete next[`${projectId}:${member?.id ?? ""}:${session.id}`]; return next; });
       setSelectedSessionId((current) => current === session.id ? sessionsRef.current.find((entry) => entry.id !== session.id)?.id : current);
     } catch (error) { onErrorRef.current(error); }
   }
-
-  const runtimeLabel = runtime ? `OpenCode ${titleCase(runtime.state)}` : "Checking OpenCode";
 
   return (
     <section className="collab-section agent-section">
@@ -317,25 +342,12 @@ export function AgentPanel({
         <div>
           <strong data-testid="agent-runtime-status">{runtimeLabel}</strong>
           <small>{runtime?.model ?? "Loading model"}</small>
-          {runtime?.modelChangePending ? <small>Model change will apply after current tasks finish</small> : null}
+          {runtime?.modelChangePending ? <small>模型变更将在当前任务完成后生效</small> : null}
         </div>
       </header>
 
       {runningRuns.filter((run) => run.sessionId === selectedSessionId).map((run) => <div key={run.id}><AgentQuestions projectId={projectId} run={run} memberId={member?.id} onError={onError} /><AgentRunProgress run={run} memberId={member?.id} config={runtime?.activityConfig} onCancel={() => void cancelRun(run)} /></div>)}
-
-      {runningRuns.length > 0 ? (
-        <div className="agent-active-runs" data-testid="agent-active-runs">
-          <strong>运行中任务</strong>
-          <ul>
-            {runningRuns.map((run) => (
-              <li key={run.id}>
-                <span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent session"}</span><AgentRunStatus run={run} memberId={member?.id} /></span>
-                <time>{formatTime(run.startedAt ?? run.createdAt)}</time>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      {runningRuns.length ? <div className="agent-active-runs" data-testid="agent-active-runs"><strong>运行中任务</strong><ul>{runningRuns.map((run) => <li key={run.id}><span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent session"}</span><AgentRunStatus run={run} memberId={member?.id} /></span><time>{formatTime(run.startedAt ?? run.createdAt)}</time></li>)}</ul></div> : null}
 
       <div className="agent-session-tabs" role="tablist" aria-label="Agent sessions">
         {sessions.map((session) => (
@@ -383,10 +395,7 @@ export function AgentPanel({
         </div>
       ) : null}
 
-      <ol className="agent-message-list" ref={transcriptRef} onScroll={(event) => {
-        const list = event.currentTarget;
-        followTranscriptRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
-      }} data-testid="agent-message-list">
+      <ol className="agent-message-list" ref={transcriptRef} onScroll={(event) => { const list = event.currentTarget; followTranscriptRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80; }} data-testid="agent-message-list">
         {sessionRuns.length === 0 ? (
           <li className="empty-panel-state">Ask OpenCode to work on this project.</li>
         ) : sessionRuns.map((run) => (
@@ -409,12 +418,14 @@ export function AgentPanel({
             <AgentMessage
               projectId={projectId}
               run={run}
-              activityConfig={runtime?.activityConfig}
-              onRetry={() => void retryRun(run)}
               trace={traces[run.id] ?? []}
+              knowledgeCards={knowledgeCards}
+              knowledgeUpdateCardIds={knowledgeUpdateRuns[run.id] ?? []}
               onLoadTrace={() => onLoadTrace(run.id)}
               queuedRuns={queuedRuns}
               activeSessionIds={activeSessionIds}
+              activityConfig={runtime?.activityConfig}
+              onRetry={() => void retryRun(run)}
               canCancel={Boolean(member)}
               onCancel={() => void cancelRun(run)}
               onOpenFile={onOpenFile}
@@ -425,6 +436,33 @@ export function AgentPanel({
       </ol>
 
       <div className="agent-composer">
+        {reviewKnowledge.length ? <div className="agent-knowledge-preview" data-testid="agent-knowledge-needs-review"><p>有 {reviewKnowledge.length} 张相关卡片待复核，未提供给 Agent</p><div className="workspace-dialog-actions">{reviewKnowledge.map(card => <button key={card.id} onClick={() => window.dispatchEvent(new CustomEvent("knowledge-open-card", { detail: card.id }))}>复核「{card.title}」</button>)}</div></div> : null}
+        {knowledgePreview.length ? (
+          <div className="agent-knowledge-preview" data-testid="agent-knowledge-preview">
+            <header><strong>将参考的知识</strong><span className="ui-badge">{knowledgePreview.filter(card => !excludedKnowledge.has(card.id)).length} 条已选</span></header>
+            <p>取消勾选后，这条知识不会提供给本次任务。</p>
+            <ul>
+              {knowledgePreview.map((card) => (
+                <li key={card.id}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      disabled={submitting}
+                      checked={!excludedKnowledge.has(card.id)}
+                      onChange={() => setExcludedKnowledge((current) => {
+                        const next = new Set(current);
+                        if (next.has(card.id)) next.delete(card.id); else next.add(card.id);
+                        return next;
+                      })}
+                    />
+                    <span className="agent-knowledge-preview-title">{card.title}</span>
+                    <small>{card.chars} 字符</small>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {contexts.length ? (
           <ul className="agent-context-chips">
             {contexts.map((context) => (
@@ -445,10 +483,7 @@ export function AgentPanel({
         ) : null}
         <textarea
           value={prompt}
-          onChange={(event) => {
-            const value = event.target.value;
-            setDrafts((current) => ({ ...current, [draftKey]: { prompt: value, contexts: current[draftKey]?.contexts ?? [] } }));
-          }}
+          onChange={(event) => { const value = event.target.value; setDrafts((current) => ({ ...current, [draftKey]: { prompt: value, contexts: current[draftKey]?.contexts ?? [] } })); }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
               event.preventDefault();
@@ -491,7 +526,7 @@ export function AgentPanel({
               </div>
             ) : null}
           </div>
-          <small className="agent-keyboard-hints"><span>Enter to send</span><span>Shift + Enter for a new line</span></small>
+          <small className="composer-keyboard-hint"><span><kbd>Enter</kbd> 发送</span><span><kbd>Shift + Enter</kbd> 换行</span></small>
           <button
             type="button"
             className="agent-send-button"
@@ -513,6 +548,8 @@ function AgentMessage({
   projectId,
   run,
   trace,
+  knowledgeCards,
+  knowledgeUpdateCardIds,
   onLoadTrace,
   queuedRuns,
   activeSessionIds,
@@ -526,6 +563,8 @@ function AgentMessage({
   projectId: string;
   run: AgentRun;
   trace: AgentTraceEvent[];
+  knowledgeCards: KnowledgeCard[];
+  knowledgeUpdateCardIds: string[];
   onLoadTrace(): void;
   queuedRuns: AgentRun[];
   activeSessionIds: Set<string | undefined>;
@@ -536,13 +575,14 @@ function AgentMessage({
   activityConfig?: AgentRuntimeStatus["activityConfig"];
   onRetry(): void;
 }) {
+
   return (
     <article className="agent-assistant-message" data-testid="agent-selected-run">
       <header>
         <span className="agent-avatar"><Bot size={14} /></span>
         <div>
-          <strong>{run.memberName ?? "OpenCode"}</strong>
-          <small className="agent-run-metadata"><span>{runStatusLabel(run, queuedRuns, activeSessionIds)}</span><code>{run.model}</code></small>
+          <strong>OpenCode</strong>
+          <div className="agent-run-metadata"><span className={`ui-badge run-status-${run.status}`}>{runStatusLabel(run, queuedRuns, activeSessionIds)}</span><span className="agent-run-model">模型 <strong>{run.model}</strong></span></div>
         </div>
         {ACTIVE_STATUSES.has(run.status) && canCancel ? (
           <button type="button" className="agent-cancel-button" onClick={onCancel} title="Cancel run">
@@ -553,9 +593,8 @@ function AgentMessage({
 
       {run.status !== "running" ? <AgentRunProgress run={run} config={activityConfig} onRetry={onRetry} /> : null}
       <AgentResponse run={run} />
-
       <AgentWorkDetails run={run} trace={trace} onLoadTrace={onLoadTrace} onDownload={() => void downloadAgentTrace(projectId, run.id).catch(onError)} />
-
+      <AgentKnowledgeSummary trace={trace} cards={knowledgeCards} updateCardIds={knowledgeUpdateCardIds} testIdPrefix="agent" onOpenFile={onOpenFile} />
       {[splitAgentChanges(run.fileChanges).own, splitAgentChanges(run.fileChanges).others].map((changes, index) => changes.length ? (
         <div key={index}>
           {index === 1 ? <p className="agent-file-others">{OTHERS_CHANGED_NOTE}</p> : null}
@@ -565,7 +604,7 @@ function AgentMessage({
                 <button type="button" onClick={() => onOpenFile(change.file)}>
                   <FileCode2 size={13} />
                   <span>{change.file}</span>
-                  <small>+{change.additions} / -{change.deletions}</small>
+                  <small className="file-change-counts"><span className="ui-badge success">新增 {change.additions} 行</span><span className="ui-badge error">删除 {change.deletions} 行</span></small>
                 </button>
               </li>
             ))}
@@ -597,9 +636,7 @@ function runMemberName(run: AgentRun, members: RoomMember[]) {
 function runStatusLabel(run: AgentRun, queuedRuns: AgentRun[], activeSessionIds: Set<string | undefined>) {
   if (run.interruptedByRunId) return "Interrupted";
   if (run.status !== "queued") return titleCase(run.status);
-  if (activeSessionIds.has(run.sessionId) || queuedRuns.some((candidate) => candidate.id !== run.id && candidate.sessionId === run.sessionId && candidate.createdAt < run.createdAt)) {
-    return "Waiting for the previous task in this session";
-  }
+  if (activeSessionIds.has(run.sessionId) || queuedRuns.some((candidate) => candidate.id !== run.id && candidate.sessionId === run.sessionId && candidate.createdAt < run.createdAt)) return "等待本会话的前一个任务结束";
   const position = queuedRuns.findIndex((candidate) => candidate.id === run.id) + 1;
-  return position > 0 ? `Waiting for a concurrent slot (#${position})` : "Waiting for a concurrent slot";
+  return position > 0 ? `等待并发名额（第 ${position} 个）` : "等待并发名额";
 }

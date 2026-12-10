@@ -29,7 +29,25 @@ const durableEventTypes = new Set([
   "agent_task_completed",
   "agent_task_failed",
   "agent_task_blocked",
-  "agent_task_cancelled"
+  "agent_task_cancelled",
+  "knowledge_card_created",
+  "knowledge_card_updated",
+  "knowledge_card_confirmed",
+  "knowledge_card_archived",
+  "knowledge_suggestion_created",
+  "knowledge_suggestion_resolved",
+  "knowledge_suggestion_disputed",
+  "knowledge_notification",
+  "knowledge_warning_read",
+  "knowledge_review_completed",
+  "knowledge_config_updated",
+  "knowledge_injected",
+  "knowledge_post_check",
+  "knowledge_tool_used",
+  "knowledge_reuse_injected",
+  "knowledge_reuse_viewed",
+  "knowledge_reuse_confirmed",
+  "mirror_resync"
 ]);
 
 export function createEventLog(storagePath?: string) {

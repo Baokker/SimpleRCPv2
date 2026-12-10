@@ -93,7 +93,7 @@ export interface ChatMessage {
 }
 
 export interface AgentSettings {
-  provider: "deepseek";
+  provider: "deepseek" | "minimax";
   model: string;
   enabled: boolean;
 }
@@ -107,6 +107,7 @@ export interface AgentRuntimeStatus {
   state: "ready" | "disabled" | "unavailable";
   version?: string;
   model: string;
+  provider?: "deepseek" | "minimax";
   apiKeyConfigured: boolean;
   modelChangePending?: boolean;
   activityConfig?: { waitingMs: number; stalledMs: number };
@@ -158,7 +159,22 @@ export interface AgentFileChange {
   additions: number;
   deletions: number;
   status?: "added" | "deleted" | "modified";
+  beforeText?: string;
+  afterText?: string;
   attribution?: "tool" | "exclusive" | "ambiguous" | "session_diff";
+}
+
+export interface AgentRunUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  reasoningTokens?: number;
+  cacheReadTokens?: number;
+  cacheWriteTokens?: number;
+  totalTokens?: number;
+  cost?: number;
+  estimatedCost?: number;
+  estimatedCostCurrency?: "CNY";
+  estimatedCostSource?: string;
 }
 
 export interface AgentPromptContext {
@@ -178,24 +194,29 @@ export interface AgentRun {
   contexts?: AgentPromptContext[];
   status: AgentRunStatus;
   runtime: "opencode";
-  provider: "deepseek";
+  provider: "deepseek" | "minimax";
   model: string;
   source?: "agent-panel" | "chat";
   chatMessageId?: string;
   extraPrompt?: string;
   interruptsRunId?: string;
+  knowledge?: {
+    excludeCardIds?: string[];
+    disabled?: boolean;
+  };
+  sessionScope?: "personal" | "team";
+  questions?: AgentQuestion[];
   interruptedByRunId?: string;
   interruptedByMemberId?: string;
   sessionId?: string;
   runtimeSessionId?: string;
-  sessionScope?: "personal" | "team";
-  questions?: AgentQuestion[];
   output?: string;
   error?: string;
   failure?: AgentRunFailure;
   activity?: AgentRunActivity;
   overlappingRunIds?: string[];
   fileChanges?: AgentFileChange[];
+  usage?: AgentRunUsage;
   createdAt: string;
   startedAt?: string;
   finishedAt?: string;
@@ -307,6 +328,10 @@ export type ClientMessage =
     };
 
 export type ServerMessage =
+  | { type: "knowledge_suggestion"; suggestionId: string; popup?: boolean }
+  | { type: "knowledge_risk_warning"; cardId: string; file: string; popup?: boolean; warningId?: string }
+  | { type: "knowledge_anchor_needs_review"; cardId: string; file: string; status: "needsReview" | "orphaned"; reason?: "file-missing" }
+  | { type: "knowledge_update_available"; runId: string; cardId: string }
   | {
       type: "presence";
       roomId: string;
@@ -371,6 +396,12 @@ export type ServerMessage =
       type: "team_agents_changed";
       projectId: string;
       agents: AgentSession[];
+    }
+  | {
+      type: "knowledge_changed";
+      projectId: string;
+      cardId: string;
+      action: string;
     };
 
 export interface GuardApproval {

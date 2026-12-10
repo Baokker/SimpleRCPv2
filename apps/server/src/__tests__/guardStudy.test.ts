@@ -70,7 +70,7 @@ describe("study configuration", () => {
   });
 
   it("accepts the native guard mode and keeps OpenCode default rules", () => {
-    expect(loadConfig({ SIMPLERCP_GUARD_MODE: "native" }, "/srv/simplercp").guardMode).toBe("native");
+    expect(loadConfig({ SIMPLERCP_GUARD_MODE: "native", SIMPLERCP_FAKE_AGENT_RUNTIME: "true" }, "/srv/simplercp").guardMode).toBe("native");
     const permission = openCodeConfig({ port: 4096, baseUrl: "https://models.example.test/v1", model: "model", guardMode: "native" }).permission;
     expect(permission).toEqual({ task: "deny" });
   });

@@ -9,6 +9,10 @@ artifacts/
 .runtime-check-*/
 .env*
 !.env.example
+.knowledge-index/
+packages/knowledge/.test-artifacts/
+.test-artifacts/
+packages/knowledge/bench/results/*/raw/
 .DS_Store
 .superpowers/
 .claude/logs/
@@ -16,3 +20,9 @@ docs/.claude/
 .scratch/verify-opencode-concurrent-diff/
 .playwright-cli/
 output/
+experiments/knowledge/.work/
+.work/
+experiments/knowledge/runs/*/.runner.lock
+experiments/knowledge/runs/*/raw/
+experiments/knowledge/analysis/.venv/
+experiments/knowledge/analysis/__pycache__/

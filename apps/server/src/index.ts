@@ -5,9 +5,11 @@ import { createApp } from "./createApp.js";
 import { loadConfig } from "./config.js";
 import { attachRealtimeServer } from "./realtime.js";
 
-loadEnvironment({
-  path: fileURLToPath(new URL("../../../.env", import.meta.url))
-});
+if (process.env.SIMPLERCP_LOAD_ENV !== "false") {
+  loadEnvironment({
+    path: fileURLToPath(new URL("../../../.env", import.meta.url))
+  });
+}
 
 const config = loadConfig();
 const app = await createApp(config);
@@ -23,6 +25,7 @@ server.listen(config.port, config.host, () => {
   console.log(`[${new Date().toISOString()}] SimpleRCPv2 server listening on http://${config.host}:${config.port}`);
   console.log(`Open ${config.publicOrigin}`);
   console.log(`Project data: ${config.dataDir}`);
+  console.log(`Knowledge mode: ${config.knowledge ?? "off"}`);
 });
 
 let shuttingDown = false;

@@ -96,7 +96,7 @@ export function TerminalPanel({
         <div className="terminal-controls">
           {controlHolder ? <span className="terminal-control-badge">{controlHolderName ?? (controlled ? "You" : "Collaborator")} has control · {formatControlRemaining(controlExpiresAt, controlClock)}</span> : null}
           <span className="terminal-state" data-testid="terminal-state">
-            Shared · {connectionState}
+            <span>Shared</span>{" "}<span className="ui-badge">{connectionState}</span>
           </span>
           {connectionState === "Offline" ? (
             <button

@@ -1,0 +1,382 @@
+{
+  "caseCount": 336,
+  "locatableCaseCount": 288,
+  "reviewExpectedCaseCount": 48,
+  "methods": [
+    {
+      "method": "range-only",
+      "total": 336,
+      "locatableTotal": 288,
+      "outcomes": {
+        "correct": 72,
+        "wrong": 24,
+        "review-needed": 0,
+        "unresolved": 240
+      },
+      "correctRate": 0.25,
+      "correctRate95Ci": [
+        0.20350256640962516,
+        0.30307884741042823
+      ],
+      "wrongRate": 0.07142857142857142,
+      "wrongRate95Ci": [
+        0.04846648880559784,
+        0.10407952191537931
+      ],
+      "latencyP50Us": 1.8084000000044398,
+      "latencyP95Us": 2.8604499999687505
+    },
+    {
+      "method": "snapshot-only",
+      "total": 336,
+      "locatableTotal": 288,
+      "outcomes": {
+        "correct": 144,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 192
+      },
+      "correctRate": 0.5,
+      "correctRate95Ci": [
+        0.44263531652639665,
+        0.5573646834736034
+      ],
+      "wrongRate": 0,
+      "wrongRate95Ci": [
+        0,
+        0.011303679174473356
+      ],
+      "latencyP50Us": 0.9500000000116415,
+      "latencyP95Us": 1.8938500000103886
+    },
+    {
+      "method": "multi-strategy",
+      "total": 336,
+      "locatableTotal": 288,
+      "outcomes": {
+        "correct": 264,
+        "wrong": 24,
+        "review-needed": 48,
+        "unresolved": 0
+      },
+      "correctRate": 0.9166666666666666,
+      "correctRate95Ci": [
+        0.8790018250608985,
+        0.943362485239012
+      ],
+      "wrongRate": 0.07142857142857142,
+      "wrongRate95Ci": [
+        0.04846648880559784,
+        0.10407952191537931
+      ],
+      "latencyP50Us": 2.9667000000245025,
+      "latencyP95Us": 8.285349999971459
+    }
+  ],
+  "byEditType": [
+    {
+      "editType": "insert-before",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "insert-before",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "insert-before",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "move-within-file",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "move-within-file",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "move-within-file",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "rename-nearby-symbol",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "rename-nearby-symbol",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "rename-nearby-symbol",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "formatting",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "formatting",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "formatting",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "partial-rewrite",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "partial-rewrite",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "partial-rewrite",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 48,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 1,
+      "wrongRate": 0
+    },
+    {
+      "editType": "duplicate-code",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 24,
+        "wrong": 24,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 0.5,
+      "wrongRate": 0.5
+    },
+    {
+      "editType": "duplicate-code",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": 0,
+      "wrongRate": 0
+    },
+    {
+      "editType": "duplicate-code",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 24,
+        "wrong": 24,
+        "review-needed": 0,
+        "unresolved": 0
+      },
+      "correctRate": 0.5,
+      "wrongRate": 0.5
+    },
+    {
+      "editType": "delete-anchor",
+      "method": "range-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": null,
+      "wrongRate": 0
+    },
+    {
+      "editType": "delete-anchor",
+      "method": "snapshot-only",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 0,
+        "unresolved": 48
+      },
+      "correctRate": null,
+      "wrongRate": 0
+    },
+    {
+      "editType": "delete-anchor",
+      "method": "multi-strategy",
+      "total": 48,
+      "outcomes": {
+        "correct": 0,
+        "wrong": 0,
+        "review-needed": 48,
+        "unresolved": 0
+      },
+      "correctRate": null,
+      "wrongRate": 0
+    }
+  ],
+  "cochranQ": {
+    "statistic": 261.3333333333333,
+    "df": 2,
+    "pValue": 1.7872598447883387e-57
+  },
+  "pairwiseMcNemar": [
+    {
+      "methodA": "range-only",
+      "methodB": "snapshot-only",
+      "aCorrectBWrong": 24,
+      "aWrongBCorrect": 96,
+      "correctRateDifference": -0.25,
+      "pValue": 2.162228172529954e-11
+    },
+    {
+      "methodA": "range-only",
+      "methodB": "multi-strategy",
+      "aCorrectBWrong": 0,
+      "aWrongBCorrect": 192,
+      "correctRateDifference": -0.6666666666666666,
+      "pValue": 3.1861838222649046e-58
+    },
+    {
+      "methodA": "snapshot-only",
+      "methodB": "multi-strategy",
+      "aCorrectBWrong": 0,
+      "aWrongBCorrect": 120,
+      "correctRateDifference": -0.4166666666666667,
+      "pValue": 1.504632769052528e-36
+    }
+  ]
+}

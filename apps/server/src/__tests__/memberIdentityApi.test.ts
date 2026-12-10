@@ -112,7 +112,8 @@ describe("member identity API", () => {
         reason: "Interactive control is required before starting vim",
         command: "vim"
       });
-      expect(running.app.locals.runtimeManager.get("demo").terminal.isShellProcess(running.app.locals.runtimeManager.get("demo").terminal.foregroundProcess()!)).toBe(true);
+      const sharedTerminal = running.app.locals.runtimeManager.get("demo").terminal;
+      await vi.waitFor(() => expect(sharedTerminal.isShellProcess(sharedTerminal.foregroundProcess() ?? "")).toBe(true));
     } finally {
       terminal.terminate();
     }

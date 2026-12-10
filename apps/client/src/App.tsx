@@ -22,10 +22,21 @@ import {
   readWorkspaceFile,
   renameWorkspacePath,
   sendChatMessage,
-  sendConnectionOffline
+  sendConnectionOffline,
+  getKnowledgeCards,
+  createKnowledgeCard,
+  generateKnowledgeDemo,
+  updateKnowledgeCard,
+  confirmKnowledgeCard,
+  archiveKnowledgeCard,
+  reanchorKnowledgeCard,
+  getKnowledgeInbox,
+  getPendingKnowledgeTeamCards,
+  markKnowledgeWarningsRead
 } from "./api";
 import { createConnectionId } from "./memberIdentity";
 import type { GuardApproval, GuardSettings } from "./types";
+import { pendingKnowledgeSeen } from "./knowledgePresentation";
 import { CollaborationPanel } from "./components/CollaborationPanel";
 import { EditorArea, type OpenFile } from "./components/EditorArea";
 import {
@@ -73,7 +84,9 @@ import type {
   RoomMember,
   ProjectRecord,
   WorkspaceChange,
-  WorkspaceNode
+  WorkspaceNode,
+  KnowledgeAnchorResolution,
+  KnowledgeCard
 } from "./types";
 
 type ResizeTarget = "workspace" | "collaboration" | "terminal";
@@ -124,6 +137,7 @@ function ProjectRoute({
     roomId,
     participants,
     terminalEnabled,
+    knowledgeEnabled,
     identity,
     loading,
     error,
@@ -168,6 +182,7 @@ function ProjectRoute({
       roomId={roomId}
       identity={identity}
       terminalEnabled={terminalEnabled}
+      knowledgeEnabled={knowledgeEnabled}
       theme={theme}
       onToggleTheme={onToggleTheme}
     />
@@ -179,6 +194,7 @@ function WorkspacePage({
   roomId,
   identity,
   terminalEnabled,
+  knowledgeEnabled,
   theme,
   onToggleTheme
 }: {
@@ -186,6 +202,7 @@ function WorkspacePage({
   roomId: string;
   identity: ProjectIdentity;
   terminalEnabled: boolean;
+  knowledgeEnabled: boolean;
   theme: ThemeMode;
   onToggleTheme(): void;
 }) {
@@ -205,6 +222,18 @@ function WorkspacePage({
   const [teamAgents, setTeamAgents] = useState<AgentSession[]>([]);
   const [agentRuns, setAgentRuns] = useState<AgentRun[]>([]);
   const [agentTraces, setAgentTraces] = useState<Record<string, AgentTraceEvent[]>>({});
+  const [knowledgeUpdateRuns, setKnowledgeUpdateRuns] = useState<Record<string, string[]>>({});
+  const [knowledgeCards, setKnowledgeCards] = useState<KnowledgeCard[]>([]);
+  const [knowledgeRefreshVersion, setKnowledgeRefreshVersion] = useState(0);
+  const [knowledgeUnread, setKnowledgeUnread] = useState(0);
+  const activeKnowledgeMemberIdRef = useRef<string>();
+  const [knowledgeWarning, setKnowledgeWarning] = useState<{ cardId: string; file: string; warningId?: string }>();
+  const [knowledgeResolutions, setKnowledgeResolutions] = useState<KnowledgeAnchorResolution[]>([]);
+  const [knowledgePinSelection, setKnowledgePinSelection] = useState<{ file: string; selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number } }>();
+  const [knowledgeCurrentSelection, setKnowledgeCurrentSelection] = useState<{ file: string; selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number } }>();
+  const activeKnowledgePathRef = useRef(activePath);
+  activeKnowledgePathRef.current = activePath;
+  const knowledgeRequestVersionRef = useRef(0);
   const loadedAgentTraceIdsRef = useRef(new Set<string>());
   const [remoteCursorMap, setRemoteCursorMap] = useState<
     Record<string, RemoteCursor>
@@ -230,6 +259,11 @@ function WorkspacePage({
     "Saved"
   );
   const [collaborationVisible, setCollaborationVisible] = useState(true);
+  useEffect(() => {
+    const openKnowledge = () => setCollaborationVisible(true);
+    window.addEventListener("knowledge-open-card", openKnowledge);
+    return () => window.removeEventListener("knowledge-open-card", openKnowledge);
+  }, []);
   const [terminalVisible, setTerminalVisible] = useState(terminalEnabled);
   const [workspaceWidth, setWorkspaceWidth] = useState(() => readLayoutDimension(WORKSPACE_WIDTH_KEY, 252, 180, 420));
   const [collaborationWidth, setCollaborationWidth] = useState(() => readLayoutDimension(COLLABORATION_WIDTH_KEY, 380, 280, 560));
@@ -248,6 +282,7 @@ function WorkspacePage({
   const pendingSavePathsRef = useRef(new Set<string>());
   const loadedDirectoriesRef = useRef(new Set<string>());
   const workspaceRefreshTimerRef = useRef<number>();
+  const knowledgeRefreshTimerRef = useRef<number>();
   const remoteCursors = useMemo(
     () => Object.values(remoteCursorMap),
     [remoteCursorMap]
@@ -288,6 +323,7 @@ function WorkspacePage({
       if (!mounted) return;
       membersRef.current = room.members;
       setMember(joined.member);
+      activeKnowledgeMemberIdRef.current = joined.member.id;
       setMembers(room.members);
       setTree(workspaceTree);
       setEvents(eventRecords);
@@ -318,6 +354,7 @@ function WorkspacePage({
             void getGuardSettings(projectId).then(setGuardSettings).catch(showWorkspaceError);
             void refreshSharedState().catch(showWorkspaceError);
             void refreshWorkspaceTree().catch(showWorkspaceError);
+            scheduleKnowledgeRefresh();
           }
         },
         onProjectDeleted() {
@@ -459,6 +496,33 @@ function WorkspacePage({
           if (message.type === "file_saved") {
             pendingSavePathsRef.current.delete(message.path);
             if (pendingSavePathsRef.current.size === 0) setSaveState("Saved");
+            if (knowledgeEnabled) scheduleKnowledgeRefresh();
+          }
+          if (message.type === "knowledge_changed") {
+            scheduleKnowledgeRefresh();
+          }
+          if (message.type === "knowledge_suggestion") {
+            setKnowledgeRefreshVersion(version => version + 1);
+            scheduleKnowledgeRefresh();
+            if (message.popup) showWorkspaceNotice("有新的知识建议，请查看待处理。");
+          }
+          if (message.type === "knowledge_risk_warning") {
+            setKnowledgeRefreshVersion(version => version + 1);
+            scheduleKnowledgeRefresh();
+            if (message.popup) setKnowledgeWarning({ cardId: message.cardId, file: message.file, warningId: message.warningId });
+          }
+          if (message.type === "knowledge_anchor_needs_review") {
+            setKnowledgeRefreshVersion(version => version + 1);
+            showWorkspaceNotice(message.reason === "file-missing" ? `知识关联的文件 ${message.file} 不存在，请检查文件路径。` : "知识关联的代码需要复核，请打开卡片查看原因。");
+            scheduleKnowledgeRefresh();
+          }
+          if (message.type === "knowledge_update_available") {
+            setKnowledgeRefreshVersion(version => version + 1);
+            setKnowledgeUpdateRuns(current => ({
+              ...current,
+              [message.runId]: [...new Set([...(current[message.runId] ?? []), message.cardId])]
+            }));
+            showWorkspaceNotice("有新的知识卡片可供当前 Agent 任务参考。");
           }
           if (message.type === "agent_run_updated") {
             setAgentRuns((current) => {
@@ -474,6 +538,7 @@ function WorkspacePage({
               ...current,
               [message.runId]: mergeTraceEvents(current[message.runId] ?? [], [message.event])
             }));
+            if (knowledgeEnabled && ["knowledge_injected", "knowledge_post_check", "knowledge_tool_call"].includes(message.event.type)) scheduleKnowledgeRefresh();
           }
         }
       });
@@ -485,6 +550,7 @@ function WorkspacePage({
     void boot().catch(showWorkspaceError);
     return () => {
       mounted = false;
+      knowledgeRequestVersionRef.current += 1;
       flushAllFileEdits();
       const connection = connectionRef.current;
       if (connection) {
@@ -493,6 +559,9 @@ function WorkspacePage({
       socketRef.current?.close();
       if (workspaceRefreshTimerRef.current) {
         window.clearTimeout(workspaceRefreshTimerRef.current);
+      }
+      if (knowledgeRefreshTimerRef.current) {
+        window.clearTimeout(knowledgeRefreshTimerRef.current);
       }
     };
   }, [displayName, identity.role, projectId, roomId]);
@@ -565,6 +634,18 @@ function WorkspacePage({
     }, 1500);
     return () => window.clearInterval(timer);
   }, [roomId]);
+
+  useEffect(() => {
+    if (!knowledgeEnabled || !member) {
+      setKnowledgeCards([]);
+      setKnowledgeResolutions([]);
+      setKnowledgeCurrentSelection(undefined);
+      return;
+    }
+    setKnowledgeResolutions([]);
+    setKnowledgeCurrentSelection(undefined);
+    void refreshKnowledgeState().catch(showWorkspaceError);
+  }, [activePath, knowledgeEnabled, member?.id]);
 
   useEffect(() => {
     if (!followingMemberId) return;
@@ -653,7 +734,7 @@ function WorkspacePage({
       paths.map(async (path) => [path, await getWorkspaceDirectory(projectId, path)] as const)
     );
     const directories = new Map(entries);
-    setTree(composeWorkspaceTree(directories.get("") ?? [], directories));
+    setTree(nodes => composeWorkspaceTree(directories.get("") ?? [], directories, nodes));
   }
 
   function scheduleWorkspaceRefresh() {
@@ -664,6 +745,39 @@ function WorkspacePage({
       workspaceRefreshTimerRef.current = undefined;
       void refreshWorkspaceTree().catch(showWorkspaceError);
     }, 150);
+  }
+
+  function scheduleKnowledgeRefresh() {
+    if (!knowledgeEnabled) return;
+    if (knowledgeRefreshTimerRef.current) window.clearTimeout(knowledgeRefreshTimerRef.current);
+    knowledgeRefreshTimerRef.current = window.setTimeout(() => {
+      knowledgeRefreshTimerRef.current = undefined;
+      void refreshKnowledgeState().catch(showWorkspaceError);
+    }, 180);
+  }
+
+  useEffect(() => {
+    if (!knowledgeEnabled) return;
+    const refresh = () => scheduleKnowledgeRefresh();
+    window.addEventListener("knowledge-pending-read", refresh);
+    return () => window.removeEventListener("knowledge-pending-read", refresh);
+  }, [knowledgeEnabled, projectId]);
+
+  async function refreshKnowledgeState() {
+    if (!knowledgeEnabled) return;
+    const viewerMemberId = activeKnowledgeMemberIdRef.current;
+    const path = activeKnowledgePathRef.current;
+    const requestVersion = ++knowledgeRequestVersionRef.current;
+    const [cards, fileCards, inbox, pending] = await Promise.all([
+      getKnowledgeCards(projectId),
+      path ? getKnowledgeCards(projectId, path) : Promise.resolve({ cards: [], resolutions: [] }),
+      getKnowledgeInbox(projectId),
+      getPendingKnowledgeTeamCards(projectId)
+    ]);
+    if (requestVersion !== knowledgeRequestVersionRef.current || path !== activeKnowledgePathRef.current) return;
+    setKnowledgeCards(cards.cards);
+    setKnowledgeResolutions(fileCards.resolutions);
+    setKnowledgeUnread(inbox.suggestions.filter(item => !viewerMemberId || !item.seenBy?.includes(viewerMemberId)).length + pending.cards.filter(card => !viewerMemberId || !pendingKnowledgeSeen(projectId, viewerMemberId, card)).length);
   }
 
   async function openFile(path: string) {
@@ -744,7 +858,73 @@ function WorkspacePage({
     position: CursorPosition,
     selection: EditorSelection
   ) {
+    setKnowledgeCurrentSelection({
+      file: path,
+      selection: {
+        startLineNumber: selection.startLineNumber,
+        startColumn: selection.startColumn,
+        endLineNumber: selection.endLineNumber,
+        endColumn: selection.endColumn
+      }
+    });
     socketRef.current?.sendCursorChange(path, position, selection);
+  }
+
+  function pinKnowledge(file: string, selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number }) {
+    if (!knowledgeEnabled) return;
+    setCollaborationVisible(true);
+    setKnowledgePinSelection({ file, selection });
+    setKnowledgeCurrentSelection({ file, selection });
+  }
+
+  async function savePinnedKnowledge(input: import("./types").KnowledgeCardInput) {
+    const result = await createKnowledgeCard(projectId, input);
+    setKnowledgeCards((current) => [result.card, ...current]);
+    setKnowledgePinSelection(undefined);
+    scheduleKnowledgeRefresh();
+  }
+
+  async function updateKnowledge(id: string, input: import("./types").KnowledgeCardInput) {
+    await updateKnowledgeCard(projectId, id, { ...input });
+    await refreshKnowledgeState();
+  }
+
+  async function confirmKnowledge(id: string, edited?: boolean, durationMs?: number, patch?: import("./types").KnowledgeCardInput) {
+    await confirmKnowledgeCard(projectId, id, edited, durationMs, patch);
+    await refreshKnowledgeState();
+  }
+
+  async function archiveKnowledge(id: string, reason?: string) {
+    await archiveKnowledgeCard(projectId, id, reason);
+    await refreshKnowledgeState();
+  }
+
+  async function reanchorKnowledge(id: string, anchorIndex: number, selection: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number }) {
+    await reanchorKnowledgeCard(projectId, id, anchorIndex, selection);
+    await refreshKnowledgeState();
+  }
+
+  async function openKnowledgeAnchor(path: string, range?: { startLine: number; startColumn: number; endLine: number; endColumn: number }) {
+    await openFile(path);
+    if (!range) return;
+    const normalizedPath = path.replace(/\\/g, "/").replace(/^\/+/, "");
+    const reveal = (attempt: number) => {
+      const editor = window.__simplercpEditors?.[path];
+      const modelPath = editor?.getModel()?.uri.path.replace(/^\/+/, "");
+      if (!editor || !modelPath || (modelPath !== normalizedPath && !modelPath.endsWith(`/${normalizedPath}`))) {
+        if (attempt < 30) window.requestAnimationFrame(() => reveal(attempt + 1));
+        return;
+      }
+      const selection = {
+        startLineNumber: range.startLine,
+        startColumn: range.startColumn,
+        endLineNumber: range.endLine,
+        endColumn: range.endColumn
+      };
+      editor.setSelection(selection);
+      editor.revealRangeInCenter(selection);
+    };
+    window.requestAnimationFrame(() => reveal(0));
   }
 
   async function sendChat() {
@@ -966,6 +1146,11 @@ function WorkspacePage({
           onCloseFile={closeFile}
           onLocalEdit={reportFileEdit}
           onCursorChange={changeCursor}
+          onPinKnowledge={pinKnowledge}
+          onReanchorKnowledge={(id, index, selection) => reanchorKnowledge(id, index, selection).catch(showWorkspaceError)}
+          knowledgeEnabled={knowledgeEnabled}
+          knowledgeResolutions={knowledgeResolutions}
+          knowledgeCards={knowledgeCards}
         />
       </section>
       <aside className="collab-pane" hidden={!collaborationVisible}>
@@ -976,6 +1161,7 @@ function WorkspacePage({
           teamAgents={teamAgents}
           agentRuns={agentRuns}
           agentTraces={agentTraces}
+          knowledgeUpdateRuns={knowledgeUpdateRuns}
           remoteCursors={remoteCursors}
           chatText={chatText}
           chatSending={chatSending}
@@ -997,6 +1183,7 @@ function WorkspacePage({
           followingMemberId={followingMemberId}
           onFollowMember={followMember}
           onOpenFile={(path) => void openFile(path).catch(showWorkspaceError)}
+          onOpenKnowledgeAnchor={(path, range) => void openKnowledgeAnchor(path, range).catch(showWorkspaceError)}
           onError={showWorkspaceError}
           onLoadAgentTrace={(runId) => void loadAgentTrace(runId).catch(showWorkspaceError)}
           onCreateTeamAgent={async (name, description) => {
@@ -1008,8 +1195,31 @@ function WorkspacePage({
             setAgentRuns((current) => current.map((run) => run.id === runId ? response.run : run));
             void refreshAgentState().catch(showWorkspaceError);
           }}
+          knowledgeEnabled={knowledgeEnabled}
+          activePath={activePath}
+          knowledgeRefreshVersion={knowledgeRefreshVersion}
+          knowledgeUnread={knowledgeUnread}
+          knowledgeCards={knowledgeCards}
+          knowledgeResolutions={knowledgeResolutions}
+          knowledgePinSelection={knowledgePinSelection}
+          knowledgeCurrentSelection={knowledgeCurrentSelection}
+          onCreateKnowledgeCard={savePinnedKnowledge}
+          onUpdateKnowledgeCard={updateKnowledge}
+          onConfirmKnowledgeCard={confirmKnowledge}
+          onRefreshKnowledge={refreshKnowledgeState}
+          onArchiveKnowledgeCard={archiveKnowledge}
+          onClearKnowledgePinSelection={() => setKnowledgePinSelection(undefined)}
+          onGenerateKnowledgeDemo={async () => {
+            await generateKnowledgeDemo(projectId);
+            await refreshKnowledgeState();
+          }}
         />
       </aside>
+      {knowledgeWarning ? <div className="knowledge-warning workspace-dialog-actions" role="status" data-testid="knowledge-risk-warning">
+        <span>风险提醒：{knowledgeCards.find(card => card.id === knowledgeWarning.cardId)?.title ?? knowledgeWarning.file}</span>
+        <button onClick={() => { const card = knowledgeCards.find(candidate => candidate.id === knowledgeWarning.cardId); if (card) window.dispatchEvent(new CustomEvent("knowledge-open-card", { detail: card.id })); if (knowledgeWarning.warningId) void markKnowledgeWarningsRead(projectId, [knowledgeWarning.warningId]).catch(showWorkspaceError); setKnowledgeWarning(undefined); }}>打开卡片</button>
+        <button onClick={() => setKnowledgeWarning(undefined)}>关闭</button>
+      </div> : null}
       {terminalEnabled ? (
         <section className="terminal-pane" hidden={!terminalVisible}>
           <TerminalPanel
