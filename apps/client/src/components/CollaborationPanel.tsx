@@ -194,7 +194,7 @@ export function CollaborationPanel({
   }
   function changeRole(role: string) {
     const selected = scenarioRoles.find((entry) => entry.role === role);
-    if (selected?.level === "owner" && !owner && !window.confirm("Set your role to owner? This grants project control and approval rights.")) return;
+    if (selected?.level === "owner" && !owner && !window.confirm("把你的角色设为负责人吗？负责人拥有项目控制与审批权限。")) return;
     void updateMyRole(projectId, role).catch(onError);
   }
   function grantRole(memberId: string, role: string) {
@@ -205,7 +205,7 @@ export function CollaborationPanel({
   // Mirrors the server rule: without another owner, any role may be claimed; otherwise only equal or lower levels.
   const canSelfAssign = (role: string) => !otherOwnerPresent || LEVEL_ORDER.indexOf(levelOf(role)) <= LEVEL_ORDER.indexOf(levelOf(member?.profileRole));
   function roleOptions(isAllowed: (role: string) => boolean) {
-    return <><option value="" disabled={!isAllowed("")}>Unassigned (collaborator)</option>{groupRoles(scenarioRoles).map(([scenario, entries]) => <optgroup key={scenario} label={entries[0]?.scenarioDisplayName ?? scenario}>{entries.map((entry) => <option key={entry.role} value={entry.role} disabled={!isAllowed(entry.role)}>{entry.displayName} — {entry.level}</option>)}</optgroup>)}</>;
+    return <><option value="" disabled={!isAllowed("")}>未分配（协作者）</option>{groupRoles(scenarioRoles).map(([scenario, entries]) => <optgroup key={scenario} label={scenario}>{entries.map((entry) => <option key={entry.role} value={entry.role} disabled={!isAllowed(entry.role)}>{entry.label}（{guardLevelText(entry.level)}）</option>)}</optgroup>)}</>;
   }
   const [selectedChatMessages, setSelectedChatMessages] = useState<string[]>([]);
   const [chatSelectionMode, setChatSelectionMode] = useState(false);
@@ -290,15 +290,15 @@ export function CollaborationPanel({
 
   return (
     <div className="panel collab-panel">
-      <div className="panel-header">Collaboration</div>
-      <nav className="collab-tabs" aria-label="Collaboration sections">
+      <div className="panel-header">协作</div>
+      <nav className="collab-tabs" aria-label="协作分区">
         <button
           className={activeTab === "chat" ? "active" : ""}
           onClick={() => selectTab("chat")}
           data-testid="collab-tab-chat"
         >
           <MessageSquareText size={14} />
-          Chat
+          聊天
           {unseenMessages ? <span className="collab-unread-badge" aria-label={`${unseenMessages} 条未读消息`}>{unseenMessages}</span> : null}
         </button>
         <button
@@ -307,7 +307,7 @@ export function CollaborationPanel({
           data-testid="collab-tab-agent"
         >
           <Bot size={14} />
-          My Agent
+          我的 Agent
         </button>
         <button
           className={activeTab === "project" ? "active" : ""}
@@ -315,7 +315,7 @@ export function CollaborationPanel({
           data-testid="collab-tab-project"
         >
           <Settings2 size={14} />
-          Project
+          项目
         </button>
         {knowledgeEnabled ? (
           <button
@@ -333,15 +333,15 @@ export function CollaborationPanel({
           data-testid="collab-tab-team"
         >
           <Users size={14} />
-          Team
-          {unreadApprovalCount > 0 ? <span className="collab-tab-badge" aria-label={`${unreadApprovalCount} pending approvals`}>{unreadApprovalCount > 99 ? "99+" : unreadApprovalCount}</span> : null}
+          团队
+          {unreadApprovalCount > 0 ? <span className="collab-tab-badge" aria-label={`${unreadApprovalCount} 条待处理审批`}>{unreadApprovalCount > 99 ? "99+" : unreadApprovalCount}</span> : null}
         </button>
         {conflictState ? <button className={activeTab === "conflict" ? "active" : ""} onClick={() => setActiveTab("conflict")} data-testid="collab-tab-conflict"><ShieldAlert size={14} aria-hidden="true" />冲突预防{conflictCount > 0 ? <span className="collab-tab-count" data-testid="conflict-tab-count" aria-label={`${conflictCount} 个待处理冲突`}>{conflictCount}</span> : null}</button> : null}
       </nav>
       {activeTab !== "team" && visibleApprovals.length > 0 ? (
         // Approvals expire after a timeout, so they stay visible while another tab is open.
         <button type="button" className="collab-approval-banner" onClick={() => selectTab("team")} data-testid="collab-approval-banner">
-          有 {visibleApprovals.length} 条审批等你处理，点这里到 Team 标签页批准或拒绝。
+          有 {visibleApprovals.length} 条审批等你处理，点这里到团队标签页批准或拒绝。
         </button>
       ) : null}
 
@@ -377,7 +377,7 @@ export function CollaborationPanel({
               {chatSelectionMode ? <><span>已选 {selectedChatMessages.length} 条</span><button className="primary" disabled={!selectedChatMessages.length || chatKnowledgeSaving} onClick={async () => { setChatKnowledgeSaving(true); try { await captureKnowledgeFromChat(projectId, selectedChatMessages); setSelectedChatMessages([]); setChatSelectionMode(false); setChatKnowledgeVersion(version => version + 1); setActiveTab("knowledge"); } catch (error) { onError(error); } finally { setChatKnowledgeSaving(false); } }}>{chatKnowledgeSaving ? "创建中" : "从这些消息创建"}</button><button disabled={chatKnowledgeSaving} onClick={() => { setChatSelectionMode(false); setSelectedChatMessages([]); }}>取消</button></> : <button onClick={() => setChatSelectionMode(true)}><BookOpen size={14} />从中创建知识</button>}
             </div> : null}
             <div className="team-agent-bar" data-testid="team-agent-bar">
-              <strong>Team Agents</strong>
+              <strong>团队 Agent</strong>
               {teamAgents.map((agent) => {
                 const active = agentRuns.some(
                   (run) => run.sessionId === agent.id && (run.status === "queued" || run.status === "running")
@@ -386,7 +386,7 @@ export function CollaborationPanel({
                   <span key={agent.id} className="team-agent-status">
                     <Bot size={13} aria-hidden="true" />
                     <span>@{agent.handle ?? agent.title}</span>
-                    <span className={`ui-badge${active ? " success" : ""}`}>{active ? "Running" : "Idle"}</span>
+                    <span className={`ui-badge${active ? " success" : ""}`}>{active ? "运行中" : "空闲"}</span>
                   </span>
                 );
               })}
@@ -407,13 +407,13 @@ export function CollaborationPanel({
                       setTeamAgentFormOpen(false);
                     }).catch(onError);
                   }}
-                  placeholder="Agent name"
+                  placeholder="Agent 名称"
                   data-testid="team-agent-name"
                 />
                 <input
                   value={teamAgentDescription}
                   onChange={(event) => setTeamAgentDescription(event.target.value)}
-                  placeholder="Description (optional)"
+                  placeholder="说明（可选）"
                   data-testid="team-agent-description"
                 />
                 <button
@@ -424,7 +424,7 @@ export function CollaborationPanel({
                     setTeamAgentDescription("");
                     setTeamAgentFormOpen(false);
                   }).catch(onError)}
-                >Create</button>
+                >创建</button>
               </div>
             ) : null}
             <ol
@@ -439,7 +439,7 @@ export function CollaborationPanel({
               data-testid="chat-transcript"
             >
               {chatMessages.length === 0 ? (
-                <li className="empty-panel-state">Mention a team Agent in Chat to assign work. Everyone can see progress and continue directing it.</li>
+                <li className="empty-panel-state">在聊天里 @ 团队 Agent 来分配任务，所有人都能看到进度并继续指挥。</li>
               ) : (
                 chatMessages.map((message) => (
                   <li key={message.id} className={`chat-message chat-message-${message.kind ?? "member"}${knowledgeEnabled && (message.kind ?? "member") === "member" ? " chat-knowledge-message" : ""}`}>
@@ -448,7 +448,7 @@ export function CollaborationPanel({
                       <strong>
                         {message.kind === "agent" ? <Bot size={13} /> : null}
                         <span className="chat-author-name">{message.authorName}</span>{" "}
-                        {message.authorRole ? <span className="ui-badge chat-author-role">{scenarioRoles.find((role) => role.role === message.authorRole)?.displayName ?? message.authorRole}</span> : null}
+                        {message.authorRole ? <span className="ui-badge chat-author-role">{scenarioRoles.find((role) => role.role === message.authorRole)?.label ?? message.authorRole}</span> : null}
                       </strong>
                       <time>{formatTime(message.timestamp)}</time>
                     </span>
@@ -519,7 +519,7 @@ export function CollaborationPanel({
                     onSendChat();
                   }
                 }}
-                placeholder="Message the team, or @agent to give the shared agent a task"
+                placeholder="给团队发消息，或用 @Agent 名称给共享 Agent 派任务"
                 aria-describedby="chat-keyboard-hint"
                 data-testid="chat-input"
               />
@@ -542,7 +542,7 @@ export function CollaborationPanel({
                 </ul>
               ) : null}
               <small className="chat-command-hint" data-testid="chat-command-hint">
-                Create a shared Agent with <code>/agent new reviewer code reviews</code>, then mention <code>@reviewer</code> in Chat.
+                用 <code>/agent new reviewer code reviews</code> 创建共享 Agent，然后在聊天里用 <code>@reviewer</code> 指挥它。
               </small>
               <div className="chat-actions">
                 <small id="chat-keyboard-hint" className="composer-keyboard-hint">
@@ -553,7 +553,7 @@ export function CollaborationPanel({
                   disabled={chatSending || chatText.trim().length === 0}
                   data-testid="send-chat"
                 >
-                  {chatSending ? "Sending" : "Send"}
+                  {chatSending ? "发送中" : "发送"}
                 </button>
               </div>
             </div>
@@ -563,7 +563,7 @@ export function CollaborationPanel({
         {activeTab === "team" ? (
           <section className="collab-section team-section">
             <div className="team-block">
-              <h2>People</h2>
+              <h2>成员</h2>
               <ul className="member-list" data-testid="member-list">
                 {members.map((candidate) => {
                   const cursor = remoteCursors.find(
@@ -575,11 +575,11 @@ export function CollaborationPanel({
                         <i className={candidate.online ? "status-dot online" : "status-dot"} />
                         <strong>{candidate.displayName}</strong>
                         {candidate.id === member?.id ? (
-                          <label className="member-role-editor" title={otherOwnerPresent ? "Higher roles are granted by an owner" : undefined}><select aria-label="Your role" value={candidate.profileRole ?? ""} onChange={(event) => changeRole(event.target.value)}>{roleOptions(canSelfAssign)}</select></label>
+                          <label className="member-role-editor" title={otherOwnerPresent ? "更高的角色由负责人授予" : undefined}><select aria-label="Your role" value={candidate.profileRole ?? ""} onChange={(event) => changeRole(event.target.value)}>{roleOptions(canSelfAssign)}</select></label>
                         ) : owner ? (
-                          <label className="member-role-editor"><select aria-label={`Role of ${candidate.displayName}`} value={candidate.profileRole ?? ""} onChange={(event) => grantRole(candidate.id, event.target.value)}>{roleOptions(() => true)}</select></label>
-                        ) : <em>{scenarioRoles.find((role) => role.role === candidate.profileRole)?.displayName ?? candidate.profileRole ?? "Unassigned"}</em>}
-                        {candidate.id !== member?.id && !owner ? candidate.profileRole ? <em>({scenarioRoles.find((role) => role.role === candidate.profileRole)?.level ?? "collaborator"})</em> : <em>(collaborator)</em> : null}
+                          <label className="member-role-editor"><select aria-label={`${candidate.displayName} 的角色`} value={candidate.profileRole ?? ""} onChange={(event) => grantRole(candidate.id, event.target.value)}>{roleOptions(() => true)}</select></label>
+                        ) : <em>{scenarioRoles.find((role) => role.role === candidate.profileRole)?.label ?? candidate.profileRole ?? "未分配"}</em>}
+                        {candidate.id !== member?.id && !owner ? candidate.profileRole ? <em>（{guardLevelText(scenarioRoles.find((role) => role.role === candidate.profileRole)?.level ?? "collaborator")}）</em> : <em>（协作者）</em> : null}
                         {candidate.connectionCount > 1 ? (
                           <em>{candidate.connectionCount} tabs</em>
                         ) : null}
@@ -592,13 +592,13 @@ export function CollaborationPanel({
                             }
                             aria-label={
                               followingMemberId === candidate.id
-                                ? `Stop following ${candidate.displayName}`
-                                : `Follow ${candidate.displayName}`
+                                ? `停止跟随 ${candidate.displayName}`
+                                : `跟随 ${candidate.displayName}`
                             }
                             title={
                               followingMemberId === candidate.id
-                                ? "Stop following"
-                                : "Follow collaborator"
+                                ? "停止跟随"
+                                : "跟随这位协作者"
                             }
                             onClick={() => onFollowMember(candidate.id)}
                             data-testid={`follow-member-${candidate.displayName}`}
@@ -612,12 +612,12 @@ export function CollaborationPanel({
                         ) : null}
                         {member && scenarioRoles.some((role) => role.role === (member.profileRole ?? "") && role.level === "owner") && (candidate.online || candidate.id === member.id) && (!controlHolderMemberId || controlHolderMemberId === candidate.id || candidate.id === member.id) ? (
                           <button type="button" className="member-control" onClick={() => void setTerminalControl(projectId, controlHolderMemberId === candidate.id ? null : candidate.id).then((state) => onControlState?.(state.holderMemberId)).catch(onError)}>
-                            {controlHolderMemberId === candidate.id ? "Revoke control" : candidate.id === member.id ? "Take control" : "Grant interactive control"}
+                            {controlHolderMemberId === candidate.id ? "收回控制权" : candidate.id === member.id ? "获取控制权" : "授予终端交互控制权"}
                           </button>
                         ) : null}
                       </span>
                       <small className="member-location">
-                        {cursor || candidate.currentFile ? <><FilePenLine size={12} aria-hidden="true" /><span>{cursor?.path ?? candidate.currentFile}</span></> : candidate.online ? "Browsing" : "Offline"}
+                        {cursor || candidate.currentFile ? <><FilePenLine size={12} aria-hidden="true" /><span>{cursor?.path ?? candidate.currentFile}</span></> : candidate.online ? "浏览中" : "离线"}
                         {cursor ? <span className="ui-badge">第 {cursor.position.lineNumber} 行，第 {cursor.position.column} 列</span> : null}
                       </small>
                     </li>
@@ -665,10 +665,10 @@ export function CollaborationPanel({
             </div>
 
             <div className="team-block activity-block">
-              <h2>Activity</h2>
+              <h2>动态</h2>
               <ol className="event-list" data-testid="activity-feed">
                 {activityItems.length === 0 ? (
-                  <li className="empty-panel-state">No activity yet.</li>
+                  <li className="empty-panel-state">暂无动态。</li>
                 ) : (
                   activityItems.map((item) => (
                     <li key={item.id}>
@@ -677,7 +677,7 @@ export function CollaborationPanel({
                         <button
                           className="activity-entry"
                           onClick={() => onOpenFile(item.path ?? "")}
-                          title={`Open ${item.path}`}
+                          title={`打开 ${item.path}`}
                         >
                           <ActivityText item={item} />
                         </button>
@@ -698,7 +698,7 @@ export function CollaborationPanel({
                             void undoGuardSnapshot(projectId, snapshotId).catch(onError).finally(() => setRestoringSnapshotId(undefined));
                           }}
                         >
-                          Undo
+                          撤销
                         </button>
                       ) : null}
                     </li>
@@ -732,11 +732,11 @@ export function CollaborationPanel({
 
         {activeTab === "project" ? (
           <section className="collab-section project-details" data-testid="project-panel">
-            <h2>Project</h2>
+            <h2>项目</h2>
             <dl className="session-facts">
-              <div><dt>Room</dt><dd>{roomId}</dd></div>
-              <div><dt>Workspace</dt><dd title={workspaceRoot}>{workspaceRoot}</dd></div>
-              {member?.profileRole ? <div><dt>Your role</dt><dd>{member.profileRole}</dd></div> : null}
+              <div><dt>房间</dt><dd>{roomId}</dd></div>
+              <div><dt>工作区</dt><dd title={workspaceRoot}>{workspaceRoot}</dd></div>
+              {member?.profileRole ? <div><dt>你的角色</dt><dd>{member.profileRole}</dd></div> : null}
             </dl>
           </section>
         ) : null}
@@ -802,7 +802,7 @@ function ChatAgentMessage({
       {showText ? <p>{visibleText}</p> : null}
       {showText && canExpand ? (
         <button type="button" className="chat-output-toggle" onClick={() => setExpanded((current) => !current)}>
-          {expanded ? "Collapse" : "Show full response"}
+          {expanded ? "收起" : "显示完整回复"}
         </button>
       ) : null}
       {run && showCard ? (
@@ -810,7 +810,7 @@ function ChatAgentMessage({
           {!showText && run.status !== "completed" ? <AgentResponse run={run} /> : null}
           <AgentQuestions projectId={projectId} run={run} memberId={memberId} onError={onError} />
           <AgentRunProgress run={run} memberId={memberId} onCancel={active && !stopping ? () => void stopRun() : undefined} onRetry={run.memberId === memberId && !retrying ? () => void retryRun() : undefined} />
-          <header className="chat-agent-card-heading"><strong>Requested by {run.memberName ?? run.memberId}</strong><span className={`ui-badge run-status-${run.status}`}>{run.interruptedByRunId ? `Interrupted by ${interruptedByName ?? run.interruptedByMemberId}` : run.status}</span></header>
+          <header className="chat-agent-card-heading"><strong>发起人 {run.memberName ?? run.memberId}</strong><span className={`ui-badge run-status-${run.status}`}>{run.interruptedByRunId ? `被 ${interruptedByName ?? run.interruptedByMemberId} 打断` : agentRunStatusText(run.status)}</span></header>
           <div className="agent-run-model">模型 <strong>{run.model}</strong></div>
           {splitAgentChanges(run.fileChanges).own.length ? (
             <ul className="chat-agent-files">
@@ -840,8 +840,8 @@ function ChatAgentMessage({
               type="button"
               className="chat-trace-download"
               onClick={() => void downloadAgentTrace(projectId, run.id).catch(onError)}
-              title="Download complete trace"
-              aria-label="Download complete trace"
+              title="下载完整轨迹"
+              aria-label="下载完整轨迹"
             >
               <Download size={13} />
             </button>
@@ -867,31 +867,31 @@ function formatActivity(
   const actor =
     members.find((member) => member.id === event.memberId)?.displayName ??
     stringValue(payload.name) ??
-    "A collaborator";
+    "一位协作者";
 
   switch (event.type) {
     case "room_created":
-      return item(event, "general", `Session opened for ${stringValue(payload.workspaceName) ?? "workspace"}`);
+      return item(event, "general", `打开了会话 ${stringValue(payload.workspaceName) ?? "工作区"}`);
     case "member_joined":
-      return item(event, "join", `${stringValue(payload.name) ?? actor} joined the session`);
+      return item(event, "join", `${stringValue(payload.name) ?? actor} 加入了会话`);
     case "member_rejoined":
       return item(
         event,
         "join",
         numberValue(payload.connectionCount) > 1
-          ? `${stringValue(payload.name) ?? actor} opened another tab`
-          : `${stringValue(payload.name) ?? actor} rejoined the session`
+          ? `${stringValue(payload.name) ?? actor} 打开了另一个标签页`
+          : `${stringValue(payload.name) ?? actor} 重新加入了会话`
       );
     case "member_online":
-      return item(event, "join", `${actor} came online`);
+      return item(event, "join", `${actor} 上线了`);
     case "member_offline":
-      return item(event, "leave", `${actor} left the session`);
+      return item(event, "leave", `${actor} 离开了会话`);
     case "file_opened":
       return null;
     case "chat_message_created":
-      return item(event, "general", `${stringValue(payload.authorName) ?? actor} sent a chat message`);
+      return item(event, "general", `${stringValue(payload.authorName) ?? actor} 发送了一条消息`);
     case "terminal_input":
-      return item(event, "general", `${actor} used the terminal`, { detail: `${numberValue(payload.count)} inputs` });
+      return item(event, "general", `${actor} 在终端中输入`, { detail: `${numberValue(payload.count)} 次输入` });
     case "guard_action":
       return item(event, "general", guardActionText(actor, payload), {
         detail: formatGuardActionDetail(payload)
@@ -934,17 +934,23 @@ function formatActivity(
         detail: "仍需由人审批"
       });
     case "guard_approval":
-      return item(event, "general", `${actor} 的请求${payload.outcome === "timeout" ? "审批超时" : payload.outcome === "withdrawn" ? "已撤回" : payload.approved ? "已批准" : "已拒绝"}`, {
+      return item(event, "general", guardApprovalText(actor, payload), {
         detail: formatGuardApprovalDetail(payload)
       });
+    case "guard_command_finished": {
+      const exitCode = typeof payload.exitCode === "number" ? payload.exitCode : undefined;
+      return item(event, "general", `${actor} 的终端命令${exitCode === 0 ? "已完成" : "执行失败"}`, {
+        detail: [stringValue(payload.command), exitCode !== undefined ? `退出码 ${exitCode}` : undefined].filter(Boolean).join(" · ")
+      });
+    }
     case "terminal_control_granted":
-      return item(event, "general", `${actor} received interactive terminal control`);
+      return item(event, "general", `${actor} 获得了终端交互控制权`);
     case "terminal_control_revoked":
     case "terminal_control_expired":
-      return item(event, "general", `${actor}'s interactive terminal control ended`);
+      return item(event, "general", `${actor} 的终端交互控制权已结束`);
     case "file_changed": {
       const path = stringValue(payload.path);
-      return item(event, "edit", `${actor} edited ${path ?? "a file"}`, {
+      return item(event, "edit", `${actor} 编辑了 ${path ?? "一个文件"}`, {
         detail: formatEditDetail(payload),
         path,
         startedAt: stringValue(payload.startedAt),
@@ -952,29 +958,29 @@ function formatActivity(
       });
     }
     case "session_settings_updated":
-      return item(event, "general", `${actor} updated session settings`);
+      return item(event, "general", `${actor} 更新了会话设置`);
     case "workspace_file_created": {
       const path = stringValue(payload.path);
-      return item(event, "create", `${actor} created ${path ?? "a file"}`);
+      return item(event, "create", `${actor} 新建了 ${path ?? "一个文件"}`);
     }
     case "workspace_directory_created":
-      return item(event, "create", `${actor} created folder ${stringValue(payload.path) ?? ""}`.trim());
+      return item(event, "create", `${actor} 新建了文件夹 ${stringValue(payload.path) ?? ""}`.trim());
     case "workspace_path_renamed": {
       const toPath = stringValue(payload.toPath);
       return item(
         event,
         "rename",
-        `${actor} renamed ${stringValue(payload.fromPath) ?? "a path"} to ${toPath ?? "a new path"}`
+        `${actor} 把 ${stringValue(payload.fromPath) ?? "一个路径"} 重命名为 ${toPath ?? "新路径"}`
       );
     }
     case "workspace_path_deleted":
-      return item(event, "delete", `${actor} deleted ${stringValue(payload.path) ?? "a path"}`);
+      return item(event, "delete", `${actor} 删除了 ${stringValue(payload.path) ?? "一个路径"}`);
     case "agent_task_started": {
       const prompt = stringValue(payload.promptPreview);
       return item(
         event,
         "agent",
-        `${actor} asked OpenCode to work on this project`,
+        `${actor} 给 Agent 派发了任务`,
         { detail: prompt ? `“${prompt}”` : stringValue(payload.sessionTitle) }
       );
     }
@@ -984,19 +990,19 @@ function formatActivity(
       return item(
         event,
         "agent",
-        `${actor}'s Agent task completed`,
+        `${actor} 的 Agent 任务已完成`,
         {
-          detail: `${own.length ? formatAgentFiles(own) : "No files changed"}${othersNote}`,
+          detail: `${own.length ? formatAgentFiles(own) : "没有修改文件"}${othersNote}`,
           path: own[0]?.file ?? others[0]?.file
         }
       );
     }
     case "agent_task_failed":
-      return item(event, "agent", `${actor}'s Agent task failed`, {
+      return item(event, "agent", `${actor} 的 Agent 任务失败`, {
         detail: stringValue(payload.error)
       });
     case "agent_task_cancelled":
-      return item(event, "agent", `${actor}'s Agent task was cancelled`, {
+      return item(event, "agent", `${actor} 的 Agent 任务已取消`, {
         detail: stringValue(payload.reason)
       });
     default:
@@ -1084,15 +1090,34 @@ function formatGuardActionDetail(payload: Record<string, unknown>) {
   return [command, risk ? `风险${guardRiskText(risk)}` : undefined, confidence, reason].filter(Boolean).join(" · ");
 }
 
+// Who asked, through what, and who decided, so the record answers "who did this" without opening the terminal.
+function guardApprovalText(actor: string, payload: Record<string, unknown>) {
+  const handle = stringValue(payload.agentHandle);
+  const what = payload.source === "agent" ? `${actor} 的 Agent${handle ? `（@${handle}）` : ""}请求` : `${actor} 的终端命令`;
+  const approver = stringValue(payload.approverName);
+  if (payload.outcome === "timeout") return `${what}审批超时，没有执行`;
+  if (payload.outcome === "withdrawn") return `${actor} 撤回了${payload.source === "agent" ? " Agent 请求" : "终端命令"}，没有执行`;
+  if (payload.outcome === "cancelled") return `${what}已随任务取消，没有执行`;
+  const self = approver !== undefined && approver === actor;
+  if (payload.approved) return self ? `${actor} 确认执行了自己的${payload.source === "agent" ? " Agent 请求" : "命令"}` : `${approver ?? "负责人"} 批准了${what}`;
+  return self ? `${actor} 取消了自己的${payload.source === "agent" ? " Agent 请求" : "命令"}，没有执行` : `${approver ?? "负责人"} 拒绝了${what}，没有执行`;
+}
+
 function formatGuardApprovalDetail(payload: Record<string, unknown>) {
   const command = stringValue(payload.command) ?? (Array.isArray(payload.paths) ? payload.paths.join(", ") : undefined);
+  const executor = payload.approved
+    ? payload.source === "agent" ? "由 Agent 执行，结果见 Agent 任务卡" : "已在共享终端执行，结束后另记一条结果"
+    : undefined;
   const model = payload.llm;
-  if (!model || typeof model !== "object") return command;
-  const judgment = model as Record<string, unknown>;
-  const risk = stringValue(judgment.risk);
-  const confidence = typeof judgment.confidence === "number" ? `置信度 ${Math.round(judgment.confidence * 100)}%` : undefined;
-  const reason = stringValue(judgment.reason);
-  return [command, risk ? `模型${guardRecommendationText(risk)}（风险${guardRiskText(risk)}）` : undefined, confidence, reason].filter(Boolean).join(" · ");
+  const judgment = model && typeof model === "object" ? model as Record<string, unknown> : undefined;
+  const risk = judgment ? stringValue(judgment.risk) : undefined;
+  const confidence = typeof judgment?.confidence === "number" ? `置信度 ${Math.round(judgment.confidence * 100)}%` : undefined;
+  const reason = judgment ? stringValue(judgment.reason) : undefined;
+  return [command, executor, risk ? `模型${guardRecommendationText(risk)}（风险${guardRiskText(risk)}）` : undefined, confidence, reason].filter(Boolean).join(" · ");
+}
+
+function agentRunStatusText(status: string) {
+  return ({ queued: "排队中", running: "运行中", completed: "已完成", failed: "失败", cancelled: "已取消", interrupted: "已打断" } as Record<string, string>)[status] ?? status;
 }
 
 function numberValue(value: unknown) {
@@ -1125,8 +1150,8 @@ function fileChanges(value: unknown): AgentActivityFile[] {
 function formatAgentFiles(files: AgentActivityFile[]) {
   const additions = files.reduce((total, file) => total + file.additions, 0);
   const deletions = files.reduce((total, file) => total + file.deletions, 0);
-  const summary = `${files.length} ${files.length === 1 ? "file" : "files"} changed, ${additions} lines added and ${deletions} lines removed.`;
-  return files.length === 1 ? `${files[0]?.file}: ${summary}` : summary;
+  const summary = `修改 ${files.length} 个文件 · +${additions} / -${deletions}`;
+  return files.length === 1 ? `${summary} · ${files[0]?.file}` : summary;
 }
 
 function formatEditDetail(payload: Record<string, unknown>) {
@@ -1148,18 +1173,18 @@ function formatEditDetail(payload: Record<string, unknown>) {
     )
     .join(", ");
   const prefix = ranges.length === 1 && ranges[0]?.startLine === ranges[0]?.endLine
-    ? "Line"
-    : "Lines";
+    ? "第"
+    : "第";
   const addedLines = numberValue(payload.addedLines);
   const removedLines = numberValue(payload.removedLines);
   if (addedLines > 0 || removedLines > 0) {
-    return `${prefix} ${label}: ${addedLines} lines added and ${removedLines} lines removed.`;
+    return `${prefix} ${label} 行 · +${addedLines} / -${removedLines}`;
   }
   const changedLines = ranges.reduce(
     (count, range) => count + range.endLine - range.startLine + 1,
     0
   );
-  return `${prefix} ${label}: ${changedLines} ${changedLines === 1 ? "line" : "lines"} changed.`;
+  return `${prefix} ${label} 行 · 改动 ${changedLines} 行`;
 }
 
 const LEVEL_ORDER: GuardScenarioRole["level"][] = ["observer", "student", "collaborator", "trusted", "owner"];

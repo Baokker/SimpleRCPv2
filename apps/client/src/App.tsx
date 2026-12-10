@@ -150,21 +150,21 @@ function ProjectRoute({
   } = useProjectRoute(projectId);
 
   if (loading) {
-    return <main className="route-loading">Loading project</main>;
+    return <main className="route-loading">正在打开项目</main>;
   }
   if (error || !project || (identity && !roomId)) {
     return (
       <main className="route-error" data-testid="route-error">
-        <h1>Unable to open project</h1>
-        <p>{error || "Project not found"}</p>
+        <h1>无法打开项目</h1>
+        <p>{error || "项目不存在"}</p>
         <div>
-          <a href="/" data-testid="route-error-projects">Projects</a>
+          <a href="/" data-testid="route-error-projects">项目列表</a>
           <button
             type="button"
             onClick={retry}
             data-testid="route-error-retry"
           >
-            Retry
+            重试
           </button>
         </div>
       </main>
@@ -403,7 +403,7 @@ function WorkspacePage({
             setLlmJudging(false);
             if (message.approval.decision.approvers !== "self" && (message.approval.noApprover || message.approval.approverIds.includes(joined.member.id))) {
               setUnseenApprovalIds((current) => new Set(current).add(message.approval.id));
-              setGuardNotice({ title: message.approval.noApprover ? "No owner is online" : "Approval required in Team", detail: message.approval.request.command ?? message.approval.request.paths?.join(", ") ?? "A guarded request is waiting", tone: "approval" });
+              setGuardNotice({ title: message.approval.noApprover ? "没有负责人在线" : `${membersRef.current.find((candidate) => candidate.id === message.approval.request.memberId)?.displayName ?? "协作者"} 的${message.approval.request.source === "agent" ? " Agent " : "命令"}请求需要你在团队标签页审批`, detail: message.approval.request.command ?? message.approval.request.paths?.join(", ") ?? "有一条请求在等待审批", tone: "approval" });
             }
           }
           if (message.type === "guard_approval_resolved") {
@@ -427,7 +427,7 @@ function WorkspacePage({
               ...cursors,
               [message.memberId]: {
                 memberId: message.memberId,
-                displayName: collaborator?.displayName ?? "Collaborator",
+                displayName: collaborator?.displayName ?? "协作者",
                 path: message.path,
                 position: message.position,
                 selection: message.selection
@@ -464,7 +464,7 @@ function WorkspacePage({
             }
             if (message.event.type === "guard_llm_judging") {
               setLlmJudging(true);
-              setGuardNotice({ title: "The model is reviewing a guarded request", detail: String(message.event.payload?.command ?? message.event.payload?.paths ?? "Review in progress"), tone: "model" });
+              setGuardNotice({ title: "模型正在判断一条需要审批的请求", detail: String(message.event.payload?.command ?? message.event.payload?.paths ?? "判断中"), tone: "model" });
             }
             if (message.event.type === "guard_llm_result") {
               setLlmJudging(false);
@@ -472,14 +472,14 @@ function WorkspacePage({
               if (model && typeof model === "object") {
                 const judgment = model as Record<string, unknown>;
                 const risk = String(judgment.risk ?? "unknown");
-                const recommendation = risk === "high" ? "reject" : risk === "low" ? "approve" : "manual review";
-                const confidence = typeof judgment.confidence === "number" ? `${Math.round(judgment.confidence * 100)}% confidence` : "confidence unavailable";
-                setGuardNotice({ title: `Model recommendation: ${recommendation}`, detail: `${confidence} · ${String(judgment.reason ?? "No reason provided")}`, tone: "model" });
+                const recommendation = risk === "high" ? "建议拒绝" : risk === "low" ? "建议批准" : "建议人工判断";
+                const confidence = typeof judgment.confidence === "number" ? `置信度 ${Math.round(judgment.confidence * 100)}%` : "置信度未知";
+                setGuardNotice({ title: `模型${recommendation}`, detail: `${confidence} · ${String(judgment.reason ?? "没有给出理由")}`, tone: "model" });
               }
             }
             if (message.event.type === "guard_llm_unavailable") {
               setLlmJudging(false);
-              setGuardNotice({ title: "Model judgment unavailable", detail: String(message.event.payload?.reason ?? "Human approval is still required"), tone: "model" });
+              setGuardNotice({ title: "模型无法判断", detail: "仍需由人审批", tone: "model" });
             }
             if (message.event.type === "guard_action") {
               setLlmJudging(false);
@@ -498,9 +498,9 @@ function WorkspacePage({
                   return next;
                 });
                 const model = llm as Record<string, unknown>;
-                const action = message.event.payload?.action === "deny" ? "rejected" : "approved";
-                const confidence = typeof model.confidence === "number" ? `${Math.round(model.confidence * 100)}% confidence` : "confidence unavailable";
-                setGuardNotice({ title: `The model automatically ${action} a request`, detail: `${confidence} · ${String(model.reason ?? "No reason provided")}`, tone: "model" });
+                const action = message.event.payload?.action === "deny" ? "拒绝" : "批准";
+                const confidence = typeof model.confidence === "number" ? `置信度 ${Math.round(model.confidence * 100)}%` : "置信度未知";
+                setGuardNotice({ title: `模型已自动${action}一条请求`, detail: `${confidence} · ${String(model.reason ?? "没有给出理由")}`, tone: "model" });
               }
             }
           }
@@ -784,14 +784,14 @@ function WorkspacePage({
   function applyWorkspaceChange(change: WorkspaceChange) {
     if (change.type === "rename") {
       remapOpenPath(change.fromPath, change.path);
-      showWorkspaceNotice(`${change.fromPath} was renamed to ${change.path}`);
+      showWorkspaceNotice(`${change.fromPath} 已重命名为 ${change.path}`);
       return;
     }
     if (change.type === "unlink" || change.type === "unlinkDir") {
       closePath(change.path, false);
       pendingSavePathsRef.current.delete(change.path);
       if (pendingSavePathsRef.current.size === 0) setSaveState("Saved");
-      showWorkspaceNotice(`${change.path} was deleted`);
+      showWorkspaceNotice(`${change.path} 已被删除`);
     }
   }
 
@@ -1144,15 +1144,15 @@ function WorkspacePage({
         <div className="workspace-alert" role="alert" data-testid="workspace-error">
           <span>{workspaceError}</span>
           {projectDeleted ? (
-            <a href="/">Projects</a>
+            <a href="/">项目列表</a>
           ) : (
             <button type="button" onClick={() => window.location.reload()}>
-              Retry
+              重试
             </button>
           )}
           <button
             type="button"
-            aria-label="Dismiss error"
+            aria-label="关闭错误提示"
             onClick={clearWorkspaceError}
           >
             ×
@@ -1164,7 +1164,7 @@ function WorkspacePage({
           <span>{workspaceNotice}</span>
           <button
             type="button"
-            aria-label="Dismiss notification"
+            aria-label="关闭通知"
             onClick={clearWorkspaceNotice}
           >
             ×
@@ -1175,7 +1175,7 @@ function WorkspacePage({
         <div className={`guard-notification guard-notification-${guardNotice.tone}`} role="status" data-testid="guard-notification">
           <strong>{guardNotice.title}</strong>
           <span>{guardNotice.detail}</span>
-          <button type="button" aria-label="Dismiss guard notification" onClick={() => setGuardNotice(undefined)}>×</button>
+          <button type="button" aria-label="关闭审批通知" onClick={() => setGuardNotice(undefined)}>×</button>
         </div>
       ) : null}
       <div className="conflict-warning-list">{conflictWarnings.map((warning) => (
@@ -1326,7 +1326,7 @@ function WorkspacePage({
             onLlmModeChange={async (mode) => {
               const settings = await updateGuardLlmMode(projectId, mode);
               setGuardSettings(settings);
-              showWorkspaceNotice("Review mode updated for new project requests");
+              showWorkspaceNotice("审批方式已更新，对之后的新请求生效");
             }}
             onError={showWorkspaceError}
             onControlState={(holderMemberId, expiresAt, mode) => setTerminalControl({ holderMemberId, expiresAt, mode })}
@@ -1334,22 +1334,22 @@ function WorkspacePage({
         </section>
       ) : null}
       <div className="status-bar" data-testid="status-bar">
-        <span data-testid="connection-state">{connectionState}</span>
+        <span data-testid="connection-state">{({ Connecting: "连接中", Connected: "已连接", Reconnecting: "重新连接中", Offline: "已断开" } as Record<string, string>)[connectionState] ?? connectionState}</span>
         {connectionState === "Offline" && !projectDeleted ? (
           <button
             className="connection-retry"
             type="button"
             onClick={() => socketRef.current?.retry()}
           >
-            Reconnect
+            重新连接
           </button>
         ) : null}
-        <span>Room {roomId || "..."}</span>
-        <span>{member?.displayName ?? "Joining"}</span>
+        <span>房间 {roomId || "..."}</span>
+        <span>{member?.displayName ?? "正在加入"}</span>
         <span>{project.name}</span>
         {followingMemberId ? (
           <span>
-            Following {members.find((candidate) => candidate.id === followingMemberId)?.displayName ?? "collaborator"}
+            正在跟随 {members.find((candidate) => candidate.id === followingMemberId)?.displayName ?? "协作者"}
           </span>
         ) : null}
         {terminalEnabled ? (
@@ -1357,8 +1357,8 @@ function WorkspacePage({
             className="status-tool"
             type="button"
             onClick={() => setTerminalVisible((visible) => !visible)}
-            aria-label={`${terminalVisible ? "Hide" : "Show"} terminal`}
-            title={`${terminalVisible ? "Hide" : "Show"} terminal`}
+            aria-label={`${terminalVisible ? "隐藏" : "显示"}终端`}
+            title={`${terminalVisible ? "隐藏" : "显示"}终端`}
             data-testid="toggle-terminal"
           >
             <PanelBottom size={14} />
@@ -1368,8 +1368,8 @@ function WorkspacePage({
           className="status-tool"
           type="button"
           onClick={() => setCollaborationVisible((visible) => !visible)}
-          aria-label={`${collaborationVisible ? "Hide" : "Show"} collaboration`}
-          title={`${collaborationVisible ? "Hide" : "Show"} collaboration`}
+          aria-label={`${collaborationVisible ? "隐藏" : "显示"}协作面板`}
+          title={`${collaborationVisible ? "隐藏" : "显示"}协作面板`}
           data-testid="toggle-collaboration"
         >
           {collaborationVisible ? (
@@ -1389,12 +1389,12 @@ function WorkspacePage({
           {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
         </button>
       </div>
-      <div className="resize-handle resize-handle-workspace" role="separator" aria-orientation="vertical" aria-label="Resize workspace explorer" onPointerDown={(event) => startResize("workspace", event)} />
+      <div className="resize-handle resize-handle-workspace" role="separator" aria-orientation="vertical" aria-label="调整文件区宽度" onPointerDown={(event) => startResize("workspace", event)} />
       {collaborationVisible ? (
-        <div className="resize-handle resize-handle-collaboration" role="separator" aria-orientation="vertical" aria-label="Resize collaboration panel" onPointerDown={(event) => startResize("collaboration", event)} />
+        <div className="resize-handle resize-handle-collaboration" role="separator" aria-orientation="vertical" aria-label="调整协作面板宽度" onPointerDown={(event) => startResize("collaboration", event)} />
       ) : null}
       {terminalVisible && terminalEnabled ? (
-        <div className={`resize-handle resize-handle-terminal${collaborationVisible ? "" : " collaboration-hidden"}`} role="separator" aria-orientation="horizontal" aria-label="Resize terminal panel" onPointerDown={(event) => startResize("terminal", event)} />
+        <div className={`resize-handle resize-handle-terminal${collaborationVisible ? "" : " collaboration-hidden"}`} role="separator" aria-orientation="horizontal" aria-label="调整终端高度" onPointerDown={(event) => startResize("terminal", event)} />
       ) : null}
       {workspaceDialog ? (
         <WorkspaceDialog
