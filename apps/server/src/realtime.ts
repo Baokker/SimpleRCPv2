@@ -18,6 +18,7 @@ import type {
 import type { MemberStore, Identity } from "./auth/identity.js";
 import { can } from "./auth/permissions.js";
 import { interactiveCommandName } from "./sharedTerminal.js";
+import { connectIntentBoard } from "./conflictGuard/intentConnection.js";
 import { canReadAgentRun } from "./agent/agentVisibility.js";
 
 const yWebsocketDocs = (yWebsocketUtils as unknown as { docs: Map<string, unknown> }).docs;
@@ -297,6 +298,13 @@ export function attachRealtimeServer(
     const removeKnowledgeNotification = runtime.onKnowledgeNotification((memberId, message) => {
       for (const socket of projectSockets.get(runtime.project.id) ?? []) if (identities.get(socket)?.memberId === memberId && socket.readyState === socket.OPEN) socket.send(JSON.stringify(message));
     });
+    const removeConflictGuardListener = runtime.onConflictGuardStateChanged((version) => {
+      for (const socket of projectSockets.get(runtime.project.id) ?? []) {
+        if (socket.readyState !== socket.OPEN) continue;
+        try { socket.send(JSON.stringify({ type: "conflict_guard_state_changed", version, state: runtime.conflictGuard ? { mode: runtime.conflictGuard.mode, ...runtime.conflictGuard.state(identities.get(socket)?.memberId) } : undefined })); }
+        catch { console.error("Conflict guard state push failed"); }
+      }
+    });
     runtimeSubscriptions.set(runtime.project.id, [
       removeWorkspaceListener,
       removeFileSavedListener,
@@ -308,7 +316,8 @@ export function attachRealtimeServer(
       removeGuardResolutionListener,
       removeChatListener,
       removeKnowledgeListener,
-      removeKnowledgeNotification
+      removeKnowledgeNotification,
+      removeConflictGuardListener
     ]);
   }
 
@@ -362,13 +371,31 @@ export function attachRealtimeServer(
       void authenticateUpgrade(request, projectId, options?.members).then((identity) => {
         if (!identity) { socket.destroy(); return; }
         ensureRuntimeSubscriptions(runtime);
+        if (documentPart === "conflict-guard-intents") {
+          if (!runtime.rooms.getMember(runtime.room.id, identity.memberId) || !runtime.conflictGuard) { socket.destroy(); return; }
+          documentWss.handleUpgrade(request, socket, head, (webSocket) => {
+            documentProjects.set(webSocket, projectId);
+            webSocket.on("close", () => documentProjects.delete(webSocket));
+            connectIntentBoard(webSocket, runtime.conflictGuard!.arbitration.document);
+          });
+          return;
+        }
         const { roomId } = parseDocumentName(documentName);
         if (!runtime.rooms.getMember(roomId, identity.memberId)) { socket.destroy(); return; }
         void Promise.resolve(runtime.capture?.ready).then(() => runtime.documents.prepareDocument(documentName)).then(() => {
           documentWss.handleUpgrade(request, socket, head, (webSocket) => {
             documentProjects.set(webSocket, projectId);
             runtime.capture?.attribution.bind(webSocket, { projectId, memberId: identity.memberId });
-            webSocket.on("close", () => { documentProjects.delete(webSocket); runtime.capture?.attribution.unbind(webSocket); });
+            runtime.conflictGuard?.registerConnection(webSocket, {
+              projectId,
+              memberId: identity.memberId,
+              connectedAt: Date.now()
+            });
+            webSocket.on("close", () => {
+              documentProjects.delete(webSocket);
+              runtime.capture?.attribution.unbind(webSocket);
+              runtime.conflictGuard?.unregisterConnection(webSocket);
+            });
             setupWSConnection(webSocket, request, { docName: documentName });
           });
         }).catch(() => socket.destroy());
@@ -455,6 +482,15 @@ export function attachRealtimeServer(
           message: bound
         });
         broadcastToProject(projectSockets, projectId, broadcast);
+        if (bound.type === "cursor_change") {
+          runtime.conflictGuard?.cursorChanged({
+            memberId: identity.memberId,
+            path: bound.path,
+            position: bound.position,
+            selection: bound.selection,
+            at: Date.now()
+          });
+        }
       } catch (error) {
         socket.send(
           JSON.stringify({

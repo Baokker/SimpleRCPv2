@@ -28,6 +28,7 @@ import { AgentQuestions } from "./AgentQuestions";
 import { AgentResponse } from "./AgentResponse";
 import { AgentWorkDetails } from "./AgentWorkDetails";
 import { AgentKnowledgeSummary } from "./AgentKnowledgeSummary";
+import { guardCheckLabels, readableGuardText } from "../conflictGuardLabels";
 import type {
   AgentPromptContext,
   AgentRun,
@@ -39,10 +40,14 @@ import type {
   WorkspaceNode
 } from "../types";
 import { formatTime, titleCase } from "../format";
+import { GuardBadge, GuardMetrics, ReadableText } from "./ConflictGuardText";
 
 const ACTIVE_STATUSES = new Set<AgentRun["status"]>(["queued", "running"]);
 
-export interface AgentDraft { prompt: string; contexts: AgentPromptContext[] }
+export interface AgentDraft {
+  prompt: string;
+  contexts: AgentPromptContext[];
+}
 
 export function AgentPanel({
   projectId,
@@ -112,15 +117,18 @@ export function AgentPanel({
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt)),
     [runs, selectedSessionId]
   );
+  const runningRuns = runs.filter((run) => run.status === "running" && run.memberId === member?.id && sessions.some((session) => session.id === run.sessionId));
   const queuedRuns = useMemo(
     () => runs
       .filter((run) => run.status === "queued")
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt)),
     [runs]
   );
+  const activeSessionIds = useMemo(
+    () => new Set(runs.filter((run) => run.status === "running").map((run) => run.sessionId)),
+    [runs]
+  );
   const projectFiles = contextFiles.length ? contextFiles : flattenFiles(workspaceTree);
-  const runningRuns = runs.filter((run) => run.status === "running" && run.memberId === member?.id && sessions.some((session) => session.id === run.sessionId));
-  const activeSessionIds = useMemo(() => new Set(runs.filter((run) => run.status === "running").map((run) => run.sessionId)), [runs]);
   const sessionRunIds = sessionRuns.map((run) => run.id).join(",");
 
   useEffect(() => {
@@ -347,7 +355,20 @@ export function AgentPanel({
       </header>
 
       {runningRuns.filter((run) => run.sessionId === selectedSessionId).map((run) => <div key={run.id}><AgentQuestions projectId={projectId} run={run} memberId={member?.id} onError={onError} /><AgentRunProgress run={run} memberId={member?.id} config={runtime?.activityConfig} onCancel={() => void cancelRun(run)} /></div>)}
-      {runningRuns.length ? <div className="agent-active-runs" data-testid="agent-active-runs"><strong>运行中任务</strong><ul>{runningRuns.map((run) => <li key={run.id}><span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent session"}</span><AgentRunStatus run={run} memberId={member?.id} /></span><time>{formatTime(run.startedAt ?? run.createdAt)}</time></li>)}</ul></div> : null}
+
+      {runningRuns.length > 0 ? (
+        <div className="agent-active-runs" data-testid="agent-active-runs">
+          <strong>运行中任务</strong>
+          <ul>
+            {runningRuns.map((run) => (
+              <li key={run.id}>
+                <span className="agent-active-run-label"><strong>{runMemberName(run, members)}</strong><span>{sessions.find((session) => session.id === run.sessionId)?.title ?? "Agent session"}</span><AgentRunStatus run={run} memberId={member?.id} /></span>
+                <time>{formatTime(run.startedAt ?? run.createdAt)}</time>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="agent-session-tabs" role="tablist" aria-label="Agent sessions">
         {sessions.map((session) => (
@@ -395,7 +416,10 @@ export function AgentPanel({
         </div>
       ) : null}
 
-      <ol className="agent-message-list" ref={transcriptRef} onScroll={(event) => { const list = event.currentTarget; followTranscriptRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80; }} data-testid="agent-message-list">
+      <ol className="agent-message-list" ref={transcriptRef} onScroll={(event) => {
+        const list = event.currentTarget;
+        followTranscriptRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+      }} data-testid="agent-message-list">
         {sessionRuns.length === 0 ? (
           <li className="empty-panel-state">Ask OpenCode to work on this project.</li>
         ) : sessionRuns.map((run) => (
@@ -418,14 +442,14 @@ export function AgentPanel({
             <AgentMessage
               projectId={projectId}
               run={run}
+              activityConfig={runtime?.activityConfig}
+              onRetry={() => void retryRun(run)}
               trace={traces[run.id] ?? []}
               knowledgeCards={knowledgeCards}
               knowledgeUpdateCardIds={knowledgeUpdateRuns[run.id] ?? []}
               onLoadTrace={() => onLoadTrace(run.id)}
               queuedRuns={queuedRuns}
               activeSessionIds={activeSessionIds}
-              activityConfig={runtime?.activityConfig}
-              onRetry={() => void retryRun(run)}
               canCancel={Boolean(member)}
               onCancel={() => void cancelRun(run)}
               onOpenFile={onOpenFile}
@@ -483,7 +507,10 @@ export function AgentPanel({
         ) : null}
         <textarea
           value={prompt}
-          onChange={(event) => { const value = event.target.value; setDrafts((current) => ({ ...current, [draftKey]: { prompt: value, contexts: current[draftKey]?.contexts ?? [] } })); }}
+          onChange={(event) => {
+            const value = event.target.value;
+            setDrafts((current) => ({ ...current, [draftKey]: { prompt: value, contexts: current[draftKey]?.contexts ?? [] } }));
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
               event.preventDefault();
@@ -575,7 +602,6 @@ function AgentMessage({
   activityConfig?: AgentRuntimeStatus["activityConfig"];
   onRetry(): void;
 }) {
-
   return (
     <article className="agent-assistant-message" data-testid="agent-selected-run">
       <header>
@@ -611,6 +637,15 @@ function AgentMessage({
           </ul>
         </div>
       ) : null)}
+      {run.conflictGuard ? <section className="agent-guard-result" data-testid="agent-guard-result">
+        <h4>冲突检查</h4>
+        <GuardMetrics items={[
+          { id: "rejected-edits", label: "修改被拒绝", value: `${run.conflictGuard.rejectedEdits} 次` },
+          { id: "approval-wait", label: "审批等待", value: `${Math.round(run.conflictGuard.approvalWaitMs ?? 0)} ms` }
+        ]} />
+        {run.conflictGuard.lastRejection ? <div className="agent-guard-explanation"><span className="conflict-field-label">最近一次拒绝</span><ReadableText text={readableGuardText(run.conflictGuard.lastRejection)} testId="agent-last-rejection" /></div> : null}
+        {run.conflictGuard.t3 ? <div className="agent-guard-check"><span className="conflict-field-label">{guardCheckLabels.T3}</span><GuardBadge tone={run.conflictGuard.t3 === "passed" ? "success" : "warning"}>{({ passed: "检查通过", warned: "请检查关联修改", reverted: "已撤回修改", "partially-reverted": "部分修改已撤回，其余需要人工处理" })[run.conflictGuard.t3]}</GuardBadge></div> : null}
+      </section> : null}
     </article>
   );
 }

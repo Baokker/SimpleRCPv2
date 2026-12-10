@@ -12,6 +12,7 @@ const knowledgeMode = process.env.KNOWLEDGE ?? "off";
 const fakeAgentRuntime = process.env.SIMPLERCP_FAKE_AGENT_RUNTIME ?? "true";
 const maxConcurrentRuns = process.env.SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS ?? "3";
 const importRoot = fileURLToPath(new URL("../demo/", import.meta.url));
+const existingServer = process.env.SIMPLERCP_E2E_USE_RUNNING_SERVER === "true";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -24,7 +25,7 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${clientPort}`,
     trace: "retain-on-failure"
   },
-  webServer: [
+  webServer: existingServer ? undefined : [
     {
       command: `node e2e/prepareWorkspace.mjs && PORT=${serverPort} KNOWLEDGE=${knowledgeMode} SIMPLERCP_DATA_DIR='${dataDir}' SIMPLERCP_IMPORT_ROOTS='${importRoot}' SIMPLERCP_OPENCODE_PORT=${openCodePort} SIMPLERCP_SHELL=/bin/sh SIMPLERCP_TERMINAL_ENABLED=${terminalEnabled} SIMPLERCP_FAKE_AGENT_RUNTIME=${fakeAgentRuntime} SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS='${maxConcurrentRuns}' pnpm --filter @simplercp/server dev:once`,
       url: `http://127.0.0.1:${serverPort}/api/health`,

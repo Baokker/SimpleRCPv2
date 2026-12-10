@@ -15,6 +15,7 @@ import {
   Plus,
   Pencil,
   Settings2,
+  ShieldAlert,
   Trash2,
   Users
 } from "lucide-react";
@@ -22,7 +23,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AgentPanel, type AgentDraft } from "./AgentPanel";
 import { AgentKnowledgeSummary } from "./AgentKnowledgeSummary";
 import { KnowledgePanel } from "./KnowledgePanel";
-import { downloadAgentTrace, captureKnowledgeFromChat, retryAgentRun, undoGuardSnapshot } from "../api";
+import { downloadAgentTrace, captureKnowledgeFromChat, retryAgentRun, undoGuardSnapshot, sendConflictPairChat } from "../api";
+import { ConflictGuardPanel } from "./ConflictGuardPanel";
+import { conflictActionCount } from "../conflictGuardPresentation";
+import type { ConflictGuardState } from "../conflictGuardTypes";
 import { AgentRunProgress } from "./AgentRunProgress";
 import { AgentQuestions } from "./AgentQuestions";
 import { AgentResponse } from "./AgentResponse";
@@ -45,7 +49,7 @@ import { formatTime } from "../format";
 import { setTerminalControl, updateMyRole, updateMemberRole, replyGuardApproval, withdrawGuardApproval, type GuardScenarioRole } from "../api";
 import type { GuardApproval } from "../types";
 
-type CollaborationTab = "chat" | "agent" | "team" | "project" | "knowledge";
+type CollaborationTab = "chat" | "agent" | "team" | "project" | "knowledge" | "conflict";
 type ActivityKind =
   | "join"
   | "leave"
@@ -90,6 +94,8 @@ export function CollaborationPanel({
   onFollowMember,
   onOpenFile,
   onOpenKnowledgeAnchor,
+  onOpenSymbol,
+  conflictState,
   onError,
   guardApprovals = [],
   scenarioRoles = [],
@@ -139,6 +145,8 @@ export function CollaborationPanel({
   onFollowMember(memberId: string): void;
   onOpenFile(path: string): void;
   onOpenKnowledgeAnchor(path: string, range?: { startLine: number; startColumn: number; endLine: number; endColumn: number }): void;
+  onOpenSymbol(file: string, line: number): void;
+  conflictState?: ConflictGuardState;
   onError(error: unknown): void;
   guardApprovals?: GuardApproval[];
   scenarioRoles?: GuardScenarioRole[];
@@ -254,6 +262,7 @@ export function CollaborationPanel({
     ? []
     : mentionCandidates.filter((candidate) => candidate.handle.startsWith(mentionQuery));
   const runsById = useMemo(() => new Map(agentRuns.map((run) => [run.id, run])), [agentRuns]);
+  const conflictCount = conflictState ? conflictActionCount(conflictState, member?.id) : 0;
 
   useLayoutEffect(() => {
     const transcript = chatTranscriptRef.current;
@@ -327,6 +336,7 @@ export function CollaborationPanel({
           Team
           {unreadApprovalCount > 0 ? <span className="collab-tab-badge" aria-label={`${unreadApprovalCount} pending approvals`}>{unreadApprovalCount > 99 ? "99+" : unreadApprovalCount}</span> : null}
         </button>
+        {conflictState ? <button className={activeTab === "conflict" ? "active" : ""} onClick={() => setActiveTab("conflict")} data-testid="collab-tab-conflict"><ShieldAlert size={14} aria-hidden="true" />冲突预防{conflictCount > 0 ? <span className="collab-tab-count" data-testid="conflict-tab-count" aria-label={`${conflictCount} 个待处理冲突`}>{conflictCount}</span> : null}</button> : null}
       </nav>
       {activeTab !== "team" && visibleApprovals.length > 0 ? (
         // Approvals expire after a timeout, so they stay visible while another tab is open.
@@ -360,6 +370,7 @@ export function CollaborationPanel({
             onClearPinSelection={onClearKnowledgePinSelection}
           />
         ) : null}
+        {activeTab === "conflict" && conflictState ? <ConflictGuardPanel key={`${projectId}:${member?.id}`} state={conflictState} projectId={projectId} members={members} memberId={member?.id} onOpenSymbol={onOpenSymbol} onError={onError} onChat={(text, pairId) => { void sendConflictPairChat(projectId, pairId, text).catch(onError); setActiveTab("chat"); }} /> : null}
         {activeTab === "chat" ? (
           <section className="collab-section chat-section">
             {knowledgeEnabled ? <div className="chat-knowledge-toolbar workspace-dialog-actions">

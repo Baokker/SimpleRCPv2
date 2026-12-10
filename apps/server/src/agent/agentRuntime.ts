@@ -33,6 +33,7 @@ export interface AgentRuntime {
   }): Promise<AgentFileChange[]>;
   replyPermission(input: {
     workspacePath: string;
+    sessionId?: string;
     requestId: string;
     reply: "once" | "reject";
     message?: string;
@@ -44,6 +45,7 @@ export interface AgentRuntime {
   }): Promise<void>;
   replyQuestion?(input: { workspacePath: string; requestId: string; answers: string[][]; signal?: AbortSignal }): Promise<void>;
   rejectQuestion?(input: { workspacePath: string; requestId: string; signal?: AbortSignal }): Promise<void>;
+  getToolInput?(input: { workspacePath: string; sessionId: string; messageId: string; callId: string }): Promise<{ tool: string; input: Record<string, unknown> } | undefined>;
   subscribe(
     input: { workspacePath: string; sessionId: string },
     listener: (event: AgentRuntimeEvent) => void | Promise<void>,
@@ -51,5 +53,6 @@ export interface AgentRuntime {
   ): Promise<() => Promise<void>>;
   dispose(): Promise<void>;
   acquireRun?(): () => void;
+  setActiveRunCount?(count: number): void;
   getCurrentModel?(): string;
 }

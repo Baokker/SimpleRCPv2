@@ -1,0 +1,338 @@
+{
+  "authenticationFailure": true,
+  "strategy": "G2",
+  "state": {
+    "mode": "full",
+    "version": 17,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 7,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 5,
+        "durationMs": 5.543749999998909,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "6401cca1-7ac4-4234-ae3f-4aa17822cd54"
+        },
+        "status": "editing",
+        "files": [
+          {
+            "file": "src/pricing.ts",
+            "ranges": [
+              {
+                "start": 149,
+                "end": 165
+              }
+            ],
+            "firstTouchedAt": 1791444483169,
+            "lastTouchedAt": 1791444486548
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "2805d262-59f2-4899-9791-4c69f502a682"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/checkout.ts",
+            "ranges": [
+              {
+                "start": 135,
+                "end": 164
+              }
+            ],
+            "firstTouchedAt": 1791444483193,
+            "lastTouchedAt": 1791444483193
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "6401cca1-7ac4-4234-ae3f-4aa17822cd54"
+        },
+        "symbols": [
+          {
+            "key": "src/pricing.ts#applyDiscount",
+            "file": "src/pricing.ts",
+            "name": "applyDiscount",
+            "kind": "function",
+            "exported": true,
+            "status": "modified",
+            "startLine": 3,
+            "endLine": 5,
+            "editedLineRanges": [
+              {
+                "start": 4,
+                "end": 4
+              }
+            ],
+            "lastTouchedAt": 1791444483169
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "2805d262-59f2-4899-9791-4c69f502a682"
+        },
+        "symbols": [
+          {
+            "key": "src/checkout.ts#checkout",
+            "file": "src/checkout.ts",
+            "name": "checkout",
+            "kind": "function",
+            "exported": true,
+            "status": "modified",
+            "startLine": 4,
+            "endLine": 6,
+            "editedLineRanges": [
+              {
+                "start": 5,
+                "end": 5
+              }
+            ],
+            "lastTouchedAt": 1791444483193
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "df88a1b40136039854c442f9d2af39a4f8f2bb1f6114d7356e9982120eff2102",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "2805d262-59f2-4899-9791-4c69f502a682"
+          },
+          "symbol": "src/checkout.ts#checkout",
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "6401cca1-7ac4-4234-ae3f-4aa17822cd54"
+          },
+          "symbol": "src/pricing.ts#applyDiscount",
+          "status": "modified"
+        },
+        "distance": 2,
+        "path": {
+          "from": "src/checkout.ts#checkout",
+          "to": "src/pricing.ts#applyDiscount",
+          "hops": [
+            {
+              "from": "src/checkout.ts#checkout",
+              "to": "src/cart.ts#Cart.total",
+              "kind": "call",
+              "direction": "forward"
+            },
+            {
+              "from": "src/cart.ts#Cart.total",
+              "to": "src/pricing.ts#applyDiscount",
+              "kind": "call",
+              "direction": "forward"
+            }
+          ],
+          "typeOnly": false
+        },
+        "firstSeenAt": 1791444483257,
+        "updatedAt": 1791444483257,
+        "revisionKey": "5031729ae753f1bfcf3b9d6c3af8c6fff51ce9541bd13031a947f32661bdc7fd"
+      }
+    ],
+    "pairDecisions": [
+      {
+        "pair": {
+          "id": "df88a1b40136039854c442f9d2af39a4f8f2bb1f6114d7356e9982120eff2102",
+          "left": {
+            "actor": {
+              "kind": "human",
+              "memberId": "2805d262-59f2-4899-9791-4c69f502a682"
+            },
+            "symbol": "src/checkout.ts#checkout",
+            "status": "modified"
+          },
+          "right": {
+            "actor": {
+              "kind": "human",
+              "memberId": "6401cca1-7ac4-4234-ae3f-4aa17822cd54"
+            },
+            "symbol": "src/pricing.ts#applyDiscount",
+            "status": "modified"
+          },
+          "distance": 2,
+          "path": {
+            "from": "src/checkout.ts#checkout",
+            "to": "src/pricing.ts#applyDiscount",
+            "hops": [
+              {
+                "from": "src/checkout.ts#checkout",
+                "to": "src/cart.ts#Cart.total",
+                "kind": "call",
+                "direction": "forward"
+              },
+              {
+                "from": "src/cart.ts#Cart.total",
+                "to": "src/pricing.ts#applyDiscount",
+                "kind": "call",
+                "direction": "forward"
+              }
+            ],
+            "typeOnly": false
+          },
+          "firstSeenAt": 1791444483257,
+          "updatedAt": 1791444483257,
+          "revisionKey": "5031729ae753f1bfcf3b9d6c3af8c6fff51ce9541bd13031a947f32661bdc7fd"
+        },
+        "status": "judged",
+        "revision": 0,
+        "leftConfirmed": false,
+        "rightConfirmed": false,
+        "totalLockMs": 0,
+        "updatedAt": 1791444485751,
+        "revisionKey": "5031729ae753f1bfcf3b9d6c3af8c6fff51ce9541bd13031a947f32661bdc7fd",
+        "verdict": {
+          "zone": "grey",
+          "decision": "warn",
+          "ruleId": "model-unavailable",
+          "summary": "研判失败，已降级为警告。",
+          "evidence": [
+            {
+              "file": "src/checkout.ts",
+              "symbol": "src/checkout.ts#checkout",
+              "detail": "对外接口未发生变化"
+            },
+            {
+              "file": "src/pricing.ts",
+              "symbol": "src/pricing.ts#applyDiscount",
+              "detail": "对外接口未发生变化"
+            }
+          ],
+          "contractChanged": {
+            "left": false,
+            "right": false
+          },
+          "typecheck": {
+            "ran": true,
+            "durationMs": 302.4938750000001,
+            "mergeOnlyDiagnostics": []
+          },
+          "adjudication": {
+            "strategy": "G2",
+            "source": "fallback",
+            "adapter": "jev",
+            "model": "jev-1.13.0",
+            "latencyMs": 678,
+            "status": "degraded",
+            "escalated": false,
+            "userExplanation": "研判失败，已降级为警告。",
+            "suggestedAction": "请双方检查 src/checkout.ts#checkout 与 src/pricing.ts#applyDiscount 的共同使用方式。",
+            "inputHash": "c716364b90aacc6584b4b93ae527cbd9ecbf55964717c7ee6af5f0e5ed771ce1",
+            "promptVersion": "pair-v1"
+          }
+        },
+        "analysisStartedAt": 1791444485034,
+        "analysisVisible": false,
+        "conflict": {
+          "pairId": "df88a1b40136039854c442f9d2af39a4f8f2bb1f6114d7356e9982120eff2102",
+          "revision": 0,
+          "self": {
+            "kind": "human",
+            "memberId": "6401cca1-7ac4-4234-ae3f-4aa17822cd54"
+          },
+          "other": {
+            "kind": "human",
+            "memberId": "2805d262-59f2-4899-9791-4c69f502a682"
+          },
+          "otherDisplayName": "Bob（人）",
+          "symbols": {
+            "self": "src/pricing.ts#applyDiscount",
+            "other": "src/checkout.ts#checkout"
+          },
+          "beforeSignature": "export function checkout(cart: Cart): string",
+          "afterSignature": "export function checkout(cart: Cart): string",
+          "ruleId": "model-unavailable",
+          "zone": "grey",
+          "decision": "warn",
+          "summaryZh": "研判失败，已降级为警告。",
+          "explanationZh": "研判失败，已降级为警告。",
+          "suggestionZh": "请双方检查 src/checkout.ts#checkout 与 src/pricing.ts#applyDiscount 的共同使用方式。"
+        }
+      }
+    ],
+    "agentNotices": [],
+    "intents": [],
+    "ownerCards": [],
+    "arbitration": {
+      "mode": "owner",
+      "members": [],
+      "automaticRetries": 0,
+      "outcomes": {
+        "accepted": 0,
+        "yielded": 0,
+        "timeout": 0,
+        "closed": 0
+      },
+      "suspendedMs": 0
+    },
+    "frozenFiles": [],
+    "analyzingFiles": [],
+    "adjudication": {
+      "calls": 1,
+      "cacheHits": 0,
+      "judgements": 1,
+      "escalations": 0,
+      "escalationRatio": 0,
+      "p50Ms": 681,
+      "p95Ms": 681,
+      "failures": 1,
+      "infrastructureFailures": 0,
+      "costUsd": 0
+    },
+    "blockedPersists": [
+      {
+        "file": "src/pricing.ts",
+        "reason": "pending-judgement"
+      }
+    ],
+    "persistConflicts": 0,
+    "persistBlockedCount": 3,
+    "uiActionCount": 0,
+    "intervention": {
+      "decisions": 1,
+      "localDecisionRatio": 0,
+      "white": 0,
+      "black": 0,
+      "grey": 1,
+      "frozenDurationMs": 0,
+      "persistBlockedCount": 3,
+      "uiActionCount": 0
+    },
+    "t0Warnings": [],
+    "statistics": {
+      "total": 2,
+      "related": 2,
+      "unrelated": 0,
+      "unrelatedRatio": 0,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "editable": true
+}

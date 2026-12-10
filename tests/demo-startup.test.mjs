@@ -17,6 +17,8 @@ test("demo command starts SimpleRCPv2 with the bundled workspace", async (t) => 
     detached: process.platform !== "win32",
     env: {
       ...process.env,
+      SIMPLERCP_LOAD_ENV: "false",
+      SIMPLERCP_FAKE_AGENT_RUNTIME: "true",
       PORT: "4200",
       SIMPLERCP_DATA_DIR: dataDir,
       SIMPLERCP_PUBLIC_URL: clientOrigin,

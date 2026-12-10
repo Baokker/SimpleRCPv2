@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import fs from "node:fs/promises";
+import { statSync } from "node:fs";
 import path from "node:path";
 import type { AgentSettingsResponse } from "@simplercp/shared";
 import { createOpencodeClient } from "@opencode-ai/sdk/v2";
@@ -17,11 +17,12 @@ import {
 const execFileAsync = promisify(execFile);
 
 interface OpenCodeRuntimeOptions {
+  provider?: "minimax" | "deepseek";
   port: number;
-  provider?: "deepseek" | "minimax";
   apiKey?: string;
   baseUrl: string;
   guardMode?: "full" | "human-only" | "native" | "off";
+  editPermission?: "allow" | "ask";
   getSettings(): AgentSettingsResponse;
   mcp?: { url: string | (() => string); token: string };
   activityConfig?: { waitingMs: number; stalledMs: number };
@@ -65,7 +66,8 @@ export function createOpenCodeRuntime(
       baseUrl: options.baseUrl,
       model,
       guardMode: options.guardMode ?? "full",
-      mcp: options.mcp
+      mcp: options.mcp,
+      editPermission: options.editPermission
     });
   }
 
@@ -141,6 +143,15 @@ export function createOpenCodeRuntime(
       const client = await getClient(workspacePath);
       const response = await client.path.get({ directory: workspacePath }, { throwOnError: true });
       return response.data.worktree;
+    },
+    setActiveRunCount(count: number) {
+      lifecycle.assertAvailable();
+      lifecycle.cancelIdle();
+      activeRunCount = count;
+      if (activeRunCount === 0 && options.getSettings().model !== processModel) {
+        void ensureCurrentProcess().catch((error) => console.error("Agent runtime model switch failed", error));
+      }
+      lifecycle.scheduleIdle();
     },
     async prepareWorkspace(workspacePath: string) {
       return ensureWorkspaceRepository(workspacePath);
@@ -285,6 +296,12 @@ export function createOpenCodeRuntime(
         { throwOnError: true, signal: input.signal ?? AbortSignal.timeout(10_000) }
       );
     },
+    async getToolInput(input) {
+      const client = await getClient(input.workspacePath);
+      const response = await client.session.message({ sessionID: input.sessionId, messageID: input.messageId }, { throwOnError: true });
+      const part = response.data?.parts.find((part) => part.type === "tool" && part.callID === input.callId);
+      return part?.type === "tool" && "input" in part.state ? { tool: part.tool, input: part.state.input } : undefined;
+    },
     async replyQuestion(input) {
       const client = await getClient(input.workspacePath);
       await client.question.reply({ directory: input.workspacePath, requestID: input.requestId, answers: input.answers }, { throwOnError: true, signal: input.signal ?? AbortSignal.timeout(10_000) });
@@ -348,7 +365,8 @@ export function createOpenCodeRuntime(
   runtime.createSession = lifecycle.trackRequest(runtime.createSession);
   runtime.run = lifecycle.trackRequest(runtime.run);
   runtime.getDiff = lifecycle.trackRequest(runtime.getDiff);
-  runtime.replyPermission = lifecycle.trackRequest(runtime.replyPermission);
+  runtime.getToolInput = lifecycle.trackRequest(runtime.getToolInput!);
+  runtime.replyPermission = lifecycle.trackRequest(runtime.replyPermission!);
   runtime.cancel = lifecycle.trackRequest(runtime.cancel);
   runtime.replyQuestion = lifecycle.trackRequest(runtime.replyQuestion!);
   runtime.rejectQuestion = lifecycle.trackRequest(runtime.rejectQuestion!);
@@ -358,12 +376,7 @@ export function createOpenCodeRuntime(
 
 export async function ensureWorkspaceRepository(workspacePath: string) {
   const gitPath = path.join(workspacePath, ".git");
-  const repositoryExists = await fs.stat(gitPath)
-    .then(() => true)
-    .catch((error: unknown) => {
-      if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
-      throw error;
-    });
+  const repositoryExists = statSync(gitPath, { throwIfNoEntry: false });
   if (repositoryExists) return false;
   await execFileAsync("git", ["init", "--quiet", workspacePath]);
   return true;

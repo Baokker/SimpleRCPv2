@@ -1,5 +1,5 @@
 import Editor, { loader } from "@monaco-editor/react";
-import { LoaderCircle, X } from "lucide-react";
+import { ChevronDown, LoaderCircle, ShieldAlert, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as monacoRuntime from "monaco-editor";
 import type * as Monaco from "monaco-editor";
@@ -10,6 +10,7 @@ import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { summarizeTextChange } from "../editActivity";
 import { knowledgeScopes, knowledgeStatuses, knowledgeTypes } from "../knowledgePresentation";
+import { historyEditRanges } from "../monacoHistory";
 import type {
   CursorPosition,
   EditorSelection,
@@ -21,7 +22,9 @@ import type {
 import type { ThemeMode } from "../theme";
 
 self.MonacoEnvironment = {
-  getWorker(_moduleId, label) { return label === "typescript" || label === "javascript" ? new TypeScriptWorker() : new EditorWorker(); }
+  getWorker(_moduleId, label) {
+    return label === "typescript" || label === "javascript" ? new TypeScriptWorker() : new EditorWorker();
+  }
 };
 loader.config({ monaco: monacoRuntime });
 
@@ -57,7 +60,10 @@ export function EditorArea({
   knowledgeEnabled,
   knowledgeResolutions,
   knowledgeCards,
-  navigationTarget
+  navigationTarget,
+  frozenRegions,
+  analyzingRegions,
+  conflictCards
 }: {
   openFiles: OpenFile[];
   activePath?: string;
@@ -82,6 +88,9 @@ export function EditorArea({
   knowledgeEnabled: boolean;
   knowledgeResolutions: KnowledgeAnchorResolution[];
   knowledgeCards: KnowledgeCard[];
+  frozenRegions?: Array<{ file: string; regions: Array<{ pairId: string; actor: { kind: string; memberId?: string }; startLine: number; endLine: number; summary: string }> }>;
+  conflictCards?: Array<{ pairId: string; summary: string; files: string[] }>;
+  analyzingRegions?: Array<{ file: string; regions: Array<{ pairId: string; startLine: number; endLine: number; summary: string }> }>;
 }) {
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
   const monacoRef = useRef<typeof Monaco | null>(null);
@@ -197,6 +206,8 @@ export function EditorArea({
             theme={theme}
             onLocalEdit={onLocalEdit}
             onPinKnowledge={onPinKnowledge}
+            frozenRegions={frozenRegions?.find((entry) => entry.file === activeFile.path)?.regions}
+            analyzingRegions={analyzingRegions?.find((entry) => entry.file === activeFile.path)?.regions}
             onReady={() => setEditorVersion((version) => version + 1)}
             onMount={(editor, monaco) => {
               editorRef.current = editor;
@@ -211,7 +222,12 @@ export function EditorArea({
                 onCursorChange(
                   activeFile.path,
                   event.selection.getPosition(),
-                  { startLineNumber: event.selection.startLineNumber, startColumn: event.selection.startColumn, endLineNumber: event.selection.endLineNumber, endColumn: event.selection.endColumn }
+                  {
+                    startLineNumber: event.selection.startLineNumber,
+                    startColumn: event.selection.startColumn,
+                    endLineNumber: event.selection.endLineNumber,
+                    endColumn: event.selection.endColumn
+                  }
                 );
               });
               if (knowledgeEnabled) {
@@ -259,6 +275,7 @@ export function EditorArea({
                 editor.onDidDispose(() => { for (const action of knowledgeActions) action.dispose(); });
               }
             }}
+            conflictCards={conflictCards?.filter((card) => card.files.includes(activeFile.path))}
           />
         ) : (
           <div className="empty-state">Open a file to start collaborating.</div>
@@ -283,7 +300,10 @@ function CollaborativeEditor({
   onLocalEdit,
   onPinKnowledge,
   onMount,
-  onReady
+  onReady,
+  frozenRegions,
+  analyzingRegions,
+  conflictCards
 }: {
   file: OpenFile;
   projectId: string;
@@ -299,11 +319,18 @@ function CollaborativeEditor({
     editor: Monaco.editor.IStandaloneCodeEditor,
     monaco: typeof Monaco
   ): void;
+  frozenRegions?: Array<{ pairId: string; actor: { kind: string; memberId?: string }; startLine: number; endLine: number; summary: string }>;
+  conflictCards?: Array<{ pairId: string; summary: string; files: string[] }>;
+  analyzingRegions?: Array<{ pairId: string; startLine: number; endLine: number; summary: string }>;
 }) {
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<
     "connecting" | "reconnecting" | "ready"
   >("connecting");
+  const frozenRegionsRef = useRef<Array<{ pairId: string; actor: { kind: string; memberId?: string }; startLine: number; endLine: number; summary: string }>>([]);
+  const frozenDecorationIdsRef = useRef<string[]>([]);
+  const analysisDecorationIdsRef = useRef<string[]>([]);
+  frozenRegionsRef.current = frozenRegions ?? [];
   const collaborationRef = useRef<{
     binding?: MonacoBinding;
     document: Y.Doc;
@@ -314,6 +341,21 @@ function CollaborativeEditor({
 
   useEffect(() => () => destroyCollaboration(), []);
 
+  useEffect(() => {
+    const editor = editorRef.current;
+    const monaco = window.__simplercpMonaco;
+    if (!editor || !monaco) return;
+    frozenDecorationIdsRef.current = editor.deltaDecorations(frozenDecorationIdsRef.current, frozenRegionsRef.current.map((region) => ({ range: new monaco.Range(region.startLine, 1, region.endLine, 1), options: { isWholeLine: true, className: "conflict-frozen-range", hoverMessage: { value: `已冻结：${region.summary}` } } })));
+    return () => { editor.deltaDecorations(frozenDecorationIdsRef.current, []); frozenDecorationIdsRef.current = []; };
+  }, [frozenRegions]);
+
+  useEffect(() => {
+    const editor = editorRef.current; const monaco = window.__simplercpMonaco;
+    if (!editor || !monaco) return;
+    analysisDecorationIdsRef.current = editor.deltaDecorations(analysisDecorationIdsRef.current, (analyzingRegions ?? []).map((region) => ({ range: new monaco.Range(region.startLine, 1, region.endLine, 1), options: { isWholeLine: true, className: "conflict-analyzing-range", hoverMessage: { value: region.summary } } })));
+    return () => { editor.deltaDecorations(analysisDecorationIdsRef.current, []); analysisDecorationIdsRef.current = []; };
+  }, [analyzingRegions]);
+
   function destroyCollaboration() {
     const collaboration = collaborationRef.current;
     if (!collaboration) return;
@@ -322,7 +364,9 @@ function CollaborativeEditor({
     collaboration.provider.destroy();
     collaboration.document.destroy();
     collaborationRef.current = undefined;
-    if (window.__simplercpEditors?.[file.path] === editorRef.current) delete window.__simplercpEditors[file.path];
+    if (window.__simplercpEditors?.[file.path] === editorRef.current) {
+      delete window.__simplercpEditors[file.path];
+    }
     if (window.__simplercpYjsSynced) {
       delete window.__simplercpYjsSynced[file.path];
     }
@@ -334,6 +378,7 @@ function CollaborativeEditor({
       data-collaboration-status={connectionStatus}
       aria-busy={connectionStatus === "connecting"}
     >
+      {conflictCards && conflictCards.length > 0 ? <details className="editor-conflict-banner" data-testid="editor-conflict-banner"><summary><ShieldAlert size={14} aria-hidden="true" /><span>当前有 {conflictCards.length} 个冲突</span><small>在“冲突预防”页签处理</small><ChevronDown className="editor-conflict-chevron" size={14} aria-hidden="true" /></summary><ul>{conflictCards.map((card) => <li key={card.pairId}>{card.summary}</li>)}</ul><p>相关区域的冻结提示可通过悬停查看。</p></details> : null}
       <Editor
         path={file.path}
         defaultValue={file.content}
@@ -352,6 +397,69 @@ function CollaborativeEditor({
         onMount={(editor, monaco) => {
           editorRef.current = editor;
           onMount(editor, monaco);
+          const model = editor.getModel();
+          const showFrozenNotice = () => window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: "该区域已冻结" }));
+          const intersectsFrozenRegion = (range: Monaco.IRange) => {
+            if (!model) return false;
+            const validRange = model.validateRange(range);
+            const from = model.getOffsetAt({ lineNumber: validRange.startLineNumber, column: validRange.startColumn });
+            const to = model.getOffsetAt({ lineNumber: validRange.endLineNumber, column: validRange.endColumn });
+            const decoratedRegions = frozenDecorationIdsRef.current.flatMap((id) => { const range = model.getDecorationRange(id); return range ? [{ startLine: range.startLineNumber, endLine: range.endLineNumber }] : []; });
+            const regions = decoratedRegions.length > 0 ? decoratedRegions : frozenRegionsRef.current;
+            return regions.some((region) => {
+              const startLine = Math.min(region.startLine, model.getLineCount());
+              const endLine = Math.min(region.endLine, model.getLineCount());
+              const start = model.getOffsetAt({ lineNumber: startLine, column: 1 });
+              const end = model.getOffsetAt({ lineNumber: endLine, column: model.getLineMaxColumn(endLine) }) + (endLine < model.getLineCount() ? model.getEOL().length : 0);
+              return from === to ? from >= start && from <= end : from < end && to > start;
+            });
+          };
+          const pushEditOperations = model?.pushEditOperations;
+          const guardedEdit: Monaco.editor.ITextModel["pushEditOperations"] = (beforeCursorState, editOperations, cursorStateComputer) => {
+            if (editOperations.some((operation) => intersectsFrozenRegion(operation.range))) {
+              showFrozenNotice();
+              return beforeCursorState;
+            }
+            return pushEditOperations!.call(model!, beforeCursorState, editOperations, cursorStateComputer);
+          };
+          if (model) model.pushEditOperations = guardedEdit;
+          const guardHistory = (action: "undo" | "redo", operation: () => void): (() => void) => () => {
+            if (frozenRegionsRef.current.length > 0 && model) {
+              try {
+                if (historyEditRanges(model, action).some(intersectsFrozenRegion)) { showFrozenNotice(); return; }
+              } catch (error) {
+                console.error("Conflict guard could not read Monaco edit history", error);
+                window.dispatchEvent(new CustomEvent("simplercp-conflict-guard-notice", { detail: "无法读取编辑历史，该操作暂不可用" }));
+                return;
+              }
+            }
+            operation();
+          };
+          const historyModel = model as Monaco.editor.ITextModel & { undo(): void; redo(): void };
+          const originalUndo = historyModel.undo.bind(historyModel);
+          const originalRedo = historyModel.redo.bind(historyModel);
+          const guardedUndo = model ? guardHistory("undo", originalUndo) : undefined;
+          const guardedRedo = model ? guardHistory("redo", originalRedo) : undefined;
+          historyModel.undo = () => guardHistory("undo", originalUndo)();
+          historyModel.redo = () => guardHistory("redo", originalRedo)();
+          const undoCommand = editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyZ, () => guardedUndo?.());
+          const redoCommand = editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyY, () => guardedRedo?.());
+          const trigger = editor.trigger.bind(editor);
+          editor.trigger = ((source: string, handlerId: string, payload: unknown) => {
+            if ((handlerId === "undo" || handlerId === "redo") && model) {
+              (handlerId === "undo" ? guardedUndo : guardedRedo)?.();
+              return;
+            }
+            return trigger(source, handlerId, payload);
+          }) as typeof editor.trigger;
+          editor.onDidDispose(() => {
+            if (model?.pushEditOperations === guardedEdit) model.pushEditOperations = pushEditOperations!;
+            editor.trigger = trigger as typeof editor.trigger;
+            historyModel.undo = originalUndo;
+            historyModel.redo = originalRedo;
+            void undoCommand;
+            void redoCommand;
+          });
 
           const document = new Y.Doc();
           const text = document.getText("content");

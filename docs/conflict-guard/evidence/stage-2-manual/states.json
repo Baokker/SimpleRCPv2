@@ -1,0 +1,553 @@
+{
+  "relatedState": {
+    "mode": "observe",
+    "version": 7,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 6,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 1,
+        "durationMs": 9.981540999999197,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/pricing.ts",
+            "ranges": [
+              {
+                "start": 149,
+                "end": 169
+              }
+            ],
+            "firstTouchedAt": 1791185093606,
+            "lastTouchedAt": 1791185093606
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/checkout.ts",
+            "ranges": [
+              {
+                "start": 135,
+                "end": 164
+              }
+            ],
+            "firstTouchedAt": 1791185096107,
+            "lastTouchedAt": 1791185096107
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "symbols": [
+          {
+            "key": "src/pricing.ts#applyDiscount",
+            "file": "src/pricing.ts",
+            "name": "applyDiscount",
+            "kind": "function",
+            "status": "modified",
+            "startLine": 3,
+            "endLine": 5,
+            "lastTouchedAt": 1791185093606
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "symbols": [
+          {
+            "key": "src/checkout.ts#checkout",
+            "file": "src/checkout.ts",
+            "name": "checkout",
+            "kind": "function",
+            "status": "modified",
+            "startLine": 4,
+            "endLine": 6,
+            "lastTouchedAt": 1791185096107
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "a9c779b84e7b0e430809a81e865c2a46b00bbb9e645104ded99e41ed09d74585",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+          },
+          "symbol": "src/pricing.ts#applyDiscount",
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+          },
+          "symbol": "src/checkout.ts#checkout",
+          "status": "modified"
+        },
+        "distance": 2,
+        "path": {
+          "from": "src/pricing.ts#applyDiscount",
+          "to": "src/checkout.ts#checkout",
+          "hops": [
+            {
+              "from": "src/pricing.ts#applyDiscount",
+              "to": "src/cart.ts#Cart.total",
+              "kind": "call",
+              "direction": "backward"
+            },
+            {
+              "from": "src/cart.ts#Cart.total",
+              "to": "src/checkout.ts#checkout",
+              "kind": "call",
+              "direction": "backward"
+            }
+          ],
+          "typeOnly": false
+        },
+        "firstSeenAt": 1791185097654,
+        "updatedAt": 1791185097654
+      }
+    ],
+    "statistics": {
+      "total": 2,
+      "related": 2,
+      "unrelated": 0,
+      "unrelatedRatio": 0,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "unrelatedState": {
+    "mode": "observe",
+    "version": 11,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 6,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 1,
+        "durationMs": 3.485458999999537,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/pricing.ts",
+            "ranges": [
+              {
+                "start": 149,
+                "end": 169
+              }
+            ],
+            "firstTouchedAt": 1791185093606,
+            "lastTouchedAt": 1791185093606
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/checkout.ts",
+            "ranges": [
+              {
+                "start": 135,
+                "end": 160
+              }
+            ],
+            "firstTouchedAt": 1791185096107,
+            "lastTouchedAt": 1791185098919
+          },
+          {
+            "file": "src/report.ts",
+            "ranges": [
+              {
+                "start": 190,
+                "end": 204
+              }
+            ],
+            "firstTouchedAt": 1791185101293,
+            "lastTouchedAt": 1791185101293
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "symbols": [
+          {
+            "key": "src/pricing.ts#applyDiscount",
+            "file": "src/pricing.ts",
+            "name": "applyDiscount",
+            "kind": "function",
+            "status": "modified",
+            "startLine": 3,
+            "endLine": 5,
+            "lastTouchedAt": 1791185093606
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "symbols": [
+          {
+            "key": "src/report.ts#reportTime",
+            "file": "src/report.ts",
+            "name": "reportTime",
+            "kind": "function",
+            "status": "modified",
+            "startLine": 7,
+            "endLine": 9,
+            "lastTouchedAt": 1791185101293
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [],
+    "statistics": {
+      "total": 3,
+      "related": 2,
+      "unrelated": 1,
+      "unrelatedRatio": 0.3333333333333333,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "sameSymbolState": {
+    "mode": "observe",
+    "version": 17,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 6,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 3,
+        "durationMs": 1.8409580000006827,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/cart.ts",
+            "ranges": [
+              {
+                "start": 337,
+                "end": 363
+              }
+            ],
+            "firstTouchedAt": 1791185103182,
+            "lastTouchedAt": 1791185103182
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/cart.ts",
+            "ranges": [
+              {
+                "start": 237,
+                "end": 251
+              }
+            ],
+            "firstTouchedAt": 1791185103198,
+            "lastTouchedAt": 1791185103198
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "symbols": [
+          {
+            "key": "src/cart.ts#Cart.total",
+            "file": "src/cart.ts",
+            "name": "total",
+            "kind": "method",
+            "container": "Cart",
+            "status": "modified",
+            "startLine": 11,
+            "endLine": 15,
+            "lastTouchedAt": 1791185103182
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "symbols": [
+          {
+            "key": "src/cart.ts#Cart.total",
+            "file": "src/cart.ts",
+            "name": "total",
+            "kind": "method",
+            "container": "Cart",
+            "status": "modified",
+            "startLine": 11,
+            "endLine": 15,
+            "lastTouchedAt": 1791185103198
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "11c6fc4611142d0995f57b2dcea01cd2664133071573ec7e8768e9ea8fb3acc7",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+          },
+          "symbol": "src/cart.ts#Cart.total",
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+          },
+          "symbol": "src/cart.ts#Cart.total",
+          "status": "modified"
+        },
+        "distance": 0,
+        "path": null,
+        "firstSeenAt": 1791185103245,
+        "updatedAt": 1791185103245
+      }
+    ],
+    "statistics": {
+      "total": 5,
+      "related": 4,
+      "unrelated": 1,
+      "unrelatedRatio": 0.2,
+      "typeOnly": 0
+    },
+    "cursors": []
+  },
+  "navigationState": {
+    "mode": "observe",
+    "version": 19,
+    "indexing": false,
+    "degraded": false,
+    "traceWriteFailures": 0,
+    "index": {
+      "files": 6,
+      "symbols": 22,
+      "edges": 28,
+      "truncated": false,
+      "latestUpdate": {
+        "files": 1,
+        "durationMs": 6.869332999998733,
+        "full": false
+      }
+    },
+    "changeSets": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/cart.ts",
+            "ranges": [
+              {
+                "start": 337,
+                "end": 363
+              }
+            ],
+            "firstTouchedAt": 1791185103182,
+            "lastTouchedAt": 1791185103182
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "status": "settled",
+        "files": [
+          {
+            "file": "src/cart.ts",
+            "ranges": [
+              {
+                "start": 237,
+                "end": 251
+              }
+            ],
+            "firstTouchedAt": 1791185103198,
+            "lastTouchedAt": 1791185103198
+          }
+        ]
+      }
+    ],
+    "activeSymbols": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "symbols": [
+          {
+            "key": "src/cart.ts#Cart.total",
+            "file": "src/cart.ts",
+            "name": "total",
+            "kind": "method",
+            "container": "Cart",
+            "status": "modified",
+            "startLine": 11,
+            "endLine": 15,
+            "lastTouchedAt": 1791185103182
+          }
+        ]
+      },
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+        },
+        "symbols": [
+          {
+            "key": "src/cart.ts#Cart.total",
+            "file": "src/cart.ts",
+            "name": "total",
+            "kind": "method",
+            "container": "Cart",
+            "status": "modified",
+            "startLine": 11,
+            "endLine": 15,
+            "lastTouchedAt": 1791185103198
+          }
+        ]
+      }
+    ],
+    "candidatePairs": [
+      {
+        "id": "11c6fc4611142d0995f57b2dcea01cd2664133071573ec7e8768e9ea8fb3acc7",
+        "left": {
+          "actor": {
+            "kind": "human",
+            "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+          },
+          "symbol": "src/cart.ts#Cart.total",
+          "status": "modified"
+        },
+        "right": {
+          "actor": {
+            "kind": "human",
+            "memberId": "dc4e469e-d34d-4c0b-8f76-8df6857238b8"
+          },
+          "symbol": "src/cart.ts#Cart.total",
+          "status": "modified"
+        },
+        "distance": 0,
+        "path": null,
+        "firstSeenAt": 1791185103245,
+        "updatedAt": 1791185103245
+      }
+    ],
+    "statistics": {
+      "total": 5,
+      "related": 4,
+      "unrelated": 1,
+      "unrelatedRatio": 0.2,
+      "typeOnly": 0
+    },
+    "cursors": [
+      {
+        "actor": {
+          "kind": "human",
+          "memberId": "773fd83c-722a-45c4-b1cb-846bc8d22b3c"
+        },
+        "file": "src/cart.ts",
+        "lineNumber": 11,
+        "column": 3,
+        "selection": {
+          "startLineNumber": 11,
+          "startColumn": 3,
+          "endLineNumber": 11,
+          "endColumn": 3
+        },
+        "at": 1791185105080,
+        "symbol": "src/cart.ts#Cart.total"
+      }
+    ]
+  }
+}

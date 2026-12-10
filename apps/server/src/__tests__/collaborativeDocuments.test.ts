@@ -132,6 +132,19 @@ describe("collaborative document store", () => {
     expect(store.getRevision("src/hello.ts")).toBe(1);
   });
 
+  it("does not count a guard revert as a member revision", async () => {
+    await fs.writeFile(path.join(root, "src", "hello.ts"), "agent text");
+    const store = createCollaborativeDocumentStore({ workspaceRoot: root, persistDelayMs: 1 });
+    const document = await store.getDocument("room", "src/hello.ts");
+
+    await store.applyGuardRevert("src/hello.ts", "agent text", "original text", "member-1");
+
+    expect(document.getText("content").toString()).toBe("original text");
+    expect(store.getRevision("src/hello.ts")).toBe(0);
+    await expect(fs.readFile(path.join(root, "src", "hello.ts"), "utf8")).resolves.toBe("original text");
+    await store.dispose();
+  });
+
   it("retires an active document when its file becomes binary", async () => {
     const store = createStore({
       workspaceRoot: root,
@@ -168,4 +181,23 @@ describe("collaborative document store", () => {
     await store.dispose();
   });
 
+  it("保留闸门锁定期间的文档并在解除后释放", async () => {
+    let pinned = true;
+    const released: string[] = [];
+    const store = createCollaborativeDocumentStore({
+      workspaceRoot: root,
+      persistDelayMs: 300,
+      shouldPinDocument: () => pinned,
+      onDocumentReleased: (file) => released.push(file)
+    });
+    const document = await store.getDocument("room-pinned", "src/hello.ts");
+    const name = "room-pinned:src/hello.ts";
+    expect(store.release(name)).toBe(false);
+    expect(await store.getDocument("room-pinned", "src/hello.ts")).toBe(document);
+    const pending = store.waitForRelease(name, document);
+    pinned = false;
+    store.releaseUnpinned();
+    await pending;
+    expect(released).toEqual(["src/hello.ts"]);
+  });
 });

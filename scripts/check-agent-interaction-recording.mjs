@@ -47,7 +47,7 @@ assert.ok(Date.parse(recordedAt) - Date.parse(toolRun.activity.tools[0].startedA
 assert.ok(toolRun.activity.messages.some((part) => part.text === "开始检查实时正文 STREAMING_20261009"));
 
 const result = {
-  model: "deepseek-flash", openCodeVersion: "1.18.31",
+  model: "deepseek-flash", openCodeVersion: "1.18.31", conflictGuard: "off",
   runs: runs.length, completed: 5, interrupted: 1, questionsAnswered: questionRuns.length,
   recordedTokens: runs.reduce((sum, run) => sum + (run.activity?.tokens?.total ?? 0), 0),
   interruptedRunId: cancelled.id, replacementRunId: replacement.id,

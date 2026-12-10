@@ -1,4 +1,4 @@
-import { MessagesSquare, Moon, PanelBottom, PanelRight, Sun } from "lucide-react";
+import { MessagesSquare, Moon, PanelBottom, PanelRight, ShieldAlert, Sun } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -37,7 +37,11 @@ import {
 import { createConnectionId } from "./memberIdentity";
 import type { GuardApproval, GuardSettings } from "./types";
 import { pendingKnowledgeSeen } from "./knowledgePresentation";
+import { acknowledgeConflictWarning, getConflictGuardState, getServerInfo } from "./api";
+import type { ConflictGuardState } from "./conflictGuardTypes";
+import { conflictWarning, humanConflict } from "./conflictGuardPresentation";
 import { CollaborationPanel } from "./components/CollaborationPanel";
+import { GuardBadge, ReadableText } from "./components/ConflictGuardText";
 import { EditorArea, type OpenFile } from "./components/EditorArea";
 import {
   JoinProject,
@@ -217,6 +221,7 @@ function WorkspacePage({
   const [tree, setTree] = useState<WorkspaceNode[]>([]);
   const [openFiles, setOpenFiles] = useState<OpenFile[]>([]);
   const [activePath, setActivePath] = useState<string>();
+  const [symbolNavigation, setSymbolNavigation] = useState<{ path: string; lineNumber: number; sequence: number }>();
   const [events, setEvents] = useState<EventRecord[]>([]);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [teamAgents, setTeamAgents] = useState<AgentSession[]>([]);
@@ -258,6 +263,10 @@ function WorkspacePage({
   const [saveState, setSaveState] = useState<"Saved" | "Saving" | "Sync failed">(
     "Saved"
   );
+  const [conflictGuardState, setConflictGuardState] = useState<ConflictGuardState>();
+  const seenT0WarningsRef = useRef(new Set<string>());
+  const seenConflictWarningsRef = useRef(new Set<string>());
+  const [conflictWarnings, setConflictWarnings] = useState<Array<NonNullable<ReturnType<typeof conflictWarning>>>>([]);
   const [collaborationVisible, setCollaborationVisible] = useState(true);
   useEffect(() => {
     const openKnowledge = () => setCollaborationVisible(true);
@@ -439,6 +448,12 @@ function WorkspacePage({
           }
           if (message.type === "team_agents_changed") {
             setTeamAgents(message.agents);
+          }
+          if (message.type === "conflict_guard_state_changed") {
+            if (message.state) {
+              const state = message.state as ConflictGuardState;
+              setConflictGuardState((previous) => previous && previous.version > state.version ? previous : state);
+            } else void getConflictGuardState(projectId).then((state) => setConflictGuardState((previous) => previous && previous.version > state.version ? previous : state)).catch(showWorkspaceError);
           }
           if (message.type === "event") {
             setEvents((current) => current.some((event) => event.id === message.event.id)
@@ -646,6 +661,64 @@ function WorkspacePage({
     setKnowledgeCurrentSelection(undefined);
     void refreshKnowledgeState().catch(showWorkspaceError);
   }, [activePath, knowledgeEnabled, member?.id]);
+  useEffect(() => {
+    const handleNotice = (event: Event) => {
+      const message = (event as CustomEvent<string>).detail;
+      if (message) showWorkspaceNotice(message);
+    };
+    window.addEventListener("simplercp-conflict-guard-notice", handleNotice);
+    return () => window.removeEventListener("simplercp-conflict-guard-notice", handleNotice);
+  }, [showWorkspaceNotice]);
+
+  useEffect(() => {
+    let active = true;
+    let timer: number | undefined;
+    const refresh = async () => {
+      try {
+        const info = await getServerInfo();
+        if (info.features.conflictGuard === "off") { if (active) setConflictGuardState(undefined); return; }
+        const state = await getConflictGuardState(projectId);
+        if (active) {
+          setConflictGuardState((previous) => previous && previous.version > state.version ? previous : state);
+        }
+      } catch {
+        // 面板轮询失败时保留上一次冻结状态，下一次继续请求。
+      } finally {
+        if (active) timer = window.setTimeout(refresh, 1_000);
+      }
+    };
+    void refresh();
+    return () => { active = false; if (timer !== undefined) window.clearTimeout(timer); };
+  }, [projectId]);
+
+  useEffect(() => {
+    const state = conflictGuardState;
+    if (!state) return;
+    for (const warning of state.t0Warnings ?? []) {
+      if (seenT0WarningsRef.current.has(warning.id)) continue;
+      seenT0WarningsRef.current.add(warning.id);
+      showWorkspaceNotice(warning.summary);
+    }
+    for (const notice of state.agentNotices ?? []) {
+      const id = `agent:${notice.id}`;
+      if (seenT0WarningsRef.current.has(id)) continue;
+      seenT0WarningsRef.current.add(id);
+      showWorkspaceNotice(notice.summary);
+    }
+    if (state.mode !== "rules" && state.mode !== "full") return;
+    const memberId = sessionStorage.getItem(`simplercp.memberId.${projectId}`) ?? identity.memberId;
+    const warnings = (state.pairDecisions ?? []).flatMap((record) => {
+      const warning = conflictWarning(record, memberId);
+      if (!warning || seenConflictWarningsRef.current.has(warning.id)) return [];
+      seenConflictWarningsRef.current.add(warning.id);
+      return [warning];
+    });
+    const acknowledged = new Set((state.pairDecisions ?? []).filter((record) => record.acknowledged).map((record) => `${record.pair.id}:${record.revision}`));
+    setConflictWarnings((previous) => {
+      const remaining = previous.filter((warning) => !acknowledged.has(warning.id));
+      return warnings.length || remaining.length !== previous.length ? [...remaining, ...warnings] : previous;
+    });
+  }, [conflictGuardState, projectId, identity.memberId, showWorkspaceNotice]);
 
   useEffect(() => {
     if (!followingMemberId) return;
@@ -1105,6 +1178,13 @@ function WorkspacePage({
           <button type="button" aria-label="Dismiss guard notification" onClick={() => setGuardNotice(undefined)}>×</button>
         </div>
       ) : null}
+      <div className="conflict-warning-list">{conflictWarnings.map((warning) => (
+        <div className="workspace-notice conflict-warning" role="status" data-testid="conflict-warning" key={warning.id}>
+          <div className="conflict-warning-content"><div className="conflict-item-header"><strong className="conflict-warning-title"><ShieldAlert size={14} aria-hidden="true" />冲突预防提醒</strong><GuardBadge tone="warning">提醒</GuardBadge></div><ReadableText text={warning.summary} />{warning.suggestion ? <ReadableText text={`建议：${warning.suggestion}`} /> : null}{warning.modelLabel ? <small>{warning.modelLabel}</small> : null}<div className="conflict-relation"><span className="conflict-field-label">关联路径</span><ul className="conflict-relation-lines">{warning.path.split(" → ").map((line, index) => <li key={index}>{line}</li>)}</ul></div></div>
+          <button type="button" onClick={() => void acknowledgeConflictWarning(projectId, warning.pairId, warning.revision, warning.warningKey).then(() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))).catch(showWorkspaceError)}>我已了解</button>
+          <button type="button" aria-label="关闭通知" onClick={() => setConflictWarnings((previous) => previous.filter((entry) => entry.id !== warning.id))}>×</button>
+        </div>
+      ))}</div>
       <aside className="workspace-pane">
         <WorkspaceExplorer
           tree={tree}
@@ -1142,6 +1222,7 @@ function WorkspacePage({
           theme={theme}
           remoteCursors={remoteCursors}
           saveState={saveState}
+          navigationTarget={symbolNavigation}
           onSelectFile={selectFile}
           onCloseFile={closeFile}
           onLocalEdit={reportFileEdit}
@@ -1151,6 +1232,13 @@ function WorkspacePage({
           knowledgeEnabled={knowledgeEnabled}
           knowledgeResolutions={knowledgeResolutions}
           knowledgeCards={knowledgeCards}
+          frozenRegions={conflictGuardState?.frozenFiles}
+          analyzingRegions={conflictGuardState?.analyzingFiles}
+          conflictCards={(conflictGuardState?.pairDecisions ?? []).filter((record) => humanConflict(record.pair) && record.status === "judged" && record.verdict?.decision === "lock").map((record) => ({
+            pairId: record.pair.id,
+            summary: record.verdict?.adjudication ? `${record.conflict?.explanationZh ?? record.verdict.adjudication.userExplanation} 建议：${record.conflict?.suggestionZh ?? record.verdict.adjudication.suggestedAction} · 由${record.verdict.adjudication.source === "fast" ? "快判" : "深判"}模型判定 · ${Math.round(record.verdict.adjudication.latencyMs)} ms` : record.conflict?.summaryZh ?? record.verdict?.summary ?? "修改之间存在冲突",
+            files: [record.pair.left.symbol.split("#")[0] ?? "", record.pair.right.symbol.split("#")[0] ?? ""]
+          }))}
         />
       </section>
       <aside className="collab-pane" hidden={!collaborationVisible}>
@@ -1185,6 +1273,10 @@ function WorkspacePage({
           onOpenFile={(path) => void openFile(path).catch(showWorkspaceError)}
           onOpenKnowledgeAnchor={(path, range) => void openKnowledgeAnchor(path, range).catch(showWorkspaceError)}
           onError={showWorkspaceError}
+          onOpenSymbol={(path, lineNumber) => {
+            void openFile(path).then(() => setSymbolNavigation((previous) => ({ path, lineNumber, sequence: (previous?.sequence ?? 0) + 1 }))).catch(showWorkspaceError);
+          }}
+          conflictState={conflictGuardState}
           onLoadAgentTrace={(runId) => void loadAgentTrace(runId).catch(showWorkspaceError)}
           onCreateTeamAgent={async (name, description) => {
             const response = await createTeamAgent(projectId, { name, description });

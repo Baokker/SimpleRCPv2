@@ -1,0 +1,30 @@
+{
+  "source": "stage-A2/pair-v4/G2",
+  "unavailableCount": 2,
+  "unavailable": [
+    {
+      "sample": "d1-0013-safe",
+      "pairId": "7c033bf08ef6491cd36467b0e8d47df74e20560e88827fe53ea46fc38aafafb6",
+      "revision": 0,
+      "decision": "warn",
+      "cause": "request-skipped-missing-symbol"
+    },
+    {
+      "sample": "d1-0061-safe",
+      "pairId": "3b982d5a1e41f4c8dd02e55e952a5e7f29594e99046621e919499aad93f8dbac",
+      "revision": 0,
+      "decision": "warn",
+      "cause": "request-skipped-incomplete-input"
+    }
+  ],
+  "callStatus": {
+    "success": 90
+  },
+  "errorTypes": {},
+  "causes": {
+    "request-skipped-missing-symbol": 1,
+    "request-skipped-incomplete-input": 1
+  },
+  "recordedResponses": 232,
+  "conclusion": "已根据候选关闭、请求跳过、请求失败和录放缓存缺项分别归类；真实录制调用状态另行统计。"
+}

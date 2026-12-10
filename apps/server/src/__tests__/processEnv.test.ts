@@ -21,4 +21,9 @@ describe("child process environments", () => {
     expect(agentEnv(env, "deepseek")).toEqual({ DEEPSEEK_API_KEY: "other" });
     expect(terminalEnv(env)).toEqual({});
   });
+  it("MiniMax 进程只收到所选 provider 的凭据", () => {
+    const env = { PATH: "/bin", MINIMAX_API_KEY: "minimax-credential", DEEPSEEK_API_KEY: "deepseek-credential", TYPESAFE_API_KEY: "jev-credential", SIMPLERCP_AGENT_ENV_ALLOW: "DEEPSEEK_API_KEY,TYPESAFE_API_KEY" };
+    expect(agentEnv(env, "minimax")).toEqual({ PATH: "/bin", MINIMAX_API_KEY: "minimax-credential" });
+    expect(terminalEnv(env)).toEqual({ PATH: "/bin" });
+  });
 });

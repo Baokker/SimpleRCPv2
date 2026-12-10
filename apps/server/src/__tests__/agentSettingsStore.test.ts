@@ -21,6 +21,9 @@ describe("AgentSettingsStore", () => {
     await expect(minimax.update({ provider: "deepseek", model: "deepseek-chat", enabled: true })).rejects.toThrow("AGENT_LLM_PROVIDER");
     await minimax.update({ provider: "minimax", model: "MiniMax-M2.1", enabled: true });
     expect(minimax.get().model).toBe("MiniMax-M2.1");
+    const reloaded = await createAgentSettingsStore({ storagePath, defaultModel: "MiniMax-M2", defaultProvider: "minimax", apiKeyConfigured: true });
+    expect(reloaded.get()).toEqual(minimax.get());
+    expect(reloaded.get().enabled).toBe(true);
   });
   it("updates settings after the update method is extracted", async () => {
     const root = await createTestWorkspace("agent-settings-store-");

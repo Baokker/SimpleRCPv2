@@ -1,0 +1,66 @@
+{
+  "name": "@simplercp/conflict-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "bench:generate": "node --experimental-strip-types scripts/bench-generate.ts",
+    "bench:expand-dev": "node --experimental-strip-types scripts/bench-expand-dev.ts",
+    "bench:expand-v4": "node --experimental-strip-types scripts/bench-expand-v4.ts",
+    "bench:inspect": "node --experimental-strip-types scripts/bench-inspect.ts",
+    "data:artifacts": "node --experimental-strip-types scripts/data-artifacts.ts",
+    "bench:prepare": "node --experimental-strip-types scripts/bench-prepare.ts",
+    "bench:label": "node --experimental-strip-types scripts/bench-label.ts",
+    "bench:import-greylock": "node --experimental-strip-types scripts/bench-import-greylock.ts",
+    "replay:run": "node --experimental-strip-types scripts/replay-run.ts",
+    "experiment:e1": "node --experimental-strip-types scripts/experiment-e1.ts",
+    "experiment:e2": "node --experimental-strip-types scripts/experiment-e2.ts",
+    "experiment:e3": "node --experimental-strip-types scripts/experiment-e3.ts",
+    "experiment:check-stage-a3": "node --experimental-strip-types scripts/check-stage-a3-report.ts",
+    "index:run": "node --experimental-strip-types scripts/index-run.ts",
+    "d2:run": "node --experimental-strip-types scripts/d2-run.ts",
+    "ablation:run": "node --experimental-strip-types scripts/ablation-run.ts",
+    "replay:check": "node --experimental-strip-types scripts/replay-check.ts",
+    "replay:agents": "node --experimental-strip-types scripts/replay-agents.ts",
+    "agents:summary": "node --experimental-strip-types scripts/agent-summary.ts",
+    "rules:summary": "node --experimental-strip-types scripts/rule-summary.ts",
+    "grey:summary": "node --experimental-strip-types scripts/grey-summary.ts",
+    "replay:counts": "node --experimental-strip-types scripts/replay-counts.ts",
+    "replay:ui": "node --experimental-strip-types scripts/replay-ui.ts",
+    "adjudication:smoke": "node --experimental-strip-types scripts/adjudication-smoke.ts",
+    "adjudication:prepare-dev": "node --experimental-strip-types scripts/adjudication-prepare-dev.ts",
+    "adjudication:calibrate": "node --experimental-strip-types scripts/adjudication-calibrate.ts",
+    "adjudication:verify": "node --experimental-strip-types scripts/adjudication-verify.ts",
+    "experiment:a2-data-check": "node --experimental-strip-types scripts/stage-a2-data-check.ts",
+    "experiment:a2-fair-compare": "node --experimental-strip-types scripts/stage-a2-fair-compare.ts",
+    "experiment:a2-unavailable": "node --experimental-strip-types scripts/stage-a2-model-unavailable.ts",
+    "experiment:a2-impact": "node --experimental-strip-types scripts/stage-a2-b1-impact.ts",
+    "experiment:a2-g3a": "node --experimental-strip-types scripts/stage-a2-g3a-record.ts",
+    "experiment:a2-report": "node --experimental-strip-types scripts/stage-a2-write-report.ts",
+    "adjudication:evidence": "node --experimental-strip-types scripts/adjudication-evidence.ts",
+    "bench:agents": "pnpm --filter @simplercp/server bench:agents",
+    "bench:validate-d3": "node --experimental-strip-types scripts/validate-d3.ts",
+    "experiment:freeze": "node --experimental-strip-types scripts/experiment-freeze.ts",
+    "experiment:verify": "node --experimental-strip-types scripts/experiment-freeze-check.ts"
+  },
+  "dependencies": {
+    "diff": "8.0.2",
+    "fast-diff": "1.3.0",
+    "typescript": "^5.9.3",
+    "undici": "^7.16.0",
+    "yjs": "^13.6.31"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "vitest": "^1.4.0"
+  }
+}

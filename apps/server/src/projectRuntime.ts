@@ -18,6 +18,7 @@ import { createGuardService } from "./guard/service.js";
 import { createMemberStore } from "./auth/identity.js";
 import { canonicalWorkspaceRoot } from "./workspacePath.js";
 import type { KnowledgeMode } from "./config.js";
+import { createProjectConflictGuard, type ProjectConflictGuardConfig } from "./conflictGuard/projectConflictGuard.js";
 
 export interface ProjectRuntimeOptions {
   terminalEnabled?: boolean; knowledgeMode?: KnowledgeMode; knowledgeRecordEvents?: boolean;
@@ -29,6 +30,9 @@ export interface ProjectRuntimeOptions {
   guardApprovalTimeoutMs?: number;
   guardLlm?: { provider?: "deepseek" | "minimax"; baseUrl?: string; apiKey?: string; model?: string; timeoutMs?: number };
   otherWorkspaceRoots?: (currentProjectId: string) => string[];
+  conflictGuard?: ProjectConflictGuardConfig;
+  sensitiveValues?: string[];
+  gitCommit?: string;
 }
 export function createProjectRuntime(
   project: ProjectRecord,
@@ -52,12 +56,48 @@ export function createProjectRuntime(
   const fileSavedListeners = new Set<(path: string) => void>();
   const knowledgeChangedListeners = new Set<(change: { cardId: string; action: string }) => void>();
   const knowledgeNotificationListeners = new Set<(memberId: string, message: ServerMessage) => void>();
-  const documents = createCollaborativeDocumentStore({
+  const conflictGuardStateListeners = new Set<(version: number) => void>();
+  let documents: ReturnType<typeof createCollaborativeDocumentStore>;
+  const conflictGuard = options.conflictGuard
+    ? createProjectConflictGuard({
+        projectId: project.id,
+        metadataPath: projectRoot,
+        workspacePath: project.workspacePath,
+        config: options.conflictGuard,
+        gitCommit: options.gitCommit,
+        sensitiveValues: options.sensitiveValues,
+        getRevision: (file) => documents.getRevision(file),
+        reconcileAgentFile: (file) => documents.reloadPath(file),
+        displayActor: (actor) => {
+          if (actor.kind !== "human" && actor.kind !== "agent") return "协作成员";
+          const name = room.members.find((member) => member.id === (actor.kind === "human" ? actor.memberId : actor.ownerId))?.displayName ?? "协作成员";
+          return actor.kind === "human" ? `${name}（人）` : actor.teamAgent ? `${actor.teamAgent}（由 ${name} 触发）` : `${name} 的 Agent`;
+        },
+        onPersistenceStateChanged: () => documents?.persistenceStateChanged(),
+        onStateChanged: (version) => { for (const listener of conflictGuardStateListeners) listener(version); }
+      })
+    : undefined;
+  documents = createCollaborativeDocumentStore({
     workspaceRoot: project.workspacePath,
     projectId: project.id,
-    onPersisted(path) {
+    onPersisted(path, content) {
+      conflictGuard?.persisted(path, content);
       for (const listener of fileSavedListeners) listener(path);
-    }
+    },
+    onDocumentPrepared: (name, document, filePath) => conflictGuard?.documentPrepared(name, document, filePath),
+    onDocumentRetired: (filePath) => conflictGuard?.retirePath(filePath),
+    onDocumentReleased: (filePath) => conflictGuard?.releaseDocument(filePath),
+    filesystemOrigin: (filePath, content) => conflictGuard?.resolveFilesystemOrigin(filePath, content),
+    onFilesystemReconciled: (filePath, content) => conflictGuard?.agentGuard.completeOrigin(filePath, content),
+    onUnopenedGuardRevert: (filePath, before, after, ownerId) => conflictGuard?.workspaceReverted(filePath, before, after, ownerId),
+    shouldPinDocument: (filePath) => conflictGuard?.shouldPinDocument(filePath) ?? false,
+    onPersistenceGateOpened: () => conflictGuard?.persistenceGateChanged(),
+    ...(conflictGuard ? {
+      persistGate: (filePath: string) => conflictGuard.persistGate(filePath),
+      onPersistBlocked: (filePath: string, reason?: string) => conflictGuard.persistBlocked(filePath, reason),
+      onPersistConflict: (filePath: string) => conflictGuard.persistConflict(filePath),
+      onPersistError: (filePath: string, error: unknown) => conflictGuard.persistError(filePath, error)
+    } : {})
   });
   const terminal = createSharedTerminal({
     workspaceRoot: project.workspacePath,
@@ -152,6 +192,7 @@ export function createProjectRuntime(
       await documents.reloadPath(change.path);
       await knowledge?.refreshExpired({ memberId: "filesystem", displayName: "系统" }, change.path);
     }
+    conflictGuard?.workspaceChanged(change.path, change.type === "addDir" || change.type === "unlinkDir");
     if (change.type !== "change" && !isSuppressedWorkspaceChange(change)) {
       for (const listener of workspaceListeners) listener(change);
     }
@@ -213,6 +254,7 @@ export function createProjectRuntime(
     events,
     rooms,
     chat,
+    conflictGuard,
     documents,
     terminal,
     knowledge,
@@ -232,6 +274,7 @@ export function createProjectRuntime(
       suppressWatcherDuplicates(change);
     },
     announceWorkspaceChange(change: WorkspaceChange) {
+      conflictGuard?.workspaceChanged(change.path, change.type === "addDir" || change.type === "unlinkDir");
       for (const listener of workspaceListeners) listener(change);
     },
     onFileSaved(listener: (path: string) => void) {
@@ -248,6 +291,10 @@ export function createProjectRuntime(
     },
     notifyKnowledge(memberId: string, message: ServerMessage) {
       for (const listener of knowledgeNotificationListeners) listener(memberId, message);
+    },
+    onConflictGuardStateChanged(listener: (version: number) => void) {
+      conflictGuardStateListeners.add(listener);
+      return () => conflictGuardStateListeners.delete(listener);
     },
     onTerminalData(listener: (data: string) => void) {
       terminalListeners.add(listener);
@@ -268,6 +315,7 @@ export function createProjectRuntime(
       fileSavedListeners.clear();
       knowledgeChangedListeners.clear();
       knowledgeNotificationListeners.clear();
+      conflictGuardStateListeners.clear();
       terminalListeners.clear();
       memberRoleListeners.clear();
       removeTerminalListener();
@@ -283,6 +331,8 @@ export function createProjectRuntime(
       await documents.dispose();
       await chat.awaitIdle();
       await events.awaitIdle();
+      await conflictGuard?.dispose();
+      await conflictGuard?.waitForTrace();
     }
   };
 }

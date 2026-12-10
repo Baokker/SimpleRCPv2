@@ -35,6 +35,6 @@ OpenCode 服务进程设置 `OPENCODE_ENABLE_QUESTION_TOOL=true`。`openCodeQues
 
 ## 验证
 
-`agentPrivacy.test.ts` 通过真实 HTTP、文件存储与服务重启检查个人任务详情、轨迹下载权限及会话删除状态。`verify-agent-acceptance.mjs` 通过两个浏览器与真实 DeepSeek 任务检查问题回答、权限限制、停止、中断和文件结果。
+`agentPrivacy.test.ts` 通过真实 HTTP、文件存储与服务重启检查个人任务详情、轨迹下载权限及会话删除状态。`agentQuestions.test.ts` 检查回答校验、计时暂停、问题超时和取消清理。验证不请求模型服务。
 
-相关文件为 `agentVisibility.ts`、`agentQuestions.ts`、`agentSessionStore.ts`、`agentSessionAccess.ts`、`agentRunManager.ts`、`openCodeRuntime.ts`、`agentRoutes.ts`、`realtime.ts`，以及客户端 `AgentPanel.tsx`、`AgentQuestions.tsx`、`AgentRunProgress.tsx` 和 `CollaborationPanel.tsx`。
+这些功能属于通用 Agent 交互，可独立整理到主分支。相关文件为 `agentVisibility.ts`、`agentQuestions.ts`、`agentSessionStore.ts`、`agentSessionAccess.ts`、`agentRunManager.ts`、`openCodeRuntime.ts`、`agentRoutes.ts`、`realtime.ts`，以及客户端 `AgentPanel.tsx`、`AgentQuestions.tsx`、`AgentRunProgress.tsx` 和 `CollaborationPanel.tsx`。

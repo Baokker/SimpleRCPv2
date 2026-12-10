@@ -1,0 +1,36 @@
+{
+  "split": "dev",
+  "samples": 119,
+  "commonGrey": 61,
+  "additionalGrey": 6,
+  "allGrey": 67,
+  "completeInputs": 70,
+  "incompleteInputs": 124,
+  "cacheMisses": 0,
+  "cascadeResponses": 350,
+  "review": {
+    "currentInputs": 194,
+    "matchingInputs": 186,
+    "missingInputs": 8,
+    "modelCalls": 0
+  },
+  "calls": {
+    "deep": 140,
+    "fast": 70
+  },
+  "selectionRuleCommit": "d4e735f",
+  "selectionRuleSha256": "aad9169791b377118105ba49f4c823c8020d7d850f762fa2ee05dfda3ee44763",
+  "checks": [
+    "input-completeness",
+    "budget",
+    "cascade-deadline",
+    "quality-counts",
+    "quality-subsets",
+    "selection",
+    "human-metrics",
+    "batch-close-judgement",
+    "close-reasons",
+    "current-input-compatibility",
+    "output-protection"
+  ]
+}

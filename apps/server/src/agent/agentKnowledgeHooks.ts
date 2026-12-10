@@ -60,7 +60,7 @@ interface KnowledgeHooksOptions {
   getStore(projectId: string): AgentRunStore;
   getSessionStore(projectId: string): AgentSessionStore;
   listTrace(projectId: string, runId: string): Promise<AgentTraceEvent[]>;
-  appendTrace(projectId: string, runId: string, input: Omit<AgentTraceEvent, "sequence" | "timestamp">): Promise<AgentTraceEvent>;
+  appendTrace(projectId: string, runId: string, input: Omit<AgentTraceEvent, "sequence" | "timestamp">): Promise<AgentTraceEvent | undefined>;
   appendActivity(projectId: string, input: Omit<EventRecord, "id" | "timestamp">): void;
   isClosing(projectId: string): boolean;
   runTimeoutMs: number;

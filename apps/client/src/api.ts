@@ -27,6 +27,7 @@ import type {
   KnowledgeTimelineItem
 } from "./types";
 import { activeMemberId, rememberMember, storedMemberId } from "./memberIdentity";
+import type { ConflictGuardState, ConflictGuardSymbol } from "./conflictGuardTypes";
 
 export interface ServerInfo {
   ok: boolean;
@@ -36,6 +37,7 @@ export interface ServerInfo {
     terminal: boolean;
     knowledge?: boolean;
     knowledgeMode?: "off" | "capture" | "inject" | "full";
+    conflictGuard: string;
   };
 }
 
@@ -125,6 +127,40 @@ export function getServerInfo() {
   return request<ServerInfo>("/api/health");
 }
 
+export function getConflictGuardState(projectId: string) {
+  return request<ConflictGuardState>(`${projectPath(projectId)}/conflict-guard/state`);
+}
+export function acknowledgeConflictWarning(projectId: string, pairId: string, revision: number, contentKey?: string) {
+  return request<void>(`${projectPath(projectId)}/conflict-guard/pairs/${encodeURIComponent(pairId)}/acknowledge`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ revision, contentKey }) });
+}
+
+export async function downloadConflictGuardTrace(projectId: string) {
+  const response = await fetch(`${projectPath(projectId)}/conflict-guard/trace`, {
+    headers: { "X-SimpleRCP-Member": storedMemberId(projectId) ?? "" }
+  });
+  if (!response.ok) throw new Error(response.status === 500 ? "服务端可能正在重启，请稍后刷新" : `导出轨迹失败：${response.status}`);
+  const url = URL.createObjectURL(await response.blob());
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "conflict-guard-trace.jsonl";
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+export function actOnOwnerCard(projectId: string, cardId: string, action: "accept" | "yield" | "chat") {
+  return request(`${projectPath(projectId)}/conflict-guard/cards/${encodeURIComponent(cardId)}/${action}`, { method: "POST" });
+}
+
+export function getConflictGuardSymbol(projectId: string, key: string) {
+  return request<ConflictGuardSymbol>(`${projectPath(projectId)}/conflict-guard/symbol?key=${encodeURIComponent(key)}`);
+}
+
+export function confirmConflictPair(projectId: string, pairId: string) {
+  return request<void>(`${projectPath(projectId)}/conflict-guard/pairs/${encodeURIComponent(pairId)}/confirm`, { method: "POST" });
+}
+
+export function revertConflictPair(projectId: string, pairId: string) {
+  return request<void>(`${projectPath(projectId)}/conflict-guard/pairs/${encodeURIComponent(pairId)}/revert`, { method: "POST" });
+}
 
 export async function getAgentSettings() {
   return request<AgentSettingsResponse>("/api/agent/settings");
@@ -534,6 +570,14 @@ export async function generateKnowledgeDemo(projectId: string) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({})
+  });
+}
+
+export async function sendConflictPairChat(projectId: string, pairId: string, text: string) {
+  return request<{ message: ChatMessage }>(`${projectPath(projectId)}/conflict-guard/pairs/${encodeURIComponent(pairId)}/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
   });
 }
 

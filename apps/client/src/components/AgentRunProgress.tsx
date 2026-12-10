@@ -3,6 +3,7 @@ import { splitAgentChanges } from "../agentFiles";
 import { CircleStop, RotateCcw } from "lucide-react";
 import type { AgentRun, AgentRuntimeStatus } from "../types";
 import { AgentBadge, AgentMetrics } from "./AgentPresentation";
+import { guardCheckLabels } from "../conflictGuardLabels";
 
 const phases = { "creating-session": "创建会话", "first-request": "等待首次响应", streaming: "接收模型输出", tool: "执行工具", approval: "等待审批", question: "等待问题回答" };
 function activityLabel(run: AgentRun, memberId?: string) {
@@ -17,7 +18,7 @@ export function AgentRunProgress({ run, memberId, config, onCancel, onRetry }: {
   const elapsed = Math.max(0, Math.floor((end - Date.parse(run.startedAt ?? run.createdAt)) / 1000));
   const silenceMs = Math.max(0, now - Date.parse(run.activity?.lastPartAt ?? run.startedAt ?? run.createdAt));
   const settings = run.activity?.config ?? config;
-  const waiting = active && !run.questions?.length && silenceMs >= (settings?.waitingMs ?? 20_000);
+  const waiting = active && !run.questions?.length && run.activity?.phase !== "approval" && silenceMs >= (settings?.waitingMs ?? 20_000);
   const stalled = waiting && silenceMs >= (settings?.stalledMs ?? 60_000);
   const toolExecuting = run.activity?.tools.some((tool) => tool.status === "running") ?? false;
   return <section className="agent-run-progress" data-testid="agent-run-progress">
@@ -35,9 +36,9 @@ export function AgentRunProgress({ run, memberId, config, onCancel, onRetry }: {
       {run.failure.target ? <div><dt>请求目标</dt><dd><code>{run.failure.target}</code></dd></div> : null}
       <div><dt>错误信息</dt><dd>{[run.failure.errorType, run.failure.statusCode ? `HTTP ${run.failure.statusCode}` : undefined, run.failure.errno, run.failure.message].filter(Boolean).join("\n")}</dd></div>
       <div><dt>最后成功事件</dt><dd>{run.failure.lastSuccessfulSequence}</dd></div>
-    </dl></details> : null}<p>{run.fileChanges?.length ? "已完成的文件修改保留在下方列表中。" : "当前没有已记录的文件修改。"}</p>{run.failure?.retryable && onRetry ? <button type="button" onClick={onRetry}><RotateCcw size={14} />重试任务</button> : null}</div> : null}
+    </dl></details> : null}{run.conflictGuard ? <p>{guardCheckLabels.T3}：{run.conflictGuard.t3Executed ? "已执行" : run.conflictGuard.t3Error ?? "未执行"}</p> : null}<p>{run.fileChanges?.length ? "已完成的文件修改保留在下方列表中。" : "当前没有已记录的文件修改。"}</p>{run.failure?.retryable && onRetry ? <button type="button" onClick={onRetry}><RotateCcw size={14} />重试任务</button> : null}</div> : null}
   </section>;
 }
 export function AgentRunStatus({ run, memberId }: { run: AgentRun; memberId?: string }) {
-  return <div className="agent-run-live-status"><AgentBadge tone="info">{activityLabel(run, memberId)}</AgentBadge>{run.overlappingRunIds?.length ? <small>同时有 {run.overlappingRunIds.length} 项任务执行</small> : null}</div>;
+  return <div className="agent-run-live-status"><AgentBadge tone={run.conflictGuard?.needsAttention ? "warning" : "info"}>{run.conflictGuard?.needsAttention ? "等待你的处理" : activityLabel(run, memberId)}</AgentBadge>{run.conflictGuard?.rejectedEdits ? <small>修改被拒绝 {run.conflictGuard.rejectedEdits} 次</small> : null}{run.overlappingRunIds?.length ? <small>同时有 {run.overlappingRunIds.length} 项任务执行</small> : null}</div>;
 }

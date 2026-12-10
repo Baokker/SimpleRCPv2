@@ -1,6 +1,8 @@
 import path from "node:path";
 import type { GuardLlmMode } from "@simplercp/shared";
 import { fileURLToPath } from "node:url";
+import type { ProjectConflictGuardConfig } from "./conflictGuard/projectConflictGuard.js";
+import { defaultAdjudicationConfig, validateAdjudicationConfig, defaultRoutingConfig, validateBodyUnrelatedMaxAdjacentLines } from "@simplercp/conflict-guard";
 
 const defaultRepositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -18,6 +20,7 @@ export interface ServerConfig {
   guardLlmTimeoutMs?: number;
   fakeAgentRuntime?: boolean;
   sensitiveValues?: string[];
+  conflictGuard?: ProjectConflictGuardConfig;
   knowledge?: KnowledgeMode;
   knowledgeRecordEvents?: boolean;
   captureConfig?: import("@simplercp/knowledge").CaptureConfigInput;
@@ -68,19 +71,26 @@ export function loadConfig(
   if (llmProvider && llmProvider !== "deepseek" && llmProvider !== "minimax") {
     throw new Error("SIMPLERCP_LLM_PROVIDER must be deepseek or minimax");
   }
-  const agentProvider = env.AGENT_LLM_PROVIDER?.trim() || llmProvider || "minimax";
+  const configuredAgentProvider = env.SIMPLERCP_AGENT_PROVIDER?.trim();
+  if (configuredAgentProvider && configuredAgentProvider !== "minimax" && configuredAgentProvider !== "deepseek") throw new Error("SIMPLERCP_AGENT_PROVIDER 必须为 minimax 或 deepseek");
+  const agentProvider = env.AGENT_LLM_PROVIDER?.trim() || llmProvider || configuredAgentProvider || "minimax";
   if (agentProvider !== "minimax" && agentProvider !== "deepseek") throw new Error("AGENT_LLM_PROVIDER must be minimax or deepseek");
   const providerPrefix = agentProvider === "minimax" ? "MINIMAX" : "DEEPSEEK";
   const agentApiKey = env[`${providerPrefix}_API_KEY`]?.trim() || undefined;
   const agentBaseUrl = new URL(
     env[`${providerPrefix}_BASE_URL`]?.trim() || (agentProvider === "minimax" ? "https://api.minimaxi.com/v1" : "https://api.deepseek.com/v1")
   );
+  const deepJudge = env.CONFLICT_GUARD_DEEP_JUDGE ?? env.CONFLICT_GUARD_DEEP ?? "minimax";
+  if (!["minimax", "deepseek", "openai-compatible"].includes(deepJudge)) throw new Error("CONFLICT_GUARD_DEEP_JUDGE 必须为 minimax 或 deepseek");
   if (!["http:", "https:"].includes(agentBaseUrl.protocol)) {
     throw new Error(`${providerPrefix}_BASE_URL must use http or https`);
   }
+  if (agentBaseUrl.username || agentBaseUrl.password || agentBaseUrl.search) throw new Error("模型地址不能包含认证信息与查询参数");
+  const deepseekModel = env.DEEPSEEK_MODEL?.trim() || "deepseek-flash";
+  const minimaxModel = env.MINIMAX_MODEL?.trim() || "MiniMax-M3";
   const agentModel = agentProvider === "minimax"
-    ? (env.AGENT_MINIMAX_MODEL?.trim() || env.MINIMAX_MODEL?.trim() || "MiniMax-M3")
-    : (env.DEEPSEEK_MODEL?.trim() || "deepseek-flash");
+    ? (env.AGENT_MINIMAX_MODEL?.trim() || minimaxModel)
+    : deepseekModel;
   const openCodePort = Number(env.SIMPLERCP_OPENCODE_PORT ?? 4096);
   if (!Number.isInteger(openCodePort) || openCodePort < 1 || openCodePort > 65_535) {
     throw new Error("SIMPLERCP_OPENCODE_PORT must be an integer between 1 and 65535");
@@ -88,6 +98,10 @@ export function loadConfig(
   const runTimeoutMs = Number(env.SIMPLERCP_AGENT_RUN_TIMEOUT_MS ?? 600_000);
   if (!Number.isInteger(runTimeoutMs) || runTimeoutMs < 1) {
     throw new Error("SIMPLERCP_AGENT_RUN_TIMEOUT_MS must be a positive integer");
+  }
+  const maxConcurrentRuns = Number(env.SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS ?? 3);
+  if (!Number.isInteger(maxConcurrentRuns) || maxConcurrentRuns < 1) {
+    throw new Error("SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS must be a positive integer");
   }
   const terminalEnabled = readBoolean(
     env.SIMPLERCP_TERMINAL_ENABLED,
@@ -121,6 +135,12 @@ export function loadConfig(
   const correctionTerms = !env.KNOWLEDGE_CORRECTION_TERMS?.trim()
     ? undefined
     : [...new Set(env.KNOWLEDGE_CORRECTION_TERMS.split(",").map((value) => value.trim()).filter(Boolean))];
+  const conflictGuardMode = env.CONFLICT_GUARD ?? "off";
+  if (!(["off", "observe", "rules", "full"] as const).includes(conflictGuardMode as never)) {
+    throw new Error("CONFLICT_GUARD must be off, observe, rules, or full");
+  }
+  const deepseekBaseUrl = conflictGuardMode === "full" ? readAdjudicationUrl(env.DEEPSEEK_BASE_URL, "https://api.deepseek.com/v1") : undefined;
+  const minimaxBaseUrl = conflictGuardMode === "full" ? readAdjudicationUrl(env.MINIMAX_BASE_URL, "https://api.minimax.io/v1") : undefined;
   const importRoots = !env.SIMPLERCP_IMPORT_ROOTS?.trim()
     ? undefined
     : env.SIMPLERCP_IMPORT_ROOTS.split(",").map((value) => value.trim()).filter(Boolean);
@@ -128,6 +148,7 @@ export function loadConfig(
   const dataDir = configuredDataDir ?? path.resolve(repositoryRoot, ".simplercp-data");
   const workspacesDir = env.SIMPLERCP_WORKSPACES_DIR?.trim() || path.join(dataDir, "workspaces");
   if (!path.isAbsolute(workspacesDir)) throw new Error("SIMPLERCP_WORKSPACES_DIR must be an absolute path");
+  const conflictGuardStrategy = (env.CONFLICT_GUARD_STRATEGY ?? "G3") as typeof defaultAdjudicationConfig.strategy;
 
   const config: ServerConfig = {
     port,
@@ -145,6 +166,28 @@ export function loadConfig(
     ...(knowledge !== "off" ? { knowledgeRecordEvents: readBoolean(env.KNOWLEDGE_RECORD_EVENTS, "KNOWLEDGE_RECORD_EVENTS", true) } : {}),
     ...(knowledgeLlm ? { knowledgeLlm } : {}),
     ...(knowledge !== "off" && correctionTerms ? { captureConfig: { correctionTerms } } : {}),
+    conflictGuard: {
+      mode: conflictGuardMode as ProjectConflictGuardConfig["mode"],
+      idleMs: 1_500,
+      cursorLeaveLines: 3,
+      maxBatchDurationMs: 5_000,
+      activeIdleMs: 600_000,
+      cursorDebounceMs: 200,
+      bodyUnrelatedMaxAdjacentLines: validateBodyUnrelatedMaxAdjacentLines(Number(env.CONFLICT_GUARD_BODY_ADJACENT_LINES ?? defaultRoutingConfig.bodyUnrelatedMaxAdjacentLines)),
+      judgementFrameMs: positiveInteger(env.CONFLICT_GUARD_JUDGEMENT_FRAME_MS, "CONFLICT_GUARD_JUDGEMENT_FRAME_MS", defaultRoutingConfig.judgementFrameMs),
+      maxJudgementsPerFrame: positiveInteger(env.CONFLICT_GUARD_MAX_JUDGEMENTS_PER_FRAME, "CONFLICT_GUARD_MAX_JUDGEMENTS_PER_FRAME", defaultRoutingConfig.maxJudgementsPerFrame),
+      arbitration: (() => { const mode = env.CONFLICT_GUARD_ARBITRATION ?? "owner"; if (!["owner", "all-human", "all-auto"].includes(mode)) throw new Error("CONFLICT_GUARD_ARBITRATION must be owner, all-human, or all-auto"); return mode as "owner" | "all-human" | "all-auto"; })(),
+      intentInjection: (() => { const value = env.CONFLICT_GUARD_INTENT_INJECTION ?? "on"; if (!["on", "off"].includes(value)) throw new Error("CONFLICT_GUARD_INTENT_INJECTION must be on or off"); return value === "on"; })(),
+      ...(conflictGuardMode === "full" ? { adjudication: {
+        settings: validateAdjudicationConfig({ ...defaultAdjudicationConfig, strategy: conflictGuardStrategy, ...(conflictGuardStrategy === "G3a" ? { promptVersion: "pair-v5", reasoning: true, deepDeadlineMs: 30_000 } : {}), threshold: Number(env.CONFLICT_GUARD_THRESHOLD ?? defaultAdjudicationConfig.threshold), invariants: readBoolean(env.CONFLICT_GUARD_INVARIANTS, "CONFLICT_GUARD_INVARIANTS", true), deep: deepJudge, t2Strategy: (env.CONFLICT_GUARD_T2_STRATEGY ?? "G1") as "G1" | "G2" | "G3", t3Strategy: (env.CONFLICT_GUARD_T3_STRATEGY ?? "G1") as "G1" | "G2" | "G3", t2Reasoning: readBoolean(env.CONFLICT_GUARD_T2_REASONING, "CONFLICT_GUARD_T2_REASONING", true), t3Reasoning: readBoolean(env.CONFLICT_GUARD_T3_REASONING, "CONFLICT_GUARD_T3_REASONING", true) }),
+        mode: (env.CONFLICT_GUARD_PROVIDER_MODE ?? "live") as "live" | "record" | "replay",
+        cacheDirectory: path.resolve(repositoryRoot, "packages/conflict-guard/bench/model-cache"),
+        jev: { apiKey: env.TYPESAFE_API_KEY, baseUrl: env.TYPESAFE_BASE_URL, proxyUrl: env.TYPESAFE_PROXY_URL },
+        deepseek: { apiKey: env.DEEPSEEK_API_KEY, baseUrl: deepseekBaseUrl!, model: deepseekModel },
+        minimax: { apiKey: env.MINIMAX_API_KEY, baseUrl: minimaxBaseUrl!, model: minimaxModel, jsonMode: readBoolean(env.MINIMAX_JSON_MODE, "MINIMAX_JSON_MODE", true), temperature: Number(env.MINIMAX_TEMPERATURE ?? 0) },
+        ...(env.ADJUDICATION_COMPATIBLE_BASE_URL && env.ADJUDICATION_COMPATIBLE_MODEL ? { compatible: { apiKey: env.ADJUDICATION_COMPATIBLE_API_KEY, baseUrl: env.ADJUDICATION_COMPATIBLE_BASE_URL, model: env.ADJUDICATION_COMPATIBLE_MODEL } } : {})
+      } } : {})
+    },
     agent: {
       provider: agentProvider,
       apiKey: agentApiKey,
@@ -153,7 +196,7 @@ export function loadConfig(
       openCodePort,
       ...(env.SIMPLERCP_OPENCODE_IDLE_MS === undefined ? {} : { openCodeIdleMs: positiveInteger(env.SIMPLERCP_OPENCODE_IDLE_MS, "SIMPLERCP_OPENCODE_IDLE_MS", 1) }),
       runTimeoutMs,
-      maxConcurrentRuns: positiveInteger(env.SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS, "SIMPLERCP_AGENT_MAX_CONCURRENT_RUNS", 3),
+      maxConcurrentRuns,
       activityConfig: {
         waitingMs: positiveInteger(env.SIMPLERCP_AGENT_WAITING_MS, "SIMPLERCP_AGENT_WAITING_MS", 20_000),
         stalledMs: positiveInteger(env.SIMPLERCP_AGENT_STALLED_MS, "SIMPLERCP_AGENT_STALLED_MS", 60_000)
@@ -197,6 +240,12 @@ function readKnowledgeMode(value: string | undefined): KnowledgeMode {
   const mode = value?.trim() || "off";
   if (mode === "off" || mode === "capture" || mode === "inject" || mode === "full") return mode;
   throw new Error("KNOWLEDGE must be one of off, capture, inject, full");
+}
+
+function readAdjudicationUrl(value: string | undefined, defaultUrl: string) {
+  const url = new URL(value?.trim() || defaultUrl);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search) throw new Error("模型地址必须使用 http 或 https，不能包含认证信息与查询参数");
+  return url.toString().replace(/\/$/, "");
 }
 
 function readBoolean(

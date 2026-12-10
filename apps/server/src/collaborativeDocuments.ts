@@ -1,9 +1,10 @@
 import { createRequire } from "node:module";
-import { getYDoc, docs } from "y-websocket/bin/utils";
 import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import { getYDoc, docs } from "y-websocket/bin/utils";
 import type * as Y from "yjs";
 import { applyTextDelta, FILESYSTEM_ORIGIN } from "./textDelta.js";
-import { readWorkspaceFile, writeWorkspaceFile } from "./workspace.js";
+import { readWorkspaceFile, writeWorkspaceFile, resolveWorkspacePath } from "./workspace.js";
 
 const require = createRequire(import.meta.url);
 const YRuntime = require("yjs") as typeof import("yjs");
@@ -13,25 +14,50 @@ export interface CollaborativeDocumentStoreOptions {
   projectId?: string;
   persistDelayMs?: number;
   onPersisted?(filePath: string, content: string): void;
+  persistGate?(filePath: string): { allowed: boolean; reason?: string };
+  onPersistBlocked?(filePath: string, reason?: string): void;
+  onPersistConflict?(filePath: string): void;
+  onPersistError?(filePath: string, error: unknown): void;
+  onDocumentPrepared?(name: string, document: Y.Doc, filePath: string): void;
+  onDocumentRetired?(filePath: string): void;
+  onDocumentReleased?(filePath: string): void;
+  shouldPinDocument?(filePath: string): boolean;
+  onPersistenceGateOpened?(): void;
+  filesystemOrigin?(filePath: string, content: string): unknown;
+  onFilesystemReconciled?(filePath: string, content: string): void;
+  onUnopenedGuardRevert?(filePath: string, before: string, after: string, ownerId: string): void;
 }
 
 export function createCollaborativeDocumentStore({
   workspaceRoot,
   projectId,
   persistDelayMs = 300,
-  onPersisted
+  onPersisted,
+  persistGate,
+  onPersistBlocked,
+  onPersistConflict,
+  onPersistError,
+  onDocumentPrepared,
+  onDocumentRetired,
+  onDocumentReleased,
+  shouldPinDocument,
+  onPersistenceGateOpened,
+  filesystemOrigin,
+  onFilesystemReconciled,
+  onUnopenedGuardRevert
 }: CollaborativeDocumentStoreOptions) {
   const initialized = new Map<string, Promise<Y.Doc>>();
   const persistedContents = new Map<string, string>();
   const persistedSnapshots = new Map<string, Uint8Array>();
   const persistTimers = new Map<string, NodeJS.Timeout>();
   const dirtyNames = new Set<string>();
-  const deferredReleases = new Map<string, Y.Doc>();
-  const retired = new Set<string>();
-  const revisions = new Map<string, number>();
   const documentEpochs = new WeakMap<Y.Doc, string>();
   const preparedListeners = new Set<(file: string, document: Y.Doc) => void>();
   const retiredListeners = new Set<(file: string) => void>();
+  const blockedNames = new Set<string>();
+  const deferredReleases = new Map<string, { document: Y.Doc; resolve: () => void }>();
+  const retired = new Set<string>();
+  const revisions = new Map<string, number>();
   const destroyDocuments = new Map<string, () => void>();
   const persistenceOperations = new Map<string, Promise<void>>();
   let disposed = false;
@@ -72,7 +98,7 @@ export function createCollaborativeDocumentStore({
       if (disposed) { destroy(); return; }
       if (hasConnections(document) || shouldDeferRelease(name)) {
         docs.set(name, document);
-        deferredReleases.set(name, document);
+        if (!deferredReleases.has(name)) deferredReleases.set(name, { document, resolve: () => undefined });
         return;
       }
       release(name);
@@ -86,15 +112,18 @@ export function createCollaborativeDocumentStore({
     persistedContents.set(name, result.content);
     persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(document));
     text.observe((event) => {
-      if (event.transaction.origin !== FILESYSTEM_ORIGIN) revisions.set(filePath, (revisions.get(filePath) ?? 0) + 1);
+      if (!isExternalOrigin(event.transaction.origin)) {
+        revisions.set(filePath, (revisions.get(filePath) ?? 0) + 1);
+      }
     });
     document.on("update", (_update, origin) => {
-      if (origin !== FILESYSTEM_ORIGIN) {
+      if (!isExternalOrigin(origin) || isGuardRevertOrigin(origin)) {
         dirtyNames.add(name);
         schedulePersist(name, document);
       }
     });
     for (const listener of preparedListeners) listener(filePath, document);
+    onDocumentPrepared?.(name, document, filePath);
     return document;
   }
 
@@ -121,20 +150,45 @@ export function createCollaborativeDocumentStore({
   }
 
   async function writeDocument(name: string, document: Y.Doc) {
-    if (disposed || !dirtyNames.has(name)) return;
-    const { filePath } = parseDocumentName(name);
-    const current = await readWorkspaceFile(workspaceRoot, filePath, true);
     if (disposed) return;
-    if (current.status === "text" && current.content !== persistedContents.get(name)) await reloadPath(filePath);
-    const content = document.getText("content").toString();
-    const snapshot = YRuntime.encodeStateAsUpdate(document);
-    await writeWorkspaceFile(workspaceRoot, filePath, content);
-    persistedContents.set(name, content);
-    persistedSnapshots.set(name, snapshot);
-    if (document.getText("content").toString() === content) dirtyNames.delete(name);
-    else schedulePersist(name, document);
-    onPersisted?.(filePath, content);
-    releaseUnpinned();
+    if (!dirtyNames.has(name)) return;
+    const { filePath } = parseDocumentName(name);
+    try {
+      const gate = persistGate?.(filePath) ?? { allowed: true };
+      if (!gate.allowed) {
+        if (!blockedNames.has(name)) onPersistBlocked?.(filePath, gate.reason);
+        blockedNames.add(name);
+        schedulePersist(name, document);
+        return;
+      }
+      const wasBlocked = blockedNames.delete(name);
+      const current = await readWorkspaceFile(workspaceRoot, filePath, true);
+      if (disposed) return;
+      if (current.status === "text" && current.content !== persistedContents.get(name)) {
+        onPersistConflict?.(filePath);
+        await reloadPath(filePath);
+      }
+      const finalGate = persistGate?.(filePath) ?? { allowed: true };
+      if (!finalGate.allowed) {
+        if (!blockedNames.has(name)) onPersistBlocked?.(filePath, finalGate.reason);
+        blockedNames.add(name);
+        schedulePersist(name, document);
+        return;
+      }
+      const content = document.getText("content").toString();
+      const snapshot = YRuntime.encodeStateAsUpdate(document);
+      await writeWorkspaceFile(workspaceRoot, filePath, content);
+      persistedContents.set(name, content);
+      persistedSnapshots.set(name, snapshot);
+      if (document.getText("content").toString() === content) dirtyNames.delete(name);
+      else schedulePersist(name, document);
+      onPersisted?.(filePath, content);
+      if (wasBlocked) onPersistenceGateOpened?.();
+      releaseUnpinned();
+    } catch (error) {
+      if (!onPersistError) throw error;
+      onPersistError(filePath, error);
+    }
   }
 
   async function flush(roomId: string, filePath: string) {
@@ -185,6 +239,7 @@ export function createCollaborativeDocumentStore({
         for (const listener of retiredListeners) listener(parseDocumentName(name).filePath);
       })
     );
+    onDocumentRetired?.(filePath);
   }
 
   async function reloadPath(filePath: string) {
@@ -200,6 +255,7 @@ export function createCollaborativeDocumentStore({
       dropPath(filePath);
       return;
     }
+    const origin = filesystemOrigin?.(filePath, result.content) ?? FILESYSTEM_ORIGIN;
 
     await Promise.all(
       matches.map(async ([name, loading]) => {
@@ -209,7 +265,9 @@ export function createCollaborativeDocumentStore({
         const previousContent = persistedContents.get(name) ?? text.toString();
         if (previousContent === result.content) return;
         if (!dirtyNames.has(name) && text.toString() === previousContent) {
-          document.transact(() => { applyTextDelta(text, previousContent, result.content); }, FILESYSTEM_ORIGIN);
+          document.transact(() => {
+            applyTextDelta(text, previousContent, result.content);
+          }, origin);
           persistedContents.set(name, result.content);
           persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(document));
           return;
@@ -220,12 +278,15 @@ export function createCollaborativeDocumentStore({
         YRuntime.applyUpdate(external, snapshot);
         const vector = YRuntime.encodeStateVector(external);
         applyTextDelta(external.getText("content"), previousContent, result.content);
-        YRuntime.applyUpdate(document, YRuntime.encodeStateAsUpdate(external, vector), FILESYSTEM_ORIGIN);
+        const externalUpdate = YRuntime.encodeStateAsUpdate(external, vector);
+        YRuntime.applyUpdate(document, externalUpdate, origin);
         persistedContents.set(name, result.content);
         persistedSnapshots.set(name, YRuntime.encodeStateAsUpdate(external));
         external.destroy();
+        if (persistGate && !persistGate(filePath).allowed) onPersistConflict?.(filePath);
       })
     );
+    onFilesystemReconciled?.(filePath, result.content);
   }
 
   function dropPath(filePath: string) {
@@ -240,10 +301,13 @@ export function createCollaborativeDocumentStore({
       persistTimers.delete(name);
       for (const listener of retiredListeners) listener(activePath);
     }
+    onDocumentRetired?.(filePath);
   }
 
   function release(name: string) {
-    if (dirtyNames.has(name)) return false;
+    const { filePath } = parseDocumentName(name);
+    if (shouldPinDocument?.(filePath) || dirtyNames.has(name)) return false;
+    const deferred = deferredReleases.get(name);
     deferredReleases.delete(name);
     const timer = persistTimers.get(name);
     if (timer) clearTimeout(timer);
@@ -252,21 +316,47 @@ export function createCollaborativeDocumentStore({
     persistedContents.delete(name);
     persistedSnapshots.delete(name);
     dirtyNames.delete(name);
+    blockedNames.delete(name);
+    onDocumentReleased?.(filePath);
+    deferred?.resolve();
     return true;
   }
 
-  function shouldDeferRelease(name: string) { return dirtyNames.has(name); }
+  function shouldDeferRelease(name: string) {
+    const filePath = parseDocumentName(name).filePath;
+    return Boolean(shouldPinDocument?.(filePath) || dirtyNames.has(name));
+  }
+
+  function waitForRelease(name: string, document: Y.Doc) {
+    const existing = deferredReleases.get(name);
+    if (existing) return new Promise<void>((resolve) => {
+      const previousResolve = existing.resolve;
+      existing.resolve = () => { previousResolve(); resolve(); };
+    });
+    return new Promise<void>((resolve) => deferredReleases.set(name, { document, resolve }));
+  }
 
   function releaseUnpinned() {
-    for (const [name, document] of [...deferredReleases]) {
-      if (hasConnections(document) || shouldDeferRelease(name)) continue;
+    for (const [name, deferred] of [...deferredReleases]) {
+      if (hasConnections(deferred.document) || shouldDeferRelease(name)) continue;
       const destroy = destroyDocuments.get(name);
       if (release(name)) {
-        if (docs.get(name) === document) docs.delete(name);
+        if (docs.get(name) === deferred.document) docs.delete(name);
         destroy?.();
         destroyDocuments.delete(name);
       }
     }
+  }
+
+  function persistenceStateChanged() {
+    if (disposed) return;
+    for (const name of blockedNames) {
+      const file = parseDocumentName(name).filePath;
+      if (!(persistGate?.(file).allowed ?? true)) continue;
+      const loading = initialized.get(name);
+      if (loading) void loading.then((document) => flushDocument(name, document)).then(releaseUnpinned);
+    }
+    releaseUnpinned();
   }
 
   async function dispose() {
@@ -300,7 +390,45 @@ export function createCollaborativeDocumentStore({
     return new Map(revisions);
   }
 
+  async function applyGuardRevert(filePath: string, expected: string, content: string, ownerId: string, remove = false) {
+    const entry = [...initialized].find(([name]) => parseDocumentName(name).filePath === filePath);
+    if (entry) {
+      const document = await entry[1];
+      const text = document.getText("content");
+      const restoring = retired.has(entry[0]) && expected === "";
+      if (restoring) {
+        try { await fs.stat(resolveWorkspacePath(workspaceRoot, filePath)); return false; }
+        catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+      } else if (text.toString() !== expected) return false;
+      document.transact(() => applyTextDelta(text, text.toString(), content), { kind: "guard-revert", memberId: ownerId });
+      if (retired.has(entry[0])) retired.delete(entry[0]);
+      if (restoring) {
+        await writeWorkspaceFile(workspaceRoot, filePath, content);
+        persistedContents.set(entry[0], content);
+        persistedSnapshots.set(entry[0], YRuntime.encodeStateAsUpdate(document));
+        dirtyNames.delete(entry[0]);
+        onPersisted?.(filePath, content);
+      } else {
+        dirtyNames.add(entry[0]);
+        await flushDocument(entry[0], document);
+      }
+      if (restoring) { onUnopenedGuardRevert?.(filePath, expected, content, ownerId); onDocumentPrepared?.(entry[0], document, filePath); }
+      if (remove) { await fs.unlink(resolveWorkspacePath(workspaceRoot, filePath)); dropPath(filePath); }
+      return true;
+    }
+    let result;
+    try { result = await readWorkspaceFile(workspaceRoot, filePath, true); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT" || expected !== "") throw error; result = { status: "text" as const, content: "" }; }
+    if (result.status !== "text" || result.content !== expected) return false;
+    if (remove) await fs.unlink(resolveWorkspacePath(workspaceRoot, filePath));
+    else await writeWorkspaceFile(workspaceRoot, filePath, content);
+    onUnopenedGuardRevert?.(filePath, expected, content, ownerId);
+    onPersisted?.(filePath, content);
+    return true;
+  }
+
   return {
+    applyGuardRevert,
     getDocument,
     prepareDocument,
     flush,
@@ -311,10 +439,12 @@ export function createCollaborativeDocumentStore({
     dropPath,
     release,
     shouldDeferRelease,
-    releaseUnpinned,
-    dispose,
     getPreparedDocument,
     getDocumentEpoch,
+    waitForRelease,
+    releaseUnpinned,
+    persistenceStateChanged,
+    dispose,
     getRevision,
     getRevisions,
     onPrepared(listener: (file: string, document: Y.Doc) => void) {
@@ -330,6 +460,13 @@ export function createCollaborativeDocumentStore({
 
 function hasConnections(document: Y.Doc) {
   return ((document as Y.Doc & { conns?: Map<object, unknown> }).conns?.size ?? 0) > 0;
+}
+function isExternalOrigin(origin: unknown) {
+  return origin === FILESYSTEM_ORIGIN || Boolean(origin && typeof origin === "object" && "kind" in origin && ["agent", "guard-revert"].includes(origin.kind as string));
+}
+
+function isGuardRevertOrigin(origin: unknown) {
+  return Boolean(origin && typeof origin === "object" && "kind" in origin && origin.kind === "guard-revert");
 }
 
 export type CollaborativeDocumentStore = ReturnType<

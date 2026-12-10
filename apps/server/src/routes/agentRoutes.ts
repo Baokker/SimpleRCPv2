@@ -195,6 +195,7 @@ export function registerAgentRoutes(
           prompt,
           sessionId: req.params.sessionId,
           contexts,
+          interrupt: true,
           knowledge: normalizeKnowledgeInput(req.body?.knowledge)
         });
         res.status(202).json({ run });
@@ -234,6 +235,7 @@ export function registerAgentRoutes(
         prompt,
         sessionId,
         contexts,
+        interrupt: true,
         knowledge: normalizeKnowledgeInput(knowledge)
       });
       res.status(202).json({ run });

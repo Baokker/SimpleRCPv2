@@ -33,6 +33,17 @@ function setup(idleMs?: number) {
 afterEach(() => { vi.useRealTimers(); });
 
 describe("OpenCode 空闲回收", () => {
+  it("外部设置的活动任务数量控制计时", async () => {
+    const { runtime, records } = setup(1000);
+    await runtime.status();
+    runtime.setActiveRunCount!(1);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(records[0]!.disposals).toBe(0);
+    runtime.setActiveRunCount!(0);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(records[0]!.disposals).toBe(1);
+    await runtime.dispose();
+  });
   it("未设置时间时保持进程常驻", async () => {
     const { runtime, records } = setup();
     await runtime.status();

@@ -217,6 +217,16 @@ export interface AgentRun {
   overlappingRunIds?: string[];
   fileChanges?: AgentFileChange[];
   usage?: AgentRunUsage;
+  conflictGuard?: {
+    rejectedEdits: number;
+    lastRejection?: string;
+    approvalWaitMs?: number;
+    warnings?: string[];
+    t3?: "reverted" | "partially-reverted" | "passed" | "warned";
+    t3Executed?: boolean;
+    t3Error?: string;
+    needsAttention?: boolean;
+  };
   createdAt: string;
   startedAt?: string;
   finishedAt?: string;
@@ -402,6 +412,11 @@ export type ServerMessage =
       projectId: string;
       cardId: string;
       action: string;
+    }
+  | {
+      type: "conflict_guard_state_changed";
+      version: number;
+      state?: unknown;
     };
 
 export interface GuardApproval {

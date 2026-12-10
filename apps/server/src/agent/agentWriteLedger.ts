@@ -16,7 +16,12 @@ export interface AgentWriteEntry {
   operation?: "update" | "add" | "delete" | "move" | "write";
 }
 
-export function createAgentWriteLedger() {
+export function createAgentWriteLedger(options: {
+  stat?: typeof statSync;
+  readFile?: (file: string) => Promise<Buffer>;
+} = {}) {
+  const stat = options.stat ?? statSync;
+  const readFile = options.readFile ?? ((file: string) => fs.readFile(file));
   const entriesByProject = new Map<string, Map<string, AgentWriteEntry[]>>();
 
   async function record(
@@ -36,7 +41,7 @@ export function createAgentWriteLedger() {
       let content: Buffer | undefined;
       let readError: string | undefined;
       try {
-        const fileState = statSync(absolutePath, { throwIfNoEntry: false });
+        const fileState = stat(absolutePath, { throwIfNoEntry: false });
         if (!fileState) {
           readError = "Written file no longer exists";
         } else if (!fileState.isFile()) {
@@ -47,7 +52,7 @@ export function createAgentWriteLedger() {
       }
       if (!readError) {
         try {
-          content = await fs.readFile(absolutePath);
+          content = await readFile(absolutePath);
         } catch (error) {
           readError = errorMessage(error);
         }
@@ -134,10 +139,37 @@ function extractWrites(data: Record<string, unknown>) {
         ...(entry.movePath ? [{ toolCallId, file: entry.movePath, tool: "apply_patch" as const, operation: "move" as const }] : [])
       ]);
     }
-    return [];
+    return parsePatchFiles(state?.input && typeof state.input === "object" ? state.input as Record<string, unknown> : undefined, toolCallId);
   }
   if (typeof file !== "string" || !file.trim()) return [];
   return [{ toolCallId, file, tool: tool as "write" | "edit" | "multiedit", operation: tool === "write" ? "write" : "update" }];
+}
+
+function parsePatchFiles(input: Record<string, unknown> | undefined, toolCallId: string) {
+  const patchText = typeof input?.patchText === "string" ? input.patchText : "";
+  const files: Array<{ toolCallId: string; file: string; tool: "apply_patch"; operation: "update" | "add" | "delete" | "move" }> = [];
+  let current: { file: string; operation: "update" | "add" | "delete" | "move" } | undefined;
+  for (const line of patchText.split(/\r?\n/)) {
+    const match = /^\*\*\* (Update|Add|Delete) File:\s*(.+)$/.exec(line);
+    const move = /^\*\*\* Move to:\s*(.+)$/.exec(line);
+    if (match) {
+      current = { file: match[2]!.trim(), operation: match[1]!.toLowerCase() as "update" | "add" | "delete" };
+      files.push({ toolCallId, file: current.file, tool: "apply_patch", operation: current.operation });
+    } else if (move && current) {
+      files.push({ toolCallId, file: move[1]!.trim(), tool: "apply_patch", operation: "move" });
+    }
+  }
+  return files;
+}
+
+export function hasUnattributedPatch(data: Record<string, unknown>) {
+  const part = findToolPart(data);
+  if (!part || String(part.tool ?? "").toLowerCase() !== "apply_patch") return false;
+  const state = part.state && typeof part.state === "object" ? part.state as Record<string, unknown> : undefined;
+  if (state && state.status !== "completed" && state.status !== "success") return false;
+  const metadata = state?.metadata as { files?: unknown } | undefined;
+  const input = state?.input && typeof state.input === "object" ? state.input as Record<string, unknown> : undefined;
+  return !Array.isArray(metadata?.files) && parsePatchFiles(input, String(part.callID ?? part.toolCallId ?? part.id ?? "")).length === 0;
 }
 
 function findToolPart(value: unknown): Record<string, unknown> | undefined {

@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { createAgentRunManager } from "./agent/agentRunManager.js";
 import { createChatAgentBridge } from "./agent/chatAgentBridge.js";
 import { createAgentSettingsStore } from "./agent/agentSettingsStore.js";
@@ -14,11 +15,13 @@ import { registerCollaborationRoutes } from "./routes/collaborationRoutes.js";
 import { registerProjectRoutes } from "./routes/projectRoutes.js";
 import { registerWorkspaceRoutes } from "./routes/workspaceRoutes.js";
 import { registerKnowledgeRoutes } from "./routes/knowledgeRoutes.js";
+import { registerConflictGuardRoutes } from "./routes/conflictGuardRoutes.js";
 import { createMemberStore, createIdentityMiddleware } from "./auth/identity.js";
 import { requireIdentity } from "./auth/permissions.js";
 import { createKnowledgeMcpToken, registerKnowledgeMcp } from "./knowledge/mcpServer.js";
 
 export async function createApp(config: ServerConfig) {
+  const gitCommit = config.conflictGuard && config.conflictGuard.mode !== "off" ? readGitCommit() : undefined;
   const sensitiveValues = [...new Set([config.agent?.apiKey, config.knowledgeLlm?.apiKey, ...(config.sensitiveValues ?? [])].filter((value): value is string => Boolean(value)))];
   if (config.knowledge === "full" && config.host !== "127.0.0.1") throw new Error("Knowledge MCP requires SIMPLERCP_HOST=127.0.0.1");
   const app = express();
@@ -52,7 +55,10 @@ export async function createApp(config: ServerConfig) {
     knowledgeMode: config.knowledge ?? "off",
     knowledgeRecordEvents: config.knowledgeRecordEvents,
     captureConfig: config.captureConfig,
-    llm: config.knowledgeLlm
+    llm: config.knowledgeLlm,
+    conflictGuard: config.conflictGuard,
+    gitCommit,
+    sensitiveValues
   });
   const agentSettings = await createAgentSettingsStore({
     storagePath: path.join(config.dataDir, "agent", "settings.json"),
@@ -69,10 +75,11 @@ export async function createApp(config: ServerConfig) {
     idleMs: config.agent?.openCodeIdleMs,
     getSettings: () => agentSettings.get(),
     guardMode,
+    editPermission: ["rules", "full"].includes(config.conflictGuard?.mode ?? "off") ? "ask" : "allow",
     ...(mcpToken ? { mcp: { url: () => app.locals.knowledgeMcpUrl as string, token: mcpToken } } : {})
   });
   const agentRuntime = config.fakeAgentRuntime
-    ? createTestAgentRuntime(openCodeRuntime, createFakeAgentRuntime(), Boolean(config.agent?.apiKey))
+    ? createTestAgentRuntime(openCodeRuntime, createFakeAgentRuntime({ editPermission: ["rules", "full"].includes(config.conflictGuard?.mode ?? "off") ? "ask" : "allow", activityConfig: config.agent?.activityConfig }), Boolean(config.agent?.apiKey), () => agentSettings.get().model)
     : openCodeRuntime;
   const agentRuns = createAgentRunManager({
     members,
@@ -109,7 +116,8 @@ export async function createApp(config: ServerConfig) {
       || (req.method === "POST" && req.path === "/members")
       || (req.method === "DELETE" && req.path === "/");
     const knowledgeDisabled = (config.knowledge ?? "off") === "off" && (req.path.includes("knowledge") || req.originalUrl.includes("/knowledge"));
-    if (publicRequest || ["import", "import-zip"].includes(req.params.projectId) || knowledgeDisabled) {
+    const conflictGuardRequest = req.path.startsWith("/conflict-guard/");
+    if (publicRequest || conflictGuardRequest || knowledgeDisabled || ["import", "import-zip"].includes(req.params.projectId)) {
       next();
       return;
     }
@@ -122,6 +130,7 @@ export async function createApp(config: ServerConfig) {
       dataDir: config.dataDir,
       publicOrigin: config.publicOrigin,
       features: {
+        conflictGuard: config.conflictGuard?.mode ?? "off",
         terminal: config.terminalEnabled !== false,
         ...((config.knowledge ?? "off") !== "off"
           ? { knowledge: true, knowledgeMode: config.knowledge }
@@ -135,6 +144,7 @@ export async function createApp(config: ServerConfig) {
   registerCollaborationRoutes(app, runtimeManager, members, chatAgentBridge);
   registerWorkspaceRoutes(app, runtimeManager);
   registerKnowledgeRoutes(app, runtimeManager, members, (config.knowledge ?? "off") !== "off");
+  registerConflictGuardRoutes(app, runtimeManager);
 
   app.use(
     (
@@ -150,4 +160,15 @@ export async function createApp(config: ServerConfig) {
   );
 
   return app;
+}
+
+function readGitCommit() {
+  try {
+    const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    if (!commit) throw new Error("Git commit is empty");
+    return commit;
+  } catch (error) {
+    console.error("Unable to read Git commit for conflict guard", error);
+    return "unknown";
+  }
 }

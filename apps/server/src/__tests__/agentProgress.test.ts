@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { createAgentProgress } from "../agent/agentProgress.js";
 import { AgentRuntimeRequestError, diagnoseAgentFailure, safeRequestTarget } from "../agent/agentRunFailure.js";
 import fs from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createTraceStore } from "../agent/traceStore.js";
 import type { AgentTraceEvent } from "@simplercp/shared";
 
 describe("Agent 活动记录", () => {
-  it("真实 OpenCode 轨迹的助手正文在增量期间可读，完整更新保持原文且排除用户提示", async () => {
+  it.each(["foundation", "greylock"])("真实 OpenCode 轨迹的助手正文在增量期间可读，完整更新保持原文且排除用户提示 (%s)", async (source) => {
     const record: { trace: { events: AgentTraceEvent[] } } = JSON.parse(await fs.readFile(new URL("../../../../docs/foundation/evidence/agent-paid-check/run-21db5a4b-d3e7-4969-86ef-b9346896d468-completed.json", import.meta.url), "utf8"));
-    const events = record.trace.events;
+    const tracePath = fileURLToPath(new URL("../../../../docs/conflict-guard/evidence/round2-dual-agent/run-UlCzhJhKE5Dl.jsonl", import.meta.url));
+    const events = source === "foundation" ? record.trace.events : await createTraceStore(tracePath).list();
     expect(events.length).toBeGreaterThan(100);
     const progress = createAgentProgress(events[0]!.timestamp);
     const roles = new Map<string, string>();
