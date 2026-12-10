@@ -83,3 +83,43 @@ FlexSecure 使用规则与人工审批，GreyLock 使用规则模式，LiveMemo 
 依赖外部模型凭据的验收用例延用原有的启用条件。论文演示使用本地 Agent 运行模式及 GreyLock 规则模式。
 
 开发服务初次启动时报告 Yjs 重复加载警告，浏览器协作测试仍通过。Vite 构建报告部分打包文件超过默认大小阈值，类型检查和构建通过。
+
+## 同步合并
+
+| 远端来源 | 纳入的提交 | 合并提交 |
+| --- | --- | --- |
+| `origin/feature/terminal-guard` | `2628c4cb`、`459119b5`、`1506fd28` | `872eebaa` |
+| `origin/feature/process-knowledge` | `fdb49055`、`efdefe20`、`b299dcb2` | `47b721bd` |
+| `origin/feature/conflict-guard` | `7996ea7a` | `10d35865` |
+
+| 冲突文件 | FlexSecure 同步 | LiveMemo 同步 | GreyLock 同步 |
+| --- | --- | --- | --- |
+| `apps/client/src/agentTracePresentation.ts` | 采用中文模型错误提示，保留 HTTP 状态和错误详情。 | 保留错误详情的分行显示。 | 加入写入批准、拒绝和任务结束复检的中文轨迹，保留取消及打断记录。 |
+| `apps/client/src/components/AgentPanel.tsx` | 合并 OpenCode 状态、等待名额和键盘提示。 | 保留运行任务列表与知识预览。 | 保留会话切换、任务状态和冲突判定，统一使用“智能体”。 |
+| `apps/client/src/components/CollaborationPanel.tsx` | 保留未读角标、分角色审批与文件归属，合入审批人及命令结局记录。 | 保留审批及冲突入口，与知识卡片和团队任务知识摘要共存。 | 保留冲突预防标签页、待处理数量，以及任务卡的文件归属和知识摘要。 |
+| `apps/client/src/components/JoinProject.tsx` | 无冲突 | 保留中文角色选择及负责人授权提示。 | 延续角色选择和已有参与者的加入流程。 |
+| `apps/client/src/components/TerminalPanel.tsx` | 采用中文连接状态，保留状态标记。 | 保留终端控制权及负责人重启限制。 | 共用中文连接状态，保留管控栏及审批结果。 |
+| `apps/server/src/realtime.ts` | 同时注册终端审批记录与 GreyLock 意图面板连接，保留命令完成事件。 | 无冲突 | 无冲突 |
+| `tests/e2e/collaboration.spec.ts` | 保留双人协作与终端审批用例，更新角色及终端文案。 | 保留活动记录中的命令完成断言。 | 保留审批人、退出码及中文活动记录的断言。 |
+| `tests/e2e/projects.spec.ts` | 无冲突 | 保留活跃成员的加入操作。 | 保留加入后删除项目的用例，同步删除提示。 |
+| `tests/e2e/team-agent.spec.ts` | 保留本地与外部模型分支、任务打断和并发排队的断言。 | 保留双成员打断、会话选择和排队断言。 | 同步中文状态与系统消息，保留任务轨迹和文件归属断言。 |
+| `tests/e2e/theme.spec.ts` | 无冲突 | 保留刷新后重新加入的操作。 | 验证中文主题操作及重新加入后保存的主题。 |
+| `tests/playwright.config.ts` | 使用 Bash 验证真实终端命令退出码，保留知识模式、OpenCode 端口和运行服务开关。 | 无冲突 | 无冲突 |
+
+终端审批保留负责人命令的输出过滤例外，并在终端和活动面板显示审批人与退出状态。LiveMemo 展示可读的捕获证据，重排将卡片中具名函数视为示例。智能体任务仍依次经过知识注入、FlexSecure 权限判定、GreyLock 写入检查。
+
+`pnpm install` 和 `pnpm build` 通过。`pnpm test` 通过 989 项，其中 GreyLock 323 项、LiveMemo 162 项、服务端 492 项、客户端 10 项、演示 2 项。服务端另有 9 项按原条件跳过。
+
+| 浏览器验证 | 通过 | 按原条件跳过 |
+| --- | ---: | ---: |
+| FlexSecure 单独开启及中文界面回归 | 15 | 2 |
+| 共享终端关闭 | 1 | 0 |
+| LiveMemo 单独开启 | 25 | 0 |
+| GreyLock 单独开启及相关智能体界面 | 39 | 10 |
+| 三项功能同时开启 | 1 | 0 |
+
+GreyLock 的 39 项通过包含两项更新中文文案断言后的复跑结果。
+
+按“启动论文演示”中的命令启动 `pnpm dev`，使用 `SIMPLERCP_E2E_USE_RUNNING_SERVER=true` 运行 `tests/e2e/integrated-demo.spec.ts`。浏览器验证了中文界面、成员加入项目、共享终端允许执行与拦截、双人编辑触发的冲突卡片及冻结，以及知识卡片显示。服务启动和浏览器页面均未记录异常。
+
+外部模型验收仍按原有启用条件跳过。Vite 构建仍提示部分打包文件超过 500 kB，部分单项浏览器测试关闭连接时出现 WebSocket 代理提示。
