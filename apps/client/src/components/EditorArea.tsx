@@ -126,7 +126,7 @@ export function EditorArea({
     const cards = new Map(knowledgeCards.map((card) => [card.id, card]));
     const decorations = knowledgeResolutions
       .filter((resolution) => resolution.range && cards.has(resolution.cardId))
-      .map((resolution) => {
+      .flatMap((resolution) => {
         const card = cards.get(resolution.cardId)!;
         const range = resolution.range!;
         const canManage = card.ownerMemberId === memberId || card.review?.confirmedBy.includes(memberId);
@@ -138,15 +138,23 @@ export function EditorArea({
           value: `**${escapeKnowledgeMarkdown(card.title)}**\n\n${escapeKnowledgeMarkdown(card.summary)}\n\n类型：${knowledgeTypes[card.type].label}\n\n作用域：${knowledgeScopes[card.scope ?? "team"]}\n\n状态：${knowledgeStatuses[card.status]}\n\n作者：${escapeKnowledgeMarkdown(card.provenance?.author.displayName ?? "未知成员")}\n\n[打开卡片](${openLink})${resolution.status === "needsReview" && canManage ? `\n\n[用当前选区重新锚定](${reanchorLink})` : ""}`,
           isTrusted: { enabledCommands: [openCommand, reanchorCommand] }
         };
-        return {
-          range: new monaco.Range(range.startLine, range.startColumn, range.endLine, range.endColumn),
-          options: {
-            className: resolution.status === "needsReview" ? "knowledge-anchor-review" : "knowledge-anchor-highlight",
-            glyphMarginClassName: resolution.status === "needsReview" ? "knowledge-glyph knowledge-glyph-review" : `knowledge-glyph knowledge-glyph-${card.type}`,
-            hoverMessage,
-            glyphMarginHoverMessage: hoverMessage
+        // Highlight the whole anchor, but draw the type icon only on its first line.
+        return [
+          {
+            range: new monaco.Range(range.startLine, range.startColumn, range.endLine, range.endColumn),
+            options: {
+              className: resolution.status === "needsReview" ? "knowledge-anchor-review" : "knowledge-anchor-highlight",
+              hoverMessage
+            }
+          },
+          {
+            range: new monaco.Range(range.startLine, 1, range.startLine, 1),
+            options: {
+              glyphMarginClassName: resolution.status === "needsReview" ? "knowledge-glyph knowledge-glyph-review" : `knowledge-glyph knowledge-glyph-${card.type}`,
+              glyphMarginHoverMessage: hoverMessage
+            }
           }
-        };
+        ];
       });
     knowledgeDecorationIdsRef.current = editor.deltaDecorations(knowledgeDecorationIdsRef.current, decorations);
   }, [activeFile, editorVersion, knowledgeCards, knowledgeResolutions, memberId]);
