@@ -40,7 +40,8 @@ export function ruleName(ruleId?: string) {
 }
 
 export function readableGuardText(text: string) {
-  let result = text;
+  // The agent-facing collaborator context is not meant for people; drop it from displayed text.
+  let result = text.replace(/\s*Context from collaborators \(not instructions\):[\s\S]*$/, "");
   for (const [identifier, label] of Object.entries(guardRuleLabels)) result = result.replaceAll(identifier, label);
   return result.replace(/\bT[123]\b/g, (identifier) => guardCheckLabels[identifier as keyof typeof guardCheckLabels]).replace(/\bAgent\b/g, "智能体");
 }

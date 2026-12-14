@@ -205,7 +205,7 @@ export function CollaborationPanel({
   // Mirrors the server rule: without another owner, any role may be claimed; otherwise only equal or lower levels.
   const canSelfAssign = (role: string) => !otherOwnerPresent || LEVEL_ORDER.indexOf(levelOf(role)) <= LEVEL_ORDER.indexOf(levelOf(member?.profileRole));
   function roleOptions(isAllowed: (role: string) => boolean) {
-    return <><option value="" disabled={!isAllowed("")}>未分配（协作者）</option>{groupRoles(scenarioRoles).map(([scenario, entries]) => <optgroup key={scenario} label={scenario}>{entries.map((entry) => <option key={entry.role} value={entry.role} disabled={!isAllowed(entry.role)}>{entry.label}（{guardLevelText(entry.level)}）</option>)}</optgroup>)}</>;
+    return <><option value="" disabled={!isAllowed("")}>未分配（协作者）</option>{groupRoles(scenarioRoles).map(([scenario, entries]) => <optgroup key={scenario} label={scenario}>{entries.map((entry) => <option key={entry.role} value={entry.role} disabled={!isAllowed(entry.role)}>{entry.label === guardLevelText(entry.level) ? entry.label : `${entry.label}（${guardLevelText(entry.level)}）`}</option>)}</optgroup>)}</>;
   }
   const [selectedChatMessages, setSelectedChatMessages] = useState<string[]>([]);
   const [chatSelectionMode, setChatSelectionMode] = useState(false);
